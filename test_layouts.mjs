@@ -13,7 +13,9 @@ import { buildRegulonScene, buildFocusScene } from "../js/scenes/regulon.js";
 import { findMetabolicPaths, suggestElementForBase } from "../js/core/pathfind.js";
 import { buildPathQueryScene } from "../js/scenes/pathquery.js";
 import { RXN_TAGS, classifyReaction, buildReactionTagIndex } from "../js/core/rxntags.js";
-import { regulonRoutes } from "../js/core/reginfer.js";
+import { regulonRoutes, summarizeRnaOnModel, predictTestableMetabolites, detectContextRnaConflicts, compareRnaMetabolitePredictions } from "../js/core/reginfer.js";
+import { metaboliteNetwork, physiologicalSensors, thermoFluxCoherence } from "../js/core/metcontrast.js";
+import { SEAHORSE_EXAMPLE, convertSeahorse } from "../js/core/seahorse.js";
 import { Canvas2Svg } from "../js/export/mapsvg.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -275,7 +277,81 @@ console.log("\n== 6. ad-hoc metabolic pathfinder (A -> B) & DAG scene (Human-GEM
   check(scCo && scCo.nodes.length >= sc0.nodes.length, `buildPathQueryScene(showCo=true) attaches co-reactants (${scCo.nodes.length} vs ${sc0.nodes.length} nodes)`);
 }
 
-console.log("\n== 7. v1.3 i18n keys present in all 7 languages");
+console.log("\n== 7. RNA-seq testable metabolites & Seahorse XF converter");
+{
+  const { model, index } = human;
+  // Synthetic differential RNA-seq activating de novo serine biosynthesis (PHGDH/PSAT1/PSPH up) while blocking SHMT1/2 down
+  const rnaMap = new Map([
+    ["PHGDH", { gene: "PHGDH", log2fc: 2.6, stat: 8.5, q: 1e-6 }],
+    ["PSAT1", { gene: "PSAT1", log2fc: 2.2, stat: 7.4, q: 1e-5 }],
+    ["PSPH",  { gene: "PSPH",  log2fc: 1.9, stat: 6.2, q: 1e-4 }],
+    ["SHMT1", { gene: "SHMT1", log2fc: -1.8, stat: -6.0, q: 1e-4 }],
+    ["SHMT2", { gene: "SHMT2", log2fc: -1.6, stat: -5.4, q: 2e-4 }],
+  ]);
+  const rnaSummary = summarizeRnaOnModel(model, rnaMap);
+  const pred = predictTestableMetabolites(model, index, rnaSummary);
+  check(pred.metabolites.length >= 3, `predictTestableMetabolites returns ${pred.metabolites.length} candidates`);
+  const ser = pred.metabolites.find((m) => /^serine$/i.test(m.name));
+  check(!!ser && ser.direction === 1 && ser.pinch === true && ser.inMedium === true,
+    `serine predicted to accumulate with pinch=true, inMedium=true (push=${ser?.push?.toFixed(2)})`);
+  check(pred.ratios.length >= 1, `predictTestableMetabolites recommends ${pred.ratios.length} diagnostic 1-step ratio(s)`);
+
+  // Seahorse XF default published example (XFe96, 20,000 cells, 300 pg/cell)
+  const sh = convertSeahorse(SEAHORSE_EXAMPLE);
+  check(sh.ok && sh.rates.length === 2, `convertSeahorse(SEAHORSE_EXAMPLE) succeeds with 2 rates`);
+  const o2 = sh.rates.find((r) => r.key === "O2");
+  const lac = sh.rates.find((r) => r.key === "L-lactate");
+  check(o2 && Math.abs(o2.rate - 0.81) < 0.02, `Seahorse O2 uptake ≈ 0.81 mmol/gDW/h (got ${o2?.rate?.toFixed(3)})`);
+  check(lac && lac.rate < -1.5 && lac.rate > -3.0, `Seahorse L-lactate secretion in physiological range (got ${lac?.rate?.toFixed(3)})`);
+  check(sh.metrics.couplingPct > 80 && sh.metrics.couplingPct < 95, `Seahorse coupling efficiency ≈ 87.7% (got ${sh.metrics.couplingPct?.toFixed(1)}%)`);
+  check(sh.metrics.glycAtpSharePct > 10 && sh.metrics.glycAtpSharePct < 60, `Seahorse % glycolytic ATP reasonable (${sh.metrics.glycAtpSharePct?.toFixed(1)}%)`);
+
+  // Alternative normalisation & acidification modes
+  const sh10k = convertSeahorse({ platform: "xfe24", normUnit: "per10k", basalOcr: 50, rotAaOcr: 10, acidMode: "glycoper", acidVal: 120 });
+  check(sh10k.ok && sh10k.rates.length === 2 && sh10k.metrics.o2Rate > 0 && sh10k.metrics.lacRate < 0,
+    `convertSeahorse(XFe24, per10k, glycoPER) works cleanly (O2=${sh10k.metrics.o2Rate?.toFixed(2)}, lac=${sh10k.metrics.lacRate?.toFixed(2)})`);
+  const shProt = convertSeahorse({ platform: "xfp", normUnit: "ugProtein", normVal: 10, basalOcr: 100, acidMode: "per", acidVal: 250 });
+  check(shProt.ok && shProt.warnings.includes("seahorse.warn.noRot"), "convertSeahorse(ugProtein, no Rot/AA) warns cleanly");
+  const shBad = convertSeahorse({ normUnit: "cells", normVal: 0, basalOcr: 100 });
+  check(!shBad.ok && shBad.errors.includes("seahorse.err.biomass"), "convertSeahorse rejects zero biomass");
+
+  // Context vs. RNA-seq conflict detector
+  const conflicts = detectContextRnaConflicts(model, rnaMap, new Set(["PHGDH", "PSAT1"]));
+  check(conflicts.genes.length === 2 && conflicts.nRxns >= 2 && conflicts.genes[0].sym === "PHGDH",
+    `detectContextRnaConflicts finds 2 induced-off genes (${conflicts.nRxns} reactions)`);
+
+  // RNA-seq vs. Metabolomics scorecard (confirmed / contradicted / buffered / unmeasured)
+  const serBase = ser.base;
+  const otherBase = pred.metabolites.find((m) => m.base !== serBase)?.base;
+  const fcObs = new Map([[serBase, 1.4], ...(otherBase !== undefined ? [[otherBase, -1.2 * pred.metabolites.find((m) => m.base === otherBase).direction]] : [])]);
+  const qObs = new Map([[serBase, 0.002]]);
+  const sc = compareRnaMetabolitePredictions(pred, fcObs, qObs);
+  check(sc.nConfirmed === 1 && sc.nContradicted === 1 && sc.nUnmeasured === pred.metabolites.length - 2 && Math.round(sc.concordancePct) === 50,
+    `compareRnaMetabolitePredictions classifies confirmed=${sc.nConfirmed}, contradicted=${sc.nContradicted}, unmeasured=${sc.nUnmeasured}`);
+
+  // Physiological sensors (Δratio)
+  const bId = (rx) => model.bases.findIndex((b) => rx.test(b.n));
+  const atpB = bId(/^ATP$/i), ampB = bId(/^AMP$/i), lacB = bId(/^L-lactate$/i), pyrB = bId(/^pyruvate$/i), gshB = bId(/^GSH$/i), gssgB = bId(/^GSSG$/i);
+  const sensFc = new Map([[atpB, -0.8], [ampB, 1.2], [lacB, 1.5], [pyrB, -0.5], [gshB, -1.0], [gssgB, 1.0]]);
+  const sensQ = new Map([[atpB, 0.01], [lacB, 0.005], [gssgB, 0.02]]);
+  const sens = physiologicalSensors(model, sensFc, sensQ);
+  check(sens.length >= 3, `physiologicalSensors finds ${sens.length} canonical sensors`);
+  const lacPyr = sens.find((s) => s.id === "lac_pyr");
+  check(lacPyr && Math.abs(lacPyr.dlog2 - 2.0) < 1e-6 && lacPyr.interpKey === "sens.redoxRed",
+    `Lactate/Pyruvate sensor Δlog2=${lacPyr?.dlog2?.toFixed(2)}, interp=${lacPyr?.interpKey}`);
+
+  // Thermodynamic vs. FBA directional coherence
+  const mtbNet = metaboliteNetwork(model, human.layout);
+  const ldh = mtbNet.reactions.find((r) => r.sub.includes(pyrB) && r.prod.includes(lacB));
+  const vSyn = new Float64Array(model.rxns.length);
+  if (ldh) vSyn[ldh.rxn] = 2.0;
+  const coh = thermoFluxCoherence(model, mtbNet, sensFc, vSyn, null);
+  const ldhRow = ldh ? coh.rows.find((r) => r.rxn === ldh.rxn) : null;
+  check(!!ldhRow && ldhRow.ddg > 3.0 && ldhRow.status === "reversalRisk",
+    `thermoFluxCoherence flags reversalRisk on LDH when L-lactate rose vs pyruvate along forward FBA (ddg=+${ldhRow?.ddg?.toFixed(1)} kJ/mol)`);
+}
+
+console.log("\n== 8. v1.3 i18n keys present in all 7 languages");
 {
   const keys = ["memb.toPlain", "memb.toPlainParts", "memb.toPlainShort", "memb.choosePart",
     "sub.neighbors", "sub.neighborsNone", "sub.neighborsVia", "sub.neighborsTip", "exp.mapSvg",
@@ -295,6 +371,26 @@ console.log("\n== 7. v1.3 i18n keys present in all 7 languages");
     "pq.tryAll", "pq.tryStoich", "pq.tryAnyComp",
     "search.rxntag", "pq.elP", "pq.elS", "pq.advTitle", "pq.allowCur", "pq.allowDeoxy", "pq.allowMacro", "pq.advWarn",
     "rtag.kind", "rtag.findTip", "rtag.meta", "rtag.filterPh", "rtag.activeOnly", "rtag.none", "rtag.more", "rtag.otherTypes",
+    "rna.testTitle", "rna.testHint", "rna.testPinch", "rna.testPinchTip", "rna.testMed", "rna.testMedTip",
+    "rna.testUp", "rna.testDown", "rna.testUpShort", "rna.testDownShort", "rna.testRatios", "rna.testExport",
+    "exo.tabTable", "sh.tab", "sh.openBtn", "sh.openTitle", "sh.howH", "sh.how",
+    "sh.platform", "sh.normUnit", "sh.uCells", "sh.uPer10k", "sh.uProtein", "sh.normVal",
+    "sh.basalOcr", "sh.rotAa", "sh.oligo", "sh.fccp", "sh.acidMode", "sh.mEcar", "sh.mPer", "sh.mGlycoPer",
+    "sh.acidVal", "sh.bf", "sh.ccf", "sh.calc", "sh.example", "sh.apply", "sh.merge", "sh.mergeTitle",
+    "sh.uptake", "sh.secretion", "sh.coupling", "sh.leak", "sh.spare", "sh.glycAtp",
+    "seahorse.err.biomass", "seahorse.err.empty", "seahorse.err.neg", "seahorse.warn.noRot", "seahorse.warn.co2Dom",
+    "data.guideTitle", "data.guideTable", "data.exoMedTitle", "data.exoShTitle", "data.exoShHint", "data.mtbCardTitle", "data.rnaBasalTitle", "data.rnaBasalHint", "data.rnaDiffTitle", "data.rnaDiffHint",
+    "reg.univWarn", "reg.univLink", "reg.degWarn", "reg.ctxConflictMsg", "reg.ctxRescuedMsg", "reg.ctxPenalty", "reg.ctxRescue", "reg.ctxUnrescue",
+    "rna.scTitle", "rna.scHint", "rna.scConc", "rna.scThMet", "rna.scThPred", "rna.scThObs",
+    "rna.sc.confirmed", "rna.sc.contradicted", "rna.sc.buffered", "rna.sc.unmeasured",
+    "mtb.ovTitle", "mtb.sensorsTitle", "mtb.thSensor", "mtb.thFold", "mtb.thInterp",
+    "sens.axis.energy", "sens.axis.redoxCyt", "sens.axis.redoxMito", "sens.axis.oxidative", "sens.axis.methylation", "sens.axis.tca",
+    "sens.stable", "sens.energyUp", "sens.energyDown", "sens.redoxRed", "sens.redoxOx", "sens.shuttleUp", "sens.shuttleDown",
+    "sens.oxBetter", "sens.oxStress", "sens.methUp", "sens.methDown", "sens.sdhBlock", "sens.sdhActive", "sens.idhBlock", "sens.idhActive", "sens.glsDown", "sens.glsUp",
+    "mtb.designTracer", "mtb.designTracerMet", "des.applyBest",
+    "mtb.thermoTitle", "mtb.thermoOppShort", "mtb.thermoHint", "mtb.thRxn", "mtb.thStatus",
+    "mtb.thermo.reversalRisk", "mtb.thermo.opposes", "mtb.thermo.supports",
+    "sum.downloadHint", "exp.mtbSensors", "exp.mtbThermo", "exp.rnaScorecard",
     ...RXN_TAGS.flatMap((x) => [`rtag.${x.id}`, `rtag.desc.${x.id}`])];
   const mainI18n = fs.readFileSync(path.join(ROOT, "js/i18n.js"), "utf8");
   for (const k of keys) {
