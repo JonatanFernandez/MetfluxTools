@@ -10,6 +10,9 @@ import { ModelIndex } from "../js/modelindex.js";
 import { buildCellLayout } from "../js/celllayout.js";
 import { buildMembraneFamilies, subsystemFamily, buildEtcScene, buildMembraneScene } from "../js/scenes/membrane.js";
 import { buildRegulonScene, buildFocusScene } from "../js/scenes/regulon.js";
+import { findMetabolicPaths, suggestElementForBase } from "../js/core/pathfind.js";
+import { buildPathQueryScene } from "../js/scenes/pathquery.js";
+import { RXN_TAGS, classifyReaction, buildReactionTagIndex } from "../js/core/rxntags.js";
 import { regulonRoutes } from "../js/core/reginfer.js";
 import { Canvas2Svg } from "../js/export/mapsvg.js";
 
@@ -208,14 +211,91 @@ console.log("\n== 5. publication vector SVG exporter (Canvas2Svg)");
   check(xml.includes("<radialGradient ") && xml.includes("stroke-dasharray=\"4,3\"") && xml.includes("ATP &amp; ADP &lt;test&gt;"), "Canvas2Svg preserves gradients, dashes and XML escaping");
 }
 
-console.log("\n== 6. v1.3 i18n keys present in all 7 languages");
+console.log("\n== 6. ad-hoc metabolic pathfinder (A -> B) & DAG scene (Human-GEM)");
+{
+  const { model, index } = loadGem("human-gem");
+  const structures = JSON.parse(fs.readFileSync(path.join(ROOT, "data/human-gem/structures.json"), "utf8"));
+  const atommaps = JSON.parse(fs.readFileSync(path.join(ROOT, "data/human-gem/atommaps.json"), "utf8"));
+  const findBase = (rx) => model.bases.findIndex((b) => rx.test(b.n));
+  const glc = findBase(/^glucose$/i);
+  const pyr = findBase(/^pyruvate$/i);
+  const gln = findBase(/^glutamine$/i);
+  const ump = findBase(/^UMP$/i);
+  check(glc >= 0 && pyr >= 0 && gln >= 0 && ump >= 0, "found benchmark bases (glucose, pyruvate, glutamine, UMP)");
+  check(suggestElementForBase(model, glc) === "any", "suggestElementForBase(glucose) === any");
+
+  const rChem = findMetabolicPaths({ model, index, structures, atommaps, frame: null, ctxBlock: null },
+    { fromBase: glc, toBase: pyr, mode: "all", element: "any", noTransport: true, maxPaths: 6 });
+  check(rChem.paths.length >= 2, `glucose -> pyruvate (any, noTransport): found ${rChem.paths.length} routes in ${Math.round(rChem.stats.searchedMs)} ms`);
+  check(rChem.paths.every((p) => p.edges.every((e) => !e.transport)), "noTransport routes contain zero pure transport steps");
+
+  const rFull = findMetabolicPaths({ model, index, structures, atommaps, frame: null, ctxBlock: null },
+    { fromBase: glc, toBase: pyr, mode: "all", element: "C", noTransport: false, maxPaths: 6 });
+  check(rFull.paths.length >= 2, `glucose -> pyruvate (C, with transports): found ${rFull.paths.length} routes`);
+
+  const rNit = findMetabolicPaths({ model, index, structures, atommaps, frame: null, ctxBlock: null },
+    { fromBase: gln, toBase: ump, mode: "all", element: "N", noTransport: true, maxPaths: 5 });
+  check(rNit.paths.length >= 1, `glutamine -> UMP (N, noTransport): found ${rNit.paths.length} nitrogen-conserving route(s)`);
+
+  const metB = findBase(/^methionine$/i), cysB = findBase(/^cysteine$/i);
+  const rSul = findMetabolicPaths({ model, index, structures, atommaps, frame: null, ctxBlock: null },
+    { fromBase: metB, toBase: cysB, mode: "all", element: "S", noTransport: true, maxPaths: 3 });
+  check(rSul.paths.length >= 1, `methionine -> cysteine (S, transsulfuration): found ${rSul.paths.length} sulfur-conserving route(s)`);
+
+  // Verify default filters exclude protein/tRNA macromolecule and deoxy shortcuts
+  const proB = findBase(/^proline$/i);
+  const rPro = findMetabolicPaths({ model, index, structures, atommaps, frame: null, ctxBlock: null },
+    { fromBase: gln, toBase: proB, mode: "all", element: "any", noTransport: true, maxPaths: 3 });
+  check(rPro.paths.length >= 1 && rPro.paths.every((p) => p.nodes.every((b) => !/^\[protein|^apo[A-Z0-9]|tRNA\(/i.test(model.bases[b].n))),
+    `glutamine -> proline excludes macromolecular/tRNA shortcuts by default (${rPro.paths.length} clean routes)`);
+
+  // Reaction tagger coverage & canonical checks
+  const tagIdx = buildReactionTagIndex(model);
+  let tagged = 0;
+  for (const ts of tagIdx.tagsOfRxn) if (ts.length) tagged++;
+  check(tagged / model.rxns.length > 0.9, `buildReactionTagIndex covers ${(100 * tagged / model.rxns.length).toFixed(1)}% of Human-GEM reactions`);
+  check(tagIdx.rxnsByTag.get("carboxylation").length >= 10, `carboxylation tag has ${tagIdx.rxnsByTag.get("carboxylation").length} reactions`);
+  check(tagIdx.rxnsByTag.get("transamination").length >= 20, `transamination tag has ${tagIdx.rxnsByTag.get("transamination").length} reactions`);
+  check(tagIdx.rxnsByTag.get("phosphorylation").length >= 100, `phosphorylation tag has ${tagIdx.rxnsByTag.get("phosphorylation").length} reactions`);
+
+  // Avoid an intermediate metabolite from route 0 and verify it is excluded from all returned routes
+  const midBase = rChem.paths[0].nodes[Math.floor(rChem.paths[0].nodes.length / 2)];
+  const rAvoid = findMetabolicPaths({ model, index, structures, atommaps, frame: null, ctxBlock: null },
+    { fromBase: glc, toBase: pyr, mode: "all", element: "C", noTransport: true, maxPaths: 4, avoidBases: [midBase] });
+  check(rAvoid.paths.every((p) => !p.nodes.includes(midBase)), `avoidBases cleanly excludes ${model.bases[midBase].n} (${rAvoid.paths.length} alternative routes)`);
+
+  // Build DAG scene (with and without co-reactants) and check geometry
+  const { scene: sc0, pathNodeSets } = buildPathQueryScene({ model, index, frame: null, showCo: false }, rChem);
+  check(sc0 && sc0.kind === "sub" && sc0.pathQuery && sc0.nodes.length >= 5, `buildPathQueryScene valid (${sc0?.nodes.length} nodes, ${pathNodeSets.length} route sets)`);
+  check(sc0.nodes.every((n) => Number.isFinite(n.x) && Number.isFinite(n.y)), "buildPathQueryScene: all coordinates finite");
+  const fromNode = sc0.nodes.find((n) => n.endpoint === "from");
+  const toNode = sc0.nodes.find((n) => n.endpoint === "to");
+  check(fromNode && toNode && fromNode.x < toNode.x, `buildPathQueryScene lays out left-to-right (from.x=${fromNode?.x.toFixed(1)} < to.x=${toNode?.x.toFixed(1)})`);
+  const { scene: scCo } = buildPathQueryScene({ model, index, frame: null, showCo: true }, rChem);
+  check(scCo && scCo.nodes.length >= sc0.nodes.length, `buildPathQueryScene(showCo=true) attaches co-reactants (${scCo.nodes.length} vs ${sc0.nodes.length} nodes)`);
+}
+
+console.log("\n== 7. v1.3 i18n keys present in all 7 languages");
 {
   const keys = ["memb.toPlain", "memb.toPlainParts", "memb.toPlainShort", "memb.choosePart",
     "sub.neighbors", "sub.neighborsNone", "sub.neighborsVia", "sub.neighborsTip", "exp.mapSvg",
     "h.blocked", "h.blockedTitle", "sum.metValueEqTip",
     "quick.title", "quick.hide", "quick.show", "quick.explore.t", "quick.explore.d",
     "quick.simulate.t", "quick.simulate.d", "quick.interpret.t", "quick.interpret.d",
-    "quick.demos", "quick.tour", "rxn.altTrans", "rxn.altTransHint", "h.adaptiveFixed"];
+    "quick.demos", "quick.tour", "rxn.altTrans", "rxn.altTransHint", "h.adaptiveFixed", "nav.backTo",
+    "reg.viewInPath", "reg.viewInPaths", "reg.viewInPathTip", "reg.choosePath", "reg.choosePathTip",
+    "reg.openFullPath", "reg.inPathBanner", "reg.backToReg", "reg.clearMark",
+    "cm.pathFrom", "pq.btnTitle", "pq.title", "pq.kind", "pq.from", "pq.to", "pq.phFrom", "pq.phTo",
+    "pq.anyComp", "pq.compTitle", "pq.swap", "pq.modeTitle", "pq.modeActive", "pq.modeAll",
+    "pq.elTitle", "pq.elC", "pq.elN", "pq.elAny", "pq.elStoich", "pq.kTitle", "pq.kOpt",
+    "pq.noTransport", "pq.noTransportTip", "pq.hideTransPill", "pq.showTransPill", "pq.showCo",
+    "pq.showCoTip", "pq.go", "pq.edit", "pq.fromHere", "pq.needBoth", "pq.avoiding", "pq.clearAvoid",
+    "pq.avoidMetTip", "pq.avoidRxnTip", "pq.summary", "pq.steps", "pq.pathways",
+    "pq.empty.noPath", "pq.empty.noFlux", "pq.empty.same", "pq.empty.noEndpoint", "pq.empty.invalid",
+    "pq.tryAll", "pq.tryStoich", "pq.tryAnyComp",
+    "search.rxntag", "pq.elP", "pq.elS", "pq.advTitle", "pq.allowCur", "pq.allowDeoxy", "pq.allowMacro", "pq.advWarn",
+    "rtag.kind", "rtag.findTip", "rtag.meta", "rtag.filterPh", "rtag.activeOnly", "rtag.none", "rtag.more", "rtag.otherTypes",
+    ...RXN_TAGS.flatMap((x) => [`rtag.${x.id}`, `rtag.desc.${x.id}`])];
   const mainI18n = fs.readFileSync(path.join(ROOT, "js/i18n.js"), "utf8");
   for (const k of keys) {
     const hits = mainI18n.split(`"${k}"`).length - 1;
