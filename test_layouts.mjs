@@ -138,6 +138,12 @@ console.log("\n== 2. joint membrane scenes & OxPhos ETC scene (Human-GEM)");
     check(cytInOrg === 0, `${name}: zero cytosolic metabolites inside organelles (${cytInOrg})`);
   }
 
+  const tcaSs = model.subsystems.findIndex((s) => /tricarboxylic acid/i.test(s));
+  const tcaFam = subsystemFamily(model, index, isDrawable, tcaSs, famMap, compsCache);
+  const tcaSc = buildMembraneScene({ model, index, frame: null, compColor, locName }, tcaFam.base, tcaFam.parts);
+  const tcaBorrowed = tcaSc.nodes.filter((n) => n.type === 1 && n.transport && n.altTrans?.length);
+  check(tcaBorrowed.length >= 5, `TCA membraneScene borrows bridging transporters (${tcaBorrowed.length} bridges, e.g. ${tcaBorrowed.slice(0, 3).map((n) => n.label).join(", ")})`);
+
   const oxSs = model.subsystems.findIndex((s) => /oxidative phosphoryl/i.test(s));
   const etc = buildEtcScene({ model, index, frame: null, compColor, t: (k) => k }, oxSs);
   const shapes = new Set((etc?.regions || []).map((r) => r.shape).filter(Boolean));
@@ -206,10 +212,10 @@ console.log("\n== 6. v1.3 i18n keys present in all 7 languages");
 {
   const keys = ["memb.toPlain", "memb.toPlainParts", "memb.toPlainShort", "memb.choosePart",
     "sub.neighbors", "sub.neighborsNone", "sub.neighborsVia", "sub.neighborsTip", "exp.mapSvg",
-    "h.blocked", "h.blockedTitle",
+    "h.blocked", "h.blockedTitle", "sum.metValueEqTip",
     "quick.title", "quick.hide", "quick.show", "quick.explore.t", "quick.explore.d",
     "quick.simulate.t", "quick.simulate.d", "quick.interpret.t", "quick.interpret.d",
-    "quick.demos", "quick.tour"];
+    "quick.demos", "quick.tour", "rxn.altTrans", "rxn.altTransHint", "h.adaptiveFixed"];
   const mainI18n = fs.readFileSync(path.join(ROOT, "js/i18n.js"), "utf8");
   for (const k of keys) {
     const hits = mainI18n.split(`"${k}"`).length - 1;
