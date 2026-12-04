@@ -23,6 +23,8 @@ import { presetMedium, applyMedium, findExchanges } from "../js/core/medium.js";
 import { packPoolMeta, runPoolPrediction } from "../js/core/poolpredict.js";
 import { pathwayExternalLinks } from "../js/core/pathwaylinks.js";
 import { geneExternalLinks, formatGprHtml } from "../js/core/genelinks.js";
+import { MAP_LAYERS, buildPoolLayerData, buildRnaPoolsLayerData, buildMultiomicsLayerData, buildThermoCohLayerData } from "../js/core/maplayers.js";
+import { setMapTheme, setMapLook, layerColors, deltaColor } from "../js/ui/mapview.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let fails = 0;
@@ -440,6 +442,62 @@ console.log("\n== 8. pool accumulation & depletion predictor (MOMA-slack, MDF, C
   }
 }
 
+console.log("\n== 8c. map visualization layers, theme adaptation & non-overlapping HUD");
+{
+  const { model, index } = human;
+  const G = index.pathwayGroups;
+  // Synthetic pool layer (combined MOMA + MDF)
+  const sucM = model.mets.findIndex((m) => /^succinate$/i.test(model.bases[m.b].n) && m.c === "m");
+  const fumM = model.mets.findIndex((m) => /^fumarate$/i.test(model.bases[m.b].n) && m.c === "m");
+  const fakePools = {
+    mode: "both", hasRef: true,
+    combined: [
+      { base: model.mets[sucM].b, met: sucM, name: "succinate", delta: 0.45, dMdf: 2.8, direction: 1, source: "consensus" },
+      { base: model.mets[fumM].b, met: fumM, name: "fumarate", delta: -0.30, dMdf: -2.1, direction: -1, source: "consensus" },
+    ],
+    moma: { rows: [], byMet: [[sucM, 0.45], [fumM, -0.30]] },
+    mdf: { ok: true, byBase: [[model.mets[sucM].b, 3.2, 5.0], [model.mets[fumM].b, 0.01, -3.3]] },
+  };
+  const pLayer = buildPoolLayerData(model, G, fakePools, "e");
+  check(!!pLayer && pLayer.sub.scoreByMet.get(sucM) > 0.5 && pLayer.sub.srcByMet.get(sucM) === "consensus", "buildPoolLayerData maps succinate accumulation with consensus source");
+  check(pLayer.sub.scoreByMet.get(fumM) < -0.5, "buildPoolLayerData maps fumarate depletion (< -0.5)");
+  check(pLayer.global.topByG.some((arr) => arr.some((x) => x.name === "succinate")), "buildPoolLayerData aggregates top pool shifts to global pathway groups");
+
+  // RNA-seq -> pools, Multi-omics concordance & Thermo coherence layers
+  const rnaMap = new Map([["PHGDH", { gene: "PHGDH", log2fc: 2.5, stat: 8, q: 1e-6 }], ["SHMT1", { gene: "SHMT1", log2fc: -2.0, stat: -6, q: 1e-4 }]]);
+  const rnaSum = summarizeRnaOnModel(model, rnaMap);
+  const pred = predictTestableMetabolites(model, index, rnaSum, { limit: 30 });
+  const rpLayer = buildRnaPoolsLayerData(model, G, pred, "e");
+  check(!!rpLayer && rpLayer.sub.scoreByMet.size > 0, `buildRnaPoolsLayerData maps ${rpLayer?.sub?.scoreByMet?.size || 0} transcriptionally pushed metabolites`);
+  const serB = model.bases.findIndex((b) => /^serine$/i.test(b.n));
+  const sc = compareRnaMetabolitePredictions(pred, new Map([[serB, -1.6]]), new Map([[serB, 0.002]]));
+  const moLayer = buildMultiomicsLayerData(model, G, { fcByMet: new Map(), sigMets: new Set(), obsRxns: new Set(), topSteps: new Set() }, null, rnaSum, null, sc, "e");
+  check(!!moLayer && [...moLayer.sub.statusByMet.values()].includes("contradicted"), "buildMultiomicsLayerData flags contradicted post-transcriptional metabolites");
+  const thLayer = buildThermoCohLayerData(model, G, { rows: [{ rxn: 0, name: "R0", ss: "TCA", ddg: 8.5, status: "reversalRisk" }], nReversal: 1, nOpposes: 1, nSupports: 0 });
+  check(!!thLayer && thLayer.sub.statusByRxn.get(0) === "reversalRisk", "buildThermoCohLayerData maps reversalRisk status on reactions & pathway groups");
+
+  // Theme & Appearance palette reactivity
+  setMapTheme("dark");
+  const lcDark = layerColors();
+  setMapTheme("light");
+  const lcLight = layerColors();
+  check(lcDark.ok !== lcLight.ok && lcDark.bad !== lcLight.bad && lcDark.skel !== lcLight.skel, "layerColors() adapts cleanly between dark and light themes");
+  setMapTheme("dark");
+  const dDef = deltaColor(0.8);
+  setMapLook({ delta: "redblue" });
+  const dRb = deltaColor(0.8);
+  setMapLook({ delta: "default" });
+  check(dDef !== dRb, "deltaColor() updates live when Appearance colour scale changes");
+
+  // Non-overlapping HUD & Gibbs moved to #layerSel in index.html
+  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  const qtyBlock = html.slice(html.indexOf('id="qtySel"'), html.indexOf('</select>', html.indexOf('id="qtySel"')));
+  const layerBlock = html.slice(html.indexOf('id="layerSel"'), html.indexOf('</select>', html.indexOf('id="layerSel"')));
+  check(html.includes('id="stageTop"') && html.includes('id="stageLeft"') && html.includes('id="stageRight"') && html.includes('id="mapFocusBar"'), "index.html structures map HUD into #stageTop (#stageLeft + #stageRight with #mapFocusBar)");
+  check(!qtyBlock.includes('value="dg"'), "Gibbs free energy (dg) moved out of #qtySel (Lines)");
+  check(MAP_LAYERS.every((l) => layerBlock.includes(`value="${l.id}"`)), `index.html #layerSel contains all ${MAP_LAYERS.length} map visualization layers`);
+}
+
 console.log("\n== 9. v1.3 i18n keys present in all 7 languages");
 {
   const keys = ["memb.toPlain", "memb.toPlainParts", "memb.toPlainShort", "memb.choosePart",
@@ -497,6 +555,14 @@ console.log("\n== 9. v1.3 i18n keys present in all 7 languages");
     "sub.extLinks", "sub.comps", "tour.pools.t", "tour.pools.b",
     "rxn.dirFwd", "rxn.dirRev", "rxn.dirZero", "rxn.dirRevExplain",
     "gene.aliases", "gene.locus", "gene.subcell", "gene.diseases",
+    "qty.title", "layer.label", "layer.title", "layer.gSim", "layer.gOmics",
+    "layer.flux", "layer.pools", "layer.dg", "layer.flex",
+    "layer.mtb", "layer.rna", "layer.rnaPools", "layer.multiomics", "layer.thermoCoh",
+    "layer.need.flux", "layer.need.pools", "layer.need.dg", "layer.need.flex",
+    "layer.need.mtb", "layer.need.rna", "layer.need.rnaPools", "layer.need.multiomics", "layer.need.thermoCoh",
+    "layer.showOnMap", "layer.onMap", "layer.backFlux",
+    "layer.leg.skel", "layer.leg.poolsConsensus", "layer.leg.poolsMixed",
+    "layer.leg.rnaPinch", "layer.leg.rnaMedium", "layer.leg.moMet", "layer.leg.moGlobalFill", "layer.leg.moContra",
     ...RXN_TAGS.flatMap((x) => [`rtag.${x.id}`, `rtag.desc.${x.id}`])];
   const mainI18n = fs.readFileSync(path.join(ROOT, "js/i18n.js"), "utf8");
   for (const k of keys) {
