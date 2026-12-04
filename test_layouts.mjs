@@ -14,7 +14,7 @@ import { findMetabolicPaths, suggestElementForBase } from "../js/core/pathfind.j
 import { buildPathQueryScene } from "../js/scenes/pathquery.js";
 import { RXN_TAGS, classifyReaction, buildReactionTagIndex } from "../js/core/rxntags.js";
 import { regulonRoutes, summarizeRnaOnModel, predictTestableMetabolites, detectContextRnaConflicts, compareRnaMetabolitePredictions } from "../js/core/reginfer.js";
-import { metaboliteNetwork, physiologicalSensors, thermoFluxCoherence } from "../js/core/metcontrast.js";
+import { metaboliteNetwork, physiologicalSensors, thermoFluxCoherence, detectMetabolomicsFormat, parseDiffMetTable, parseAbsoluteMetTable, concMapsFromSplit, absoluteSensors, absoluteThermoCoherence, compareAbsoluteWithMdf } from "../js/core/metcontrast.js";
 import { SEAHORSE_EXAMPLE, convertSeahorse } from "../js/core/seahorse.js";
 import { Canvas2Svg } from "../js/export/mapsvg.js";
 import loadHighs from "../vendor/highs/highs.mjs";
@@ -24,7 +24,7 @@ import { packPoolMeta, runPoolPrediction } from "../js/core/poolpredict.js";
 import { pathwayExternalLinks } from "../js/core/pathwaylinks.js";
 import { geneExternalLinks, formatGprHtml } from "../js/core/genelinks.js";
 import { MAP_LAYERS, buildPoolLayerData, buildRnaPoolsLayerData, buildMultiomicsLayerData, buildThermoCohLayerData } from "../js/core/maplayers.js";
-import { setMapTheme, setMapLook, layerColors, deltaColor } from "../js/ui/mapview.js";
+import { setMapTheme, setMapLook, layerColors, deltaColor, SCALES, NODE_SHAPES, NODE_SIZE_RANGE, nodeStyle, nodeShapePath, nodeShapeSvg } from "../js/ui/mapview.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let fails = 0;
@@ -508,11 +508,26 @@ console.log("\n== 8c. map visualization layers, theme adaptation & non-overlappi
   const lcLight = layerColors();
   check(lcDark.ok !== lcLight.ok && lcDark.bad !== lcLight.bad && lcDark.skel !== lcLight.skel, "layerColors() adapts cleanly between dark and light themes");
   setMapTheme("dark");
-  const dDef = deltaColor(0.8);
-  setMapLook({ delta: "redblue" });
-  const dRb = deltaColor(0.8);
   setMapLook({ delta: "default" });
-  check(dDef !== dRb, "deltaColor() updates live when Appearance colour scale changes");
+  const dDef = deltaColor(0.8);
+  const dDown = deltaColor(-0.8);
+  check(dDown.includes("52,190,108") && dDef.includes("235,72,72"), "default delta scale is Green (negative log2FC) -> Red (positive log2FC)");
+  setMapLook({ delta: "redgreen" });
+  const dRgUp = deltaColor(0.8);
+  setMapLook({ delta: "blueorange" });
+  const dBoUp = deltaColor(0.8);
+  setMapLook({ delta: "default" });
+  check(dRgUp !== dDef && dBoUp !== dDef, "deltaColor() updates live across Green-Red, Red-Green, Blue-Orange and expanded palettes");
+  check(Object.keys(SCALES.delta).length >= 8 && Object.keys(SCALES.enrich).length >= 8 && Object.keys(SCALES.energy).length >= 5 && Object.keys(SCALES.flux).length >= 8,
+    `expanded SCALES palettes available (delta=${Object.keys(SCALES.delta).length}, enrich=${Object.keys(SCALES.enrich).length}, energy=${Object.keys(SCALES.energy).length}, flux=${Object.keys(SCALES.flux).length})`);
+  setMapLook({ metSize: "10", rxnSize: "1000", metShape: "hexagon", rxnShape: "star" });
+  const nsCustom = nodeStyle();
+  check(Math.abs(nsCustom.metScale - 0.1) < 1e-6 && Math.abs(nsCustom.rxnScale - 10) < 1e-6 && nsCustom.metShape === "hexagon" && nsCustom.rxnShape === "star" && NODE_SIZE_RANGE.min === 10 && NODE_SIZE_RANGE.max === 1000,
+    "setMapLook updates logarithmic node sizes (10%-1000%, ÷10 to ×10) and marker shapes (met=hexagon, rxn=star)");
+  const shapeCtx = new Canvas2Svg(200, 100);
+  for (const sh of NODE_SHAPES) { nodeShapePath(shapeCtx, sh, 40, 40, 10); shapeCtx.fill(); }
+  check(shapeCtx.toSvg().includes("<path ") && NODE_SHAPES.every((sh) => nodeShapeSvg(sh).includes("<svg")), `all ${NODE_SHAPES.length} node shapes render cleanly to Canvas2Svg and inline SVG`);
+  setMapLook({ metSize: "100", rxnSize: "100", metShape: "circle", rxnShape: "diamond" });
 
   // Non-overlapping HUD & Gibbs moved to #layerSel in index.html
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
@@ -521,6 +536,60 @@ console.log("\n== 8c. map visualization layers, theme adaptation & non-overlappi
   check(html.includes('id="stageTop"') && html.includes('id="stageLeft"') && html.includes('id="stageRight"') && html.includes('id="mapFocusBar"'), "index.html structures map HUD into #stageTop (#stageLeft + #stageRight with #mapFocusBar)");
   check(!qtyBlock.includes('value="dg"'), "Gibbs free energy (dg) moved out of #qtySel (Lines)");
   check(MAP_LAYERS.every((l) => layerBlock.includes(`value="${l.id}"`)), `index.html #layerSel contains all ${MAP_LAYERS.length} map visualization layers`);
+}
+
+console.log("\n== 8d. differential & absolute molar intracellular metabolomics");
+{
+  const { model } = human;
+  const diffTxt = "metabolite\tlog2FC\tpadj\nSuccinate\t2.5\t0.001\nFumarate\t-1.8\t0.004\nMalate\t-1.1\t0.02";
+  check(detectMetabolomicsFormat(diffTxt).mode === "diff", "detectMetabolomicsFormat recognises precomputed log2FC/padj table");
+  const dp = parseDiffMetTable(diffTxt);
+  check(dp.errors.length === 0 && dp.rows.length === 3 && dp.hasSig && Math.abs(dp.rows[0].log2fc - 2.5) < 1e-6, "parseDiffMetTable parses log2FC and padj cleanly");
+
+  const linTxt = "metabolite,FC,pvalue\nSuccinate,4.0,0.001\nFumarate,0.25,0.01";
+  const dl = parseDiffMetTable(linTxt);
+  check(dl.fromLinearFc && dl.bhApplied && Math.abs(dl.rows[0].log2fc - 2.0) < 1e-6 && dl.rows[0].q <= 0.01, "parseDiffMetTable converts linear FC -> log2 and applies BH FDR to raw p-values");
+
+  const absTxt = "metabolite\tconc_uM\nATP\t4000\nADP\t500\nAMP\t50\nGSH\t5000\nGSSG\t100";
+  const detAbs = detectMetabolomicsFormat(absTxt);
+  check(detAbs.mode === "abs" && detAbs.unit === "uM", "detectMetabolomicsFormat recognises absolute molar table and µM unit");
+  const ap = parseAbsoluteMetTable(absTxt, "uM");
+  check(ap.errors.length === 0 && !ap.looksLikeRelative && Math.abs(ap.rows[0].concMm - 4.0) < 1e-6, "parseAbsoluteMetTable converts µM -> mM accurately");
+  const relTrap = parseAbsoluteMetTable("metabolite\tconc\nATP\t1.5e7\nADP\t8.2e6", "mM");
+  check(relTrap.looksLikeRelative === true, "parseAbsoluteMetTable flags uncalibrated peak areas (looksLikeRelative=true)");
+  const bOf = (rx) => model.bases.findIndex((b) => rx.test(b.n));
+  const twoGrpTrap = parseAbsoluteMetTable("metabolite\tWT_1\tWT_2\tKO_1\tKO_2\nATP\t4.1\t3.9\t2.0\t2.2", "mM");
+  check(twoGrpTrap.detectedGroups.length === 2 && twoGrpTrap.detectedGroups[0] === "WT" && twoGrpTrap.detectedGroups[1] === "KO",
+    `parseAbsoluteMetTable detects 2-group replicate table (${twoGrpTrap.detectedGroups.join(" vs ")}) so user is guided to Sample matrix A vs B`);
+  const splitAbs = concMapsFromSplit([{ label: "ATP", a: [4.0, 4.0], b: [2.0, 2.0] }], (lbl) => (lbl === "ATP" ? bOf(/^ATP$/i) : undefined), "mM");
+  check(Math.abs(splitAbs.concMmA.get(bOf(/^ATP$/i)) - 4.0) < 1e-6 && Math.abs(splitAbs.concMmB.get(bOf(/^ATP$/i)) - 2.0) < 1e-6,
+    "concMapsFromSplit computes calibrated A and B molar concentrations for simultaneous contrast + absolute biochemistry");
+
+  const concMap = new Map([
+    [bOf(/^ATP$/i), 4.0], [bOf(/^ADP$/i), 0.5], [bOf(/^AMP$/i), 0.05],
+    [bOf(/^GSH$|^(?:reduced )?glutathione$/i), 5.0], [bOf(/^GSSG$|^oxidized glutathione$|^glutathione disulfide$/i), 0.1],
+  ]);
+  const sens = absoluteSensors(model, concMap);
+  const aec = sens.find((x) => x.id === "aec");
+  const gsh = sens.find((x) => x.id === "gsh_gssg");
+  check(!!aec && Math.abs(aec.value - (4.25 / 4.55)) < 1e-3 && aec.status === "ok", `absoluteSensors computes healthy Adenylate Energy Charge (${aec?.fmtVal})`);
+  check(!!gsh && Math.abs(gsh.value - 50) < 1e-6 && gsh.status === "ok", `absoluteSensors computes exact GSH/GSSG molar ratio (${gsh?.fmtVal})`);
+
+  const mdfMock = { ok: true, byBase: [[bOf(/^ATP$/i), 3.8, 5.2], [bOf(/^ADP$/i), 0.6, 2.5], [bOf(/^AMP$/i), 0.08, -0.3]] };
+  const cmp = compareAbsoluteWithMdf(model, concMap, mdfMock);
+  check(!!cmp && cmp.nMatched === 3 && Math.abs(cmp.spearman - 1.0) < 1e-6, `compareAbsoluteWithMdf computes exact Spearman ρ = ${cmp?.spearman?.toFixed(2)}`);
+
+  const netH = metaboliteNetwork(model, human.layout);
+  const sdhJ = model.rxns.findIndex((r) => r.id === "MAR04652");
+  const vMock = new Float64Array(model.rxns.length);
+  const sucB = bOf(/^succinate$/i), fumB = bOf(/^fumarate$/i);
+  if (sdhJ >= 0) {
+    // Orient flux from succinate -> fumarate (whichever sign MAR04652 declares)
+    const sIdx = model.rxns[sdhJ].m.findIndex((m) => model.mets[m].b === sucB);
+    vMock[sdhJ] = sIdx >= 0 && model.rxns[sdhJ].c[sIdx] > 0 ? -1.0 : 1.0;
+  }
+  const thAbs = absoluteThermoCoherence(model, netH, new Map([[sucB, 0.01], [fumB, 10.0]]), vMock, { MAR04652: [0.0, 1.0] });
+  check(thAbs.isAbsolute && thAbs.nReversalRisk >= 1, `absoluteThermoCoherence flags high-product reaction as uphill reversalRisk (+${thAbs.rows[0]?.ddg?.toFixed(1)} kJ/mol)`);
 }
 
 console.log("\n== 9. v1.3 i18n keys present in all 7 languages");
@@ -588,6 +657,17 @@ console.log("\n== 9. v1.3 i18n keys present in all 7 languages");
     "layer.showOnMap", "layer.onMap", "layer.backFlux",
     "layer.leg.skel", "layer.leg.poolsConsensus", "layer.leg.poolsMixed",
     "layer.leg.rnaPinch", "layer.leg.rnaMedium", "layer.leg.moMet", "layer.leg.moGlobalFill", "layer.leg.moContra",
+    "mtb.tabMatrix", "mtb.tabDiff", "mtb.tabAbs", "mtb.scaleUnit", "mtb.unitRel", "mtb.absTwoGroups", "mtb.absSwitchMatrix", "mtb.absContrastTitle", "mtb.absValA", "mtb.absValB", "mtb.pasteDiff", "mtb.pasteAbs", "mtb.howDiff", "mtb.howAbs",
+    "mtb.diffCenter", "mtb.diffSummary", "mtb.diffLinConv", "mtb.diffBhConv", "mtb.diffNoSig", "mtb.diffShiftWarn", "mtb.diffCentered", "mtb.diffNoPerm",
+    "mtb.absWarn", "mtb.absUnit", "mtb.absPinMdf", "mtb.absLooksRel", "mtb.absSummary", "mtb.absOvTitle",
+    "mtb.absSensorsTitle", "mtb.absRatioVal", "mtb.absThermoTitle", "mtb.absThermoHint", "mtb.absMdfTitle", "mtb.absMeas", "mtb.absRunMdf", "mtb.absListTitle",
+    "mtb.absLegendTitle", "mtb.absLegendTop", "mtb.abs.aecHigh", "mtb.abs.aecMid", "mtb.abs.aecLow", "mtb.abs.ratioNote",
+    "look.hNodes", "look.metSize", "look.rxnSize", "look.metShape", "look.rxnShape",
+    "look.shape.circle", "look.shape.diamond", "look.shape.square", "look.shape.triangle", "look.shape.hexagon", "look.shape.star",
+    "look.delta.default", "look.delta.redgreen", "look.delta.blueorange", "look.delta.tealamber", "look.delta.cyanmagenta", "look.delta.brownteal",
+    "look.enrich.inferno", "look.enrich.cividis", "look.enrich.magma", "look.enrich.ylgnbu",
+    "look.energy.tealcoral", "look.energy.viridis", "look.energy.crimson",
+    "look.flux.rose", "look.flux.gold", "look.flux.teal",
     ...RXN_TAGS.flatMap((x) => [`rtag.${x.id}`, `rtag.desc.${x.id}`])];
   const mainI18n = fs.readFileSync(path.join(ROOT, "js/i18n.js"), "utf8");
   for (const k of keys) {
