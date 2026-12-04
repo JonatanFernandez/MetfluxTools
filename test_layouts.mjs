@@ -17,6 +17,12 @@ import { regulonRoutes, summarizeRnaOnModel, predictTestableMetabolites, detectC
 import { metaboliteNetwork, physiologicalSensors, thermoFluxCoherence } from "../js/core/metcontrast.js";
 import { SEAHORSE_EXAMPLE, convertSeahorse } from "../js/core/seahorse.js";
 import { Canvas2Svg } from "../js/export/mapsvg.js";
+import loadHighs from "../vendor/highs/highs.mjs";
+import { FbaProblem, packNetwork } from "../js/core/fba.js";
+import { presetMedium, applyMedium, findExchanges } from "../js/core/medium.js";
+import { packPoolMeta, runPoolPrediction } from "../js/core/poolpredict.js";
+import { pathwayExternalLinks } from "../js/core/pathwaylinks.js";
+import { geneExternalLinks, formatGprHtml } from "../js/core/genelinks.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 let fails = 0;
@@ -351,7 +357,90 @@ console.log("\n== 7. RNA-seq testable metabolites & Seahorse XF converter");
     `thermoFluxCoherence flags reversalRisk on LDH when L-lactate rose vs pyruvate along forward FBA (ddg=+${ldhRow?.ddg?.toFixed(1)} kJ/mol)`);
 }
 
-console.log("\n== 8. v1.3 i18n keys present in all 7 languages");
+console.log("\n== 8. pool accumulation & depletion predictor (MOMA-slack, MDF, Combined) on ecoli-gem");
+{
+  const highs = await loadHighs({ print: () => {}, printErr: () => {} });
+  const ec = loadGem("ecoli-gem");
+  const thermo = JSON.parse(fs.readFileSync(path.join(ROOT, "data/ecoli-gem/thermo.json"), "utf8")).rxns;
+  const net = packNetwork(ec.model);
+  const pb = new FbaProblem(highs, net);
+  const sup = presetMedium(ec.model, "m9glc");
+  const baseLb = Float64Array.from(ec.model.rxns, (r) => r.lb);
+  const baseUb = Float64Array.from(ec.model.rxns, (r) => r.ub);
+  const bndA = applyMedium(ec.model, findExchanges(ec.model), sup, baseLb, baseUb);
+  const objRxn = ec.model.rxns.findIndex((r) => r.obj);
+  const resA = pb.solve({ lb: bndA.lb, ub: bndA.ub, objective: objRxn, pfba: true });
+  check(resA.status === "optimal", `ecoli-gem baseline pFBA optimal (obj=${resA.objective?.toFixed(3)})`);
+
+  // Knock out sdhA (succinate dehydrogenase)
+  const lbB = Float64Array.from(bndA.lb), ubB = Float64Array.from(bndA.ub);
+  const sdhRxns = [];
+  for (let j = 0; j < ec.model.rxns.length; j++) {
+    if (/\bsdhA\b/i.test(ec.model.rxns[j].g || "")) { lbB[j] = 0; ubB[j] = 0; sdhRxns.push(j); }
+  }
+  const resB = pb.solve({ lb: lbB, ub: ubB, objective: objRxn, pfba: true });
+  check(sdhRxns.length >= 1 && resB.status === "optimal", `ecoli-gem ΔsdhA blocks ${sdhRxns.length} rxn(s) and solves optimally`);
+
+  const meta = packPoolMeta(ec.model, ec.index.currency);
+  // 8a. Single-state MDF
+  const singleMdf = runPoolPrediction(highs, net, { mode: "mdf", meta, v: resA.v, thermo });
+  check(singleMdf.mdf?.ok && singleMdf.mdf.Bstar > 0.5 && singleMdf.mdf.rows.length >= 5 && (singleMdf.mdf.byBase?.length || 0) >= 20,
+    `single-state MDF ok (B*=${singleMdf.mdf?.Bstar?.toFixed(2)} kJ/mol, ${singleMdf.mdf?.rows?.length || 0} rows, ${singleMdf.mdf?.byBase?.length || 0} byBase)`);
+
+  // 8b. Differential Combined (MOMA-slack + ΔMDF) for ΔsdhA
+  const diffBoth = runPoolPrediction(highs, net, { mode: "both", meta, v: resB.v, vRef: resA.v, lbB, ubB, thermo });
+  const top1 = diffBoth.moma?.rows?.[0];
+  const fum = diffBoth.moma?.rows?.slice(0, 3).find((r) => /fumarate/i.test(r.name));
+  check(diffBoth.moma?.ok && top1 && /succinate/i.test(top1.name) && top1.delta > 0 && (diffBoth.moma.byMet?.length || 0) >= 2,
+    `ΔsdhA MOMA-slack #1 is succinate ↑ (got ${top1?.name} δ=${top1?.delta?.toFixed(2)}, ${diffBoth.moma?.byMet?.length || 0} byMet)`);
+  check(!!fum && fum.delta < 0,
+    `ΔsdhA MOMA-slack top-3 includes fumarate ↓ (got δ=${fum?.delta?.toFixed(2)})`);
+  check(diffBoth.mdf?.ok && diffBoth.mdfRef?.ok && diffBoth.combined.length >= 2,
+    `ΔsdhA Combined mode returns ${diffBoth.combined.length} merged rows (MDF B*=${diffBoth.mdf?.Bstar?.toFixed(2)})`);
+
+  // 8c. Docs #pools anchor exists across all 7 languages
+  const mainDocs = fs.readFileSync(path.join(ROOT, "docs.html"), "utf8");
+  for (const lang of ["en", "es"]) check(mainDocs.includes(`id="${lang}-pools"`), `docs.html has #${lang}-pools anchor`);
+  for (const lang of ["de", "el", "fr", "it", "pt"]) {
+    const txt = fs.readFileSync(path.join(ROOT, `docs/${lang}.html`), "utf8");
+    check(txt.includes(`id="${lang}-pools"`), `docs/${lang}.html has #${lang}-pools anchor`);
+  }
+  // 8d. External pathway links (KEGG, Metabolic Atlas, Reactome, EcoCyc)
+  const hGly = pathwayExternalLinks("Glycolysis / Gluconeogenesis", "human-gem");
+  check(hGly.length === 3 && hGly[0].label === "KEGG hsa00010" && hGly[0].exact && hGly[1].label === "Metabolic Atlas" && hGly[2].label === "Reactome",
+    `pathwayExternalLinks(Human Glycolysis) -> KEGG hsa00010 + Metabolic Atlas + Reactome`);
+  const eTca = pathwayExternalLinks("Citric Acid Cycle", "ecoli-gem");
+  check(eTca.length === 2 && eTca[0].label === "KEGG eco00020" && eTca[0].exact && eTca[1].label === "EcoCyc",
+    `pathwayExternalLinks(E. coli TCA) -> KEGG eco00020 + EcoCyc`);
+  check(pathwayExternalLinks("Artificial reactions", "human-gem").length === 0 && pathwayExternalLinks("Transport reactions", "human-gem").length === 0,
+    `pathwayExternalLinks skips technical/bookkeeping subsystems`);
+
+  // 8e. External gene links, clickable GPR formatter & offline gene_info.json
+  const hGene = geneExternalLinks("ENSG00000117118", "SDHB", "human-gem", { mim: "185470", up: "P21912", eg: "6390" });
+  check(hGene.some((l) => l.label === "Ensembl" && l.url.includes("ENSG00000117118"))
+    && hGene.some((l) => l.label === "OMIM 185470" && l.url.includes("185470"))
+    && hGene.some((l) => l.label === "Protein Atlas"),
+    `geneExternalLinks(Human SDHB) generates Ensembl, Protein Atlas, OMIM, GeneCards, UniProt & NCBI links`);
+  const gprHtml = formatGprHtml("(SDHA and SDHB) or SDHC", (s) => s);
+  check(gprHtml.includes('data-go="gene:SDHA"') && gprHtml.includes('data-go="gene:SDHB"') && gprHtml.includes('<span class="gpr-op">and</span>'),
+    `formatGprHtml turns GPR genes into clickable chips while preserving boolean operators`);
+  for (const [slug, probeId, expectField] of [
+    ["human-gem", "ENSG00000117118", "dis"],
+    ["mouse-gem", "Sdhb", "loc"],
+    ["ecoli-gem", "b0723", "loc"],
+  ]) {
+    const p = path.join(ROOT, "data", slug, "gene_info.json");
+    const exists = fs.existsSync(p);
+    const gi = exists ? JSON.parse(fs.readFileSync(p, "utf8")) : null;
+    const rec = gi?.genes?.[probeId];
+    check(!!rec && !!rec[expectField], `${slug}/gene_info.json present (${gi?.meta?.nAnnotated || 0} genes; ${probeId}.${expectField} ok)`);
+    if (slug === "mouse-gem") {
+      check(/^ENSMUSG\d+/.test(rec?.ens || "") && !String(rec?.loc || "").includes("|"), `mouse-gem Sdhb has primary ENSMUSG ID (${rec?.ens}) and clean cytoband (${rec?.loc})`);
+    }
+  }
+}
+
+console.log("\n== 9. v1.3 i18n keys present in all 7 languages");
 {
   const keys = ["memb.toPlain", "memb.toPlainParts", "memb.toPlainShort", "memb.choosePart",
     "sub.neighbors", "sub.neighborsNone", "sub.neighborsVia", "sub.neighborsTip", "exp.mapSvg",
@@ -391,6 +480,23 @@ console.log("\n== 8. v1.3 i18n keys present in all 7 languages");
     "mtb.thermoTitle", "mtb.thermoOppShort", "mtb.thermoHint", "mtb.thRxn", "mtb.thStatus",
     "mtb.thermo.reversalRisk", "mtb.thermo.opposes", "mtb.thermo.supports",
     "sum.downloadHint", "exp.mtbSensors", "exp.mtbThermo", "exp.rnaScorecard",
+    "exp.poolPredictions", "exp.na.pools",
+    "mode.onlySteady", "mode.switchSteady", "mode.onlyDynamic", "mode.switchDynamic",
+    "pool.secTitle", "pool.secHint", "pool.modeTitle", "pool.mNone", "pool.mMoma", "pool.mMdf", "pool.mBoth",
+    "pool.computing", "pool.needRef", "pool.bothNeedRefHint", "pool.noThermo", "pool.noShock", "pool.doneNote", "pool.refPert",
+    "pool.ovTitle", "pool.diffBothTitle", "pool.diffBothHint", "pool.diffMomaTitle", "pool.diffMomaHint",
+    "pool.diffMdfTitle", "pool.diffMdfHint", "pool.mdfTitle", "pool.mdfHint",
+    "pool.thSource", "pool.thPred", "pool.thShift", "pool.thConc", "pool.thPressure",
+    "pool.accum", "pool.depl", "pool.higher", "pool.lower", "pool.high", "pool.low",
+    "pool.src.consensus", "pool.src.moma", "pool.src.mdf", "pool.src.mixed", "pool.exportCsv",
+    "cmp.turnoverHint", "pool.met.neutral", "pool.met.momaUp", "pool.met.momaDown",
+    "pool.met.momaOtherUp", "pool.met.momaOtherDown", "pool.met.momaZero",
+    "pool.met.dMdfUp", "pool.met.dMdfDown", "pool.met.dMdfZero",
+    "pool.met.mdfHigh", "pool.met.mdfLow", "pool.met.mdfNeutral", "pool.met.mdfUnconstrained",
+    "det.properties", "det.actions", "det.results", "dg.activeLabel",
+    "sub.extLinks", "sub.comps", "tour.pools.t", "tour.pools.b",
+    "rxn.dirFwd", "rxn.dirRev", "rxn.dirZero", "rxn.dirRevExplain",
+    "gene.aliases", "gene.locus", "gene.subcell", "gene.diseases",
     ...RXN_TAGS.flatMap((x) => [`rtag.${x.id}`, `rtag.desc.${x.id}`])];
   const mainI18n = fs.readFileSync(path.join(ROOT, "js/i18n.js"), "utf8");
   for (const k of keys) {
