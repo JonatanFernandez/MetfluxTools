@@ -38,29 +38,37 @@ def http_json(url, data=None, headers=None, retries=3):
                 while raw[:2] == b"\x1f\x8b":
                     raw = gzip.decompress(raw)
                 return json.loads(raw.decode("utf-8"))
-        except Exception as err:
+        except urllib.error.HTTPError as err:
+            body = ""
+            try:
+                body = err.read().decode("utf-8", errors="replace")[:300]
+            except Exception:
+                pass
+            if attempt == retries - 1:
+                raise RuntimeError(f"HTTP {err.code} for {url}: {body}") from err
+            time.sleep(1.5 * (attempt + 1))
+        except Exception:
             if attempt == retries - 1:
                 raise
             time.sleep(1.5 * (attempt + 1))
 
 
 def query_mygene(ids, scopes, species, fields):
-    """Batch-POST up to 800 IDs per request to MyGene.info v3."""
+    """Batch-POST up to 600 IDs per request to MyGene.info v3 using JSON body (safe for colons/commas)."""
     out = {}
     batch = 600
     for i in range(0, len(ids), batch):
         chunk = ids[i : i + batch]
-        body = urllib.parse.urlencode({
-            "q": ",".join(chunk),
+        body = json.dumps({
+            "q": chunk,
             "scopes": scopes,
             "species": species,
             "fields": fields,
-            "size": 1,
         }).encode("utf-8")
         res = http_json(
             "https://mygene.info/v3/query",
             data=body,
-            headers={"Content-Type": "application/x-www-form-urlencoded"},
+            headers={"Content-Type": "application/json"},
         )
         for hit in res:
             q = hit.get("query")
@@ -95,14 +103,28 @@ def fetch_uniprot_by_accessions(accs):
     return out
 
 
-def extract_sp(mg_hit):
+def extract_sp(mg_hit, allow_trembl=False):
     up = mg_hit.get("uniprot")
     if isinstance(up, dict):
         sp = up.get("Swiss-Prot")
-        if isinstance(sp, list):
-            return sp[0] if sp else None
-        if isinstance(sp, str):
+        if isinstance(sp, list) and sp:
+            return sp[0]
+        if isinstance(sp, str) and sp:
             return sp
+        if allow_trembl:
+            tr = up.get("TrEMBL")
+            if isinstance(tr, list) and tr:
+                return tr[0]
+            if isinstance(tr, str) and tr:
+                return tr
+    return None
+
+
+def first_scalar(val):
+    if isinstance(val, list):
+        return str(val[0]) if val else None
+    if val is not None and val != "":
+        return str(val)
     return None
 
 
@@ -195,6 +217,7 @@ def build_organism(slug):
     raw_genes = model.get("genes", [])
     print(f"[{slug}] {len(raw_genes)} genes in model.json", flush=True)
 
+    allow_trembl = slug in ("rat-gem", "zebrafish-gem", "fruitfly-gem", "worm-gem", "yeast-gem")
     if slug == "human-gem":
         ids = [g[0] for g in raw_genes]
         mg = query_mygene(
@@ -211,6 +234,46 @@ def build_organism(slug):
             species="mouse",
             fields="symbol,name,alias,map_location,genomic_pos.chr,MGI,ensembl.gene,entrezgene,uniprot.Swiss-Prot",
         )
+    elif slug == "rat-gem":
+        ids = [g[1] or g[0] for g in raw_genes]
+        mg = query_mygene(
+            ids,
+            scopes="symbol,alias,ensembl.gene",
+            species="rat",
+            fields="symbol,name,alias,map_location,genomic_pos,RGD,ensembl.gene,entrezgene,uniprot",
+        )
+    elif slug == "zebrafish-gem":
+        ids = [g[1] or g[0] for g in raw_genes]
+        mg = query_mygene(
+            ids,
+            scopes="symbol,alias,ensembl.gene",
+            species="zebrafish",
+            fields="symbol,name,alias,map_location,genomic_pos,ZFIN,ensembl.gene,entrezgene,uniprot",
+        )
+    elif slug == "fruitfly-gem":
+        ids = [g[1] or g[0] for g in raw_genes]
+        mg = query_mygene(
+            ids,
+            scopes="symbol,alias,locus_tag,FLYBASE,ensembl.gene",
+            species="7227",
+            fields="symbol,name,alias,map_location,genomic_pos,FLYBASE,ensembl.gene,entrezgene,uniprot",
+        )
+    elif slug == "worm-gem":
+        ids = [g[1] or g[0] for g in raw_genes]
+        mg = query_mygene(
+            ids,
+            scopes="symbol,alias,locus_tag,ensembl.gene",
+            species="6239",
+            fields="symbol,name,alias,map_location,genomic_pos,WormBase,ensembl.gene,entrezgene,uniprot",
+        )
+    elif slug == "yeast-gem":
+        ids = [g[0] for g in raw_genes]
+        mg = query_mygene(
+            ids,
+            scopes="locus_tag,symbol,alias,ensembl.gene",
+            species="559292,4932",
+            fields="symbol,name,alias,map_location,genomic_pos,SGD,ensembl.gene,entrezgene,uniprot",
+        )
     elif slug == "ecoli-gem":
         ids = [g[0] for g in raw_genes]
         mg = query_mygene(
@@ -224,19 +287,19 @@ def build_organism(slug):
 
     print(f"[{slug}] MyGene matched {len(mg)}/{len(raw_genes)} genes", flush=True)
 
-    sp_accs = [extract_sp(h) for h in mg.values()]
+    sp_accs = [extract_sp(h, allow_trembl=allow_trembl) for h in mg.values()]
     up_map = fetch_uniprot_by_accessions(sp_accs)
-    print(f"[{slug}] UniProt Swiss-Prot fetched {len(up_map)} entries", flush=True)
+    print(f"[{slug}] UniProt fetched {len(up_map)} entries", flush=True)
 
     out_genes = {}
     n_dis = 0
     for g in raw_genes:
         gid, sym, gname = g[0], g[1], (g[2] if len(g) > 2 else "")
-        qkey = (sym or gid) if slug == "mouse-gem" else gid
+        qkey = (sym or gid) if slug in ("mouse-gem", "rat-gem", "zebrafish-gem", "fruitfly-gem", "worm-gem") else gid
         hit = mg.get(qkey)
         if not hit:
             continue
-        sp = extract_sp(hit)
+        sp = extract_sp(hit, allow_trembl=allow_trembl)
         up = extract_uniprot_fields(up_map.get(sp))
         rec = {}
 
@@ -255,15 +318,26 @@ def build_organism(slug):
             ml = hit.get("map_location")
             if ml:
                 rec["loc"] = str(ml).split("|", 1)[0].strip()
+            elif chrom and pos:
+                rec["loc"] = f"Chr {chrom} · {pos}"
 
-        # Aliases (excluding symbol & gid)
+        # Aliases (excluding symbol & gid; include MyGene symbol if model uses systematic ORF/sequence name)
         al = hit.get("alias")
         if isinstance(al, str):
             al = [al]
-        if isinstance(al, list):
-            al_clean = [str(a) for a in al if a and str(a).lower() not in (sym.lower(), gid.lower())][:5]
-            if al_clean:
-                rec["al"] = al_clean
+        al_list = list(al) if isinstance(al, list) else []
+        mg_sym = hit.get("symbol")
+        if mg_sym and str(mg_sym).lower() not in (sym.lower(), gid.lower()):
+            al_list.insert(0, str(mg_sym))
+        al_clean = []
+        for a in al_list:
+            sa = str(a)
+            if sa and sa.lower() not in (sym.lower(), gid.lower()) and sa not in al_clean:
+                al_clean.append(sa)
+            if len(al_clean) >= 5:
+                break
+        if al_clean:
+            rec["al"] = al_clean
 
         if up.get("sub"):
             rec["sub"] = up["sub"]
@@ -274,10 +348,7 @@ def build_organism(slug):
 
         # Organism-specific IDs
         if slug == "human-gem":
-            mim = hit.get("MIM")
-            if isinstance(mim, list):
-                mim = mim[0] if mim else None
-            mim = str(mim) if mim else up.get("mim")
+            mim = first_scalar(hit.get("MIM")) or up.get("mim")
             if mim:
                 rec["mim"] = mim
             if up.get("dis"):
@@ -287,11 +358,37 @@ def build_organism(slug):
             ens = extract_ensembl(hit, prefix="ENSMUSG")
             if ens:
                 rec["ens"] = ens
-            mgi = hit.get("MGI")
-            if isinstance(mgi, list):
-                mgi = mgi[0] if mgi else None
+            mgi = first_scalar(hit.get("MGI"))
             if mgi:
-                rec["mgi"] = str(mgi)
+                rec["mgi"] = mgi
+        elif slug == "rat-gem":
+            ens = extract_ensembl(hit, prefix="ENSRNOG")
+            if ens:
+                rec["ens"] = ens
+            rgd = first_scalar(hit.get("RGD"))
+            if rgd:
+                rec["rgd"] = rgd.replace("RGD:", "")
+        elif slug == "zebrafish-gem":
+            ens = extract_ensembl(hit, prefix="ENSDARG")
+            if ens:
+                rec["ens"] = ens
+            zfin = first_scalar(hit.get("ZFIN"))
+            if zfin:
+                rec["zfin"] = zfin
+        elif slug == "fruitfly-gem":
+            fb = first_scalar(hit.get("FLYBASE")) or extract_ensembl(hit, prefix="FBgn")
+            if fb:
+                rec["fb"] = fb
+                rec["ens"] = fb
+        elif slug == "worm-gem":
+            wb = first_scalar(hit.get("WormBase")) or extract_ensembl(hit, prefix="WBGene")
+            if wb:
+                rec["wb"] = wb
+                rec["ens"] = wb
+        elif slug == "yeast-gem":
+            sgd = first_scalar(hit.get("SGD"))
+            if sgd:
+                rec["sgd"] = sgd.replace("SGD:", "")
         elif slug == "ecoli-gem":
             if up.get("ecocyc"):
                 rec["ecocyc"] = up["ecocyc"]
@@ -303,8 +400,8 @@ def build_organism(slug):
         "meta": {
             "slug": slug,
             "sources": [
-                "MyGene.info v3 (NCBI Gene / HGNC / Ensembl / MGI)",
-                "UniProtKB/Swiss-Prot (CC BY 4.0)",
+                "MyGene.info v3 (NCBI Gene / Ensembl / MODs)",
+                "UniProtKB (CC BY 4.0)",
             ],
             "generated": datetime.date.today().isoformat(),
             "nGenes": len(raw_genes),
@@ -319,8 +416,11 @@ def build_organism(slug):
     print(f"[{slug}] wrote {out_path.relative_to(ROOT)} ({kb:.1f} KB, {len(out_genes)}/{len(raw_genes)} annotated, diseases={n_dis})", flush=True)
 
 
+ALL_SLUGS = ["human-gem", "mouse-gem", "rat-gem", "zebrafish-gem", "fruitfly-gem", "worm-gem", "yeast-gem", "ecoli-gem"]
+
+
 def main():
-    slugs = sys.argv[1:] or ["human-gem", "mouse-gem", "ecoli-gem"]
+    slugs = sys.argv[1:] or ALL_SLUGS
     for s in slugs:
         build_organism(s)
 

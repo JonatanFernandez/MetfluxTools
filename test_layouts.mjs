@@ -429,6 +429,11 @@ console.log("\n== 8. pool accumulation & depletion predictor (MOMA-slack, MDF, C
   for (const [slug, probeId, expectField] of [
     ["human-gem", "ENSG00000117118", "dis"],
     ["mouse-gem", "Sdhb", "loc"],
+    ["rat-gem", "Sdhb", "rgd"],
+    ["zebrafish-gem", "sdhb", "zfin"],
+    ["fruitfly-gem", "SdhB", "fb"],
+    ["worm-gem", "sdhb-1", "wb"],
+    ["yeast-gem", "YLL041C", "sgd"],
     ["ecoli-gem", "b0723", "loc"],
   ]) {
     const p = path.join(ROOT, "data", slug, "gene_info.json");
@@ -438,6 +443,26 @@ console.log("\n== 8. pool accumulation & depletion predictor (MOMA-slack, MDF, C
     check(!!rec && !!rec[expectField], `${slug}/gene_info.json present (${gi?.meta?.nAnnotated || 0} genes; ${probeId}.${expectField} ok)`);
     if (slug === "mouse-gem") {
       check(/^ENSMUSG\d+/.test(rec?.ens || "") && !String(rec?.loc || "").includes("|"), `mouse-gem Sdhb has primary ENSMUSG ID (${rec?.ens}) and clean cytoband (${rec?.loc})`);
+    }
+    if (slug === "rat-gem") {
+      const links = geneExternalLinks(probeId, probeId, slug, rec);
+      check(links.some((l) => l.url.includes("rgd.mcw.edu/rgdweb/report/gene/main.html?id=")) && links.some((l) => l.url.includes("ENSRNOG")), "rat-gem geneExternalLinks builds direct RGD + Ensembl URLs");
+    }
+    if (slug === "zebrafish-gem") {
+      const links = geneExternalLinks(probeId, probeId, slug, rec);
+      check(links.some((l) => l.url.includes("zfin.org/ZDB-GENE-")) && links.some((l) => l.url.includes("ENSDARG")), "zebrafish-gem geneExternalLinks builds direct ZFIN + Ensembl URLs");
+    }
+    if (slug === "fruitfly-gem") {
+      const links = geneExternalLinks(probeId, probeId, slug, rec);
+      check(links.some((l) => l.url.includes("flybase.org/reports/FBgn")), "fruitfly-gem geneExternalLinks builds direct FlyBase URL");
+    }
+    if (slug === "worm-gem") {
+      const links = geneExternalLinks(probeId, probeId, slug, rec);
+      check(links.some((l) => l.url.includes("wormbase.org/species/c_elegans/gene/WBGene")), "worm-gem geneExternalLinks builds direct WormBase URL");
+    }
+    if (slug === "yeast-gem") {
+      const links = geneExternalLinks(probeId, "SDH2", slug, rec);
+      check(links.some((l) => l.url.includes("yeastgenome.org/locus/S000")), "yeast-gem geneExternalLinks builds direct SGD URL");
     }
   }
 }
