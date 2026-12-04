@@ -531,6 +531,9 @@ console.log("\n== 8c. map visualization layers, theme adaptation & non-overlappi
 
   // Non-overlapping HUD & Gibbs moved to #layerSel in index.html
   const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  check(html.includes('id="lookBox"') && html.includes('id="lookBtn"') && html.includes('id="resetAppBtn"'), "index.html joins Appearance (#lookBtn) and clear browser data (#resetAppBtn) inside #lookBox");
+  const taskFoldSections = html.match(/<section[^>]*class="[^"]*\bfold\b[^"]*"[^>]*data-task="/g) || [];
+  check(taskFoldSections.length === 14 && taskFoldSections.every((s) => /\bfolded\b/.test(s)), `all ${taskFoldSections.length} Simulate/Compare/Interpret dropdown sections start collapsed by default`);
   const qtyBlock = html.slice(html.indexOf('id="qtySel"'), html.indexOf('</select>', html.indexOf('id="qtySel"')));
   const layerBlock = html.slice(html.indexOf('id="layerSel"'), html.indexOf('</select>', html.indexOf('id="layerSel"')));
   check(html.includes('id="stageTop"') && html.includes('id="stageLeft"') && html.includes('id="stageRight"') && html.includes('id="mapFocusBar"'), "index.html structures map HUD into #stageTop (#stageLeft + #stageRight with #mapFocusBar)");
@@ -668,6 +671,8 @@ console.log("\n== 9. v1.3 i18n keys present in all 7 languages");
     "look.enrich.inferno", "look.enrich.cividis", "look.enrich.magma", "look.enrich.ylgnbu",
     "look.energy.tealcoral", "look.energy.viridis", "look.energy.crimson",
     "look.flux.rose", "look.flux.gold", "look.flux.teal",
+    "h.clearCacheTitle", "h.clearCacheConfirm", "h.clearCacheConfirmEmpty",
+    "meas.gotoExo", "meas.gotoExoTitle",
     ...RXN_TAGS.flatMap((x) => [`rtag.${x.id}`, `rtag.desc.${x.id}`])];
   const mainI18n = fs.readFileSync(path.join(ROOT, "js/i18n.js"), "utf8");
   for (const k of keys) {
