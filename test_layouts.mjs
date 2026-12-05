@@ -14,6 +14,8 @@ import { findMetabolicPaths, suggestElementForBase } from "../js/core/pathfind.j
 import { buildPathQueryScene } from "../js/scenes/pathquery.js";
 import { analyzeFluxRerouting, perturbationSeedRxns } from "../js/core/reroute.js";
 import { buildRerouteScene } from "../js/scenes/reroute.js";
+import { computeAllPathwayAxes, bowtieGlobal, doubleAxisGlobal } from "../js/core/metabaxis.js";
+import { metDepths } from "../js/cascade.js";
 import { RXN_TAGS, classifyReaction, buildReactionTagIndex } from "../js/core/rxntags.js";
 import { regulonRoutes, summarizeRnaOnModel, predictTestableMetabolites, detectContextRnaConflicts, compareRnaMetabolitePredictions } from "../js/core/reginfer.js";
 import { metaboliteNetwork, physiologicalSensors, thermoFluxCoherence, detectMetabolomicsFormat, parseDiffMetTable, parseAbsoluteMetTable, concMapsFromSplit, absoluteSensors, absoluteThermoCoherence, compareAbsoluteWithMdf } from "../js/core/metcontrast.js";
@@ -637,6 +639,47 @@ console.log("\n== 8e. perturbation compensation & flux-change explanation (SCD -
     `buildRerouteScene builds clean ad-hoc compensation DAG (${built.scene?.nodes?.length} nodes, ${built.scene?.edges?.length} edges)`);
 }
 
+console.log("\n== 8f. Catabolic <-> Anabolic pathway index, Bowtie & Double-axis dynamic layouts");
+{
+  const highs = await loadHighs({ print: () => {}, printErr: () => {} });
+  const ec = loadGem("ecoli-gem");
+  const pb = new FbaProblem(highs, packNetwork(ec.model));
+  const sup = presetMedium(ec.model, "m9glc");
+  const bnd = applyMedium(ec.model, findExchanges(ec.model), sup, Float64Array.from(ec.model.rxns, (r) => r.lb), Float64Array.from(ec.model.rxns, (r) => r.ub));
+  const objRxn = ec.model.rxns.findIndex((r) => r.obj);
+  const res = pb.solve({ lb: bnd.lb, ub: bnd.ub, objective: objRxn, pfba: true });
+
+  const { bySs } = computeAllPathwayAxes(ec.model, ec.index, res.v, { objRxn });
+  const ssOf = (re) => ec.model.subsystems.findIndex((s) => re.test(s));
+  const gly = bySs.get(ssOf(/glycolysis/i));
+  const oxp = bySs.get(ssOf(/oxidative phosphorylation/i));
+  const lip = bySs.get(ssOf(/membrane lipid/i));
+  const bio = bySs.get(ssOf(/biomass/i));
+  check(gly && gly.kind === "catabolic" && gly.index < -0.3, `E. coli Glycolysis classified catabolic (${gly?.index?.toFixed(2)})`);
+  check(oxp && oxp.kind === "catabolic" && oxp.index < -0.3, `E. coli Oxidative Phosphorylation classified catabolic (${oxp?.index?.toFixed(2)})`);
+  check(lip && lip.kind === "anabolic" && lip.index > 0.3, `E. coli Membrane Lipid Metabolism classified anabolic (${lip?.index?.toFixed(2)})`);
+  check(bio && bio.kind === "anabolic" && bio.index > 0.5, `E. coli Biomass classified strongly anabolic (${bio?.index?.toFixed(2)})`);
+
+  const bt = bowtieGlobal(ec.model, ec.index, ec.layout.global.nodes, bySs);
+  const D = metDepths(ec.model, ec.index, sup.map((x) => x.met));
+  const da = doubleAxisGlobal(ec.model, ec.index, ec.layout.global.nodes, D, bySs);
+  const exSs = ec.layout.global.nodes.find((n) => ec.index.isExchangeSub[n.ss])?.ss;
+  check(exSs !== undefined && bySs.get(exSs)?.index === 0 && bt.pos.get(exSs)[1] < -bt.bounds.wingH,
+    `Exchange/demand pinned to neutral (0) and placed above the Bowtie silhouette (y=${bt.pos.get(exSs)?.[1]?.toFixed(1)})`);
+  check(bt.pos.size === ec.layout.global.nodes.length && [...bt.pos.values()].every(([x, y]) => Number.isFinite(x) && Number.isFinite(y)),
+    `bowtieGlobal lays out all ${bt.pos.size} E. coli pathways with finite coordinates`);
+  check(da.pos.size === ec.layout.global.nodes.length && da.guides.length >= 2 && da.vGuides.length === 3,
+    `doubleAxisGlobal lays out all ${da.pos.size} pathways with ${da.guides.length} H-guides & ${da.vGuides.length} V-guides`);
+  const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  check(html.includes('value="bowtie"') && html.includes('value="double"'), "index.html #groupSel offers all 5 grouping views including Bowtie and Double-axis");
+  const docsMain = fs.readFileSync(path.join(ROOT, "docs.html"), "utf8");
+  check(docsMain.includes('id="en-metabaxis"') && docsMain.includes('id="es-metabaxis"'), "docs.html has #en-metabaxis and #es-metabaxis anchors");
+  for (const l of ["de", "el", "fr", "it", "pt"]) {
+    const dt = fs.readFileSync(path.join(ROOT, `docs/${l}.html`), "utf8");
+    check(dt.includes(`id="${l}-metabaxis"`), `docs/${l}.html has #${l}-metabaxis anchor`);
+  }
+}
+
 console.log("\n== 9. v1.3 i18n keys present in all 7 languages");
 {
   const keys = ["memb.toPlain", "memb.toPlainParts", "memb.toPlainShort", "memb.choosePart",
@@ -723,6 +766,11 @@ console.log("\n== 9. v1.3 i18n keys present in all 7 languages");
     "rr.findCof", "rr.findAlt", "rr.role.blocked", "rr.role.isoenzymeBypass",
     "rr.role.parallelBypass", "rr.role.cofactorRecycler", "rr.role.altRoute",
     "rr.role.reversed", "rr.role.throttled", "rr.role.linked",
+    "group.label", "filter.labelLbl", "group.bowtie", "group.double", "crumb.bowtie", "crumb.double", "legend.bowtieHint", "legend.doubleHint",
+    "ma.title", "ma.kind.catabolic", "ma.kind.amphibolic", "ma.kind.anabolic",
+    "ma.axis.catabolic", "ma.axis.amphibolic", "ma.axis.anabolic", "ma.modeDyn", "ma.modeStruct",
+    "ma.breakdown", "ma.thComp", "ma.thMeas", "ma.thScore", "ma.thWeight",
+    "ma.cSize", "ma.cEnergy", "ma.cRedox", "ma.cFate", "ma.fateObj", "ma.fateBio", "ma.fateOut", "ma.formula",
     ...RXN_TAGS.flatMap((x) => [`rtag.${x.id}`, `rtag.desc.${x.id}`])];
   const mainI18n = fs.readFileSync(path.join(ROOT, "js/i18n.js"), "utf8");
   for (const k of keys) {
