@@ -12,6 +12,8 @@ import { buildMembraneFamilies, subsystemFamily, buildEtcScene, buildMembraneSce
 import { buildRegulonScene, buildFocusScene } from "../js/scenes/regulon.js";
 import { findMetabolicPaths, suggestElementForBase } from "../js/core/pathfind.js";
 import { buildPathQueryScene } from "../js/scenes/pathquery.js";
+import { analyzeFluxRerouting, perturbationSeedRxns } from "../js/core/reroute.js";
+import { buildRerouteScene } from "../js/scenes/reroute.js";
 import { RXN_TAGS, classifyReaction, buildReactionTagIndex } from "../js/core/rxntags.js";
 import { regulonRoutes, summarizeRnaOnModel, predictTestableMetabolites, detectContextRnaConflicts, compareRnaMetabolitePredictions } from "../js/core/reginfer.js";
 import { metaboliteNetwork, physiologicalSensors, thermoFluxCoherence, detectMetabolomicsFormat, parseDiffMetTable, parseAbsoluteMetTable, concMapsFromSplit, absoluteSensors, absoluteThermoCoherence, compareAbsoluteWithMdf } from "../js/core/metcontrast.js";
@@ -595,6 +597,46 @@ console.log("\n== 8d. differential & absolute molar intracellular metabolomics")
   check(thAbs.isAbsolute && thAbs.nReversalRisk >= 1, `absoluteThermoCoherence flags high-product reaction as uphill reversalRisk (+${thAbs.rows[0]?.ddg?.toFixed(1)} kJ/mol)`);
 }
 
+console.log("\n== 8e. perturbation compensation & flux-change explanation (SCD -> SCD5 -> MAR03992)");
+{
+  const { model, index } = human;
+  const rxnIdx = (id) => model.rxns.findIndex((r) => r.id === id);
+  const j144 = rxnIdx("MAR00144"), j146 = rxnIdx("MAR00146");
+  const j2126 = rxnIdx("MAR02126"), j2128 = rxnIdx("MAR02128"), j3992 = rxnIdx("MAR03992");
+  const j3933 = rxnIdx("MAR03933"), j20044 = rxnIdx("MAR20044");
+  const vRef = new Float64Array(model.rxns.length);
+  const vCur = new Float64Array(model.rxns.length);
+  vRef[j144] = 0.000171; vCur[j144] = 0.000017;
+  vRef[j146] = 0.002222; vCur[j146] = 0.000222;
+  vCur[j2126] = 0.000154; vCur[j2128] = 0.002000; vCur[j3992] = 0.002154;
+  // Unrelated LP alternative optimum noise (ADH5)
+  if (j3933 >= 0 && j20044 >= 0) { vCur[j3933] = 0.015; vCur[j20044] = 0.015; }
+
+  const seeds = perturbationSeedRxns(model, [{ type: "gene", ref: "SCD", a: 0.1 }]);
+  const fwd = analyzeFluxRerouting({ model, index, vRef, vCur }, { mode: "forward", seedRxns: seeds.rxns, perturbedGenes: seeds.genes });
+  check(fwd.ok && fwd.connected && fwd.rxns.length === 5, `forward compensation from SCD 10% KD isolates exact 5 causal reactions (got ${fwd.rxns.length})`);
+  check(fwd.bypassGenes.includes("SCD5"), `forward compensation detects unblocked OR isoenzyme SCD5 (${fwd.bypassGenes.join(",")})`);
+  check(fwd.rxns.some((x) => x.id === "MAR02128" && x.role === "isoenzymeBypass")
+    && fwd.rxns.some((x) => x.id === "MAR03992" && x.role === "cofactorRecycler"),
+    "forward compensation classifies MAR02128 as isoenzymeBypass and MAR03992 as cofactorRecycler");
+  check(!fwd.rxns.some((x) => x.id === "MAR03933"), "forward compensation excludes unrelated LP noise (ADH5)");
+
+  const rev = analyzeFluxRerouting({ model, index, vRef, vCur }, { mode: "reverse", seedRxns: [j3992], sourceRxns: seeds.rxns, perturbedGenes: seeds.genes });
+  check(rev.ok && rev.connected && rev.rxns.length === 5 && rev.bypassGenes.includes("SCD5"),
+    `reverse explanation from MAR03992 traces 2-hop bridge back to SCD via SCD5 (${rev.rxns.length} rxns)`);
+
+  if (j3933 >= 0) {
+    const revNoise = analyzeFluxRerouting({ model, index, vRef, vCur }, { mode: "reverse", seedRxns: [j3933], sourceRxns: seeds.rxns, perturbedGenes: seeds.genes });
+    check(revNoise.ok && !revNoise.connected && revNoise.reason === "noDirectBridge",
+      `reverse explanation from unrelated ADH5 (MAR03933) cleanly reports noDirectBridge`);
+  }
+
+  const built = buildRerouteScene({ model, index }, fwd);
+  check(built.scene && built.scene.reroute && built.scene.nodes.length === 11 && built.scene.edges.length >= 10
+    && built.scene.nodes.every((n) => Number.isFinite(n.x) && Number.isFinite(n.y)),
+    `buildRerouteScene builds clean ad-hoc compensation DAG (${built.scene?.nodes?.length} nodes, ${built.scene?.edges?.length} edges)`);
+}
+
 console.log("\n== 9. v1.3 i18n keys present in all 7 languages");
 {
   const keys = ["memb.toPlain", "memb.toPlainParts", "memb.toPlainShort", "memb.choosePart",
@@ -672,7 +714,15 @@ console.log("\n== 9. v1.3 i18n keys present in all 7 languages");
     "look.energy.tealcoral", "look.energy.viridis", "look.energy.crimson",
     "look.flux.rose", "look.flux.gold", "look.flux.teal",
     "h.clearCacheTitle", "h.clearCacheConfirm", "h.clearCacheConfirmEmpty",
-    "meas.gotoExo", "meas.gotoExoTitle",
+    "meas.gotoExo", "meas.gotoExoTitle", "ctx.gotoRna", "ctx.gotoRnaTitle",
+    "rr.kind", "rr.crumbFwd", "rr.crumbRev", "rr.fwdTitle", "rr.revTitle", "rr.allPerturbs",
+    "rr.compBtn", "rr.compTip", "rr.whyBtn", "rr.whyTip", "rr.hops", "rr.privCof",
+    "rr.noRef", "rr.isoBuffered", "rr.noFluxChange", "rr.noBridge", "rr.isolatedDrop",
+    "rr.checkFva", "rr.openRxn", "rr.addIsoBtn", "rr.dashLegend", "rr.tableTitle",
+    "rr.copyTsv", "rr.thRxn", "rr.thRole", "rr.thNow", "rr.findIso", "rr.findParallel",
+    "rr.findCof", "rr.findAlt", "rr.role.blocked", "rr.role.isoenzymeBypass",
+    "rr.role.parallelBypass", "rr.role.cofactorRecycler", "rr.role.altRoute",
+    "rr.role.reversed", "rr.role.throttled", "rr.role.linked",
     ...RXN_TAGS.flatMap((x) => [`rtag.${x.id}`, `rtag.desc.${x.id}`])];
   const mainI18n = fs.readFileSync(path.join(ROOT, "js/i18n.js"), "utf8");
   for (const k of keys) {
