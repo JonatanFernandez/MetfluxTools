@@ -18,6 +18,7 @@ as written in the model.
 """
 import json
 import math
+import os
 import sys
 import time
 import warnings
@@ -26,32 +27,71 @@ from pathlib import Path
 warnings.filterwarnings("ignore")
 ROOT = Path(__file__).resolve().parent.parent
 
-# pH: Casey, Grinstein & Orlowski 2010 (Nat Rev Mol Cell Biol 11:50) except the intermembrane space
-# (Porcelli et al. 2005, Biochem Biophys Res Commun 326:799). Golgi: mid-way between cis (6.7) and trans (6.0).
-PH = {"c": 7.2, "e": 7.4, "m": 8.0, "i": 6.9, "n": 7.2, "r": 7.2, "g": 6.4, "l": 4.7, "x": 7.0}
-# Electrical potential relative to the cytosol (V). Mitochondrial matrix -0.16 (typical 150-180 mV,
-# Zorova et al. 2018); plasma membrane: cytosol at -0.06 V against the medium (Yang & Brackenbury 2013
-# give -10 to -90 mV depending on the cell). Intermembrane space at cytosolic potential (porous outer
-# membrane). Other organelles are set to 0: their potentials are small or poorly known.
-PSI = {"c": 0.0, "e": 0.06, "m": -0.16, "i": 0.0, "n": 0.0, "r": 0.0, "g": 0.0, "l": 0.0, "x": 0.0}
-IONIC, PMG, TEMP = 0.25, 3.0, 310.15
+# Compartment pH and electrical potential relative to the cytosol (V), split into three organism sets:
+#  - animal (Human-, Mouse-, Rat-, Zebrafish-, Fruitfly-, Worm-GEM):
+#      pH: Casey, Grinstein & Orlowski 2010 (Nat Rev Mol Cell Biol 11:50); intermembrane space: Porcelli et al. 2005 (BBRC 326:799).
+#      psi: matrix -0.16 V (Zorova et al. 2018); plasma membrane cytosol -0.06 V vs medium (Yang & Brackenbury 2013).
+#  - ecoli-gem:
+#      pH: cytosol 7.6 at neutral external pH 7.0 (Slonczewski et al. 1981, PNAS 78:6271; Wilks & Slonczewski 2007, J Bacteriol 189:5601);
+#      periplasm equilibrated with external pH across porins.
+#      psi: inner membrane psi(c) - psi(p) = -0.15 V (Felle et al. 1980, Biochemistry 19:3585; Bakker & Mangerich 1981);
+#      porous outer membrane => psi(e) = psi(p) = +0.15 V relative to cytosol (zero PMF across e|p).
+#  - yeast-gem:
+#      pH: cytosol 7.2, matrix 7.5 (Orij et al. 2009, Microbiology 155:268); vacuole 6.2 (Martínez-Muñoz & Kane 2008, JBC 283:20309);
+#      peroxisome 7.0 (van Roermund et al. 2004, EMBO J 23:2505); Verduyn/culture medium & cell envelope 5.5; ER/Golgi/nucleus per Casey et al. 2010;
+#      membrane pseudo-compartments (erm, gm, mm, vm, lp) have no bulk aqueous pH and use cytosolic 7.2 / 0 V by convention.
+#      psi: plasma membrane H+-ATPase Pma1 psi(c) - psi(e) = -0.16 V (Serrano 1988; Peña et al. 2010, FEMS Yeast Res 10:493);
+#      porous cell wall => psi(ce) = psi(e) = +0.16 V; mitochondrial matrix -0.16 V (Zorova et al. 2018).
+COND_SETS = {
+    "animal": (
+        {"c": 7.2, "e": 7.4, "m": 8.0, "i": 6.9, "n": 7.2, "r": 7.2, "g": 6.4, "l": 4.7, "x": 7.0},
+        {"c": 0.0, "e": 0.06, "m": -0.16, "i": 0.0, "n": 0.0, "r": 0.0, "g": 0.0, "l": 0.0, "x": 0.0},
+    ),
+    "ecoli-gem": (
+        {"c": 7.6, "p": 7.0, "e": 7.0},
+        {"c": 0.0, "p": 0.15, "e": 0.15},
+    ),
+    "yeast-gem": (
+        {"c": 7.2, "e": 5.5, "ce": 5.5, "m": 7.5, "n": 7.2, "er": 7.2, "g": 6.4, "v": 6.2, "p": 7.0,
+         "erm": 7.2, "gm": 7.2, "mm": 7.2, "vm": 7.2, "lp": 7.2},
+        {"c": 0.0, "e": 0.16, "ce": 0.16, "m": -0.16, "n": 0.0, "er": 0.0, "g": 0.0, "v": 0.0, "p": 0.0,
+         "erm": 0.0, "gm": 0.0, "mm": 0.0, "vm": 0.0, "lp": 0.0},
+    ),
+}
+TEMP_BY_SLUG = {
+    "human-gem": 310.15,      # 37.0 °C
+    "mouse-gem": 310.15,      # 37.0 °C
+    "rat-gem": 310.15,        # 37.0 °C
+    "ecoli-gem": 310.15,      # 37.0 °C
+    "yeast-gem": 303.15,      # 30.0 °C
+    "zebrafish-gem": 301.65,  # 28.5 °C
+    "fruitfly-gem": 298.15,   # 25.0 °C
+    "worm-gem": 293.15,       # 20.0 °C
+}
+IONIC, PMG = 0.25, 3.0
 # Redox couples taken from measured midpoint potentials instead of eQuilibrator, when both forms appear in a
-# reaction: (oxidised, reduced, electrons n, protons h, E'0 at pH 7 in V, dE/dpH in V).
-#  - cytochrome c is a protein, absent from eQuilibrator: +0.25 V, pH independent (canonical mitochondrial
-#    cytochrome c, Loveridge et al. 2026, J Mol Biol 438:169996).
-#  - ubiquinone/ubiquinol: eQuilibrator's group-contribution estimate for the long isoprenoid quinone puts the
-#    couple near +0.41 V (succinate dehydrogenase would be +74 kJ/mol); measured in submitochondrial
-#    particles: +0.065 V at pH 7, -60 mV per pH unit (Urban & Klingenberg 1969, Eur J Biochem 9:519).
-# The last field is where the couple really sits: Human-GEM files cytochrome c under the matrix, but it is
-# in the intermembrane space, so the electrons it takes or gives cross the inner membrane (work -F*dpsi each).
-COUPLES = [("ferricytochrome C", "ferrocytochrome C", 1, 0, 0.25, 0.0, "i"),
-           ("ubiquinone", "ubiquinol", 2, 2, 0.065, -0.060, None)]
+# reaction: (oxidised, reduced, electrons n, protons h, E'0 at pH 7 in V, dE/dpH in V, physical compartment).
+#  - cytochrome c: +0.25 V, pH independent (Loveridge et al. 2026, J Mol Biol 438:169996).
+#  - eukaryotic ubiquinone/ubiquinol (and yeast ubiquinone-6): +0.065 V at pH 7, -60 mV/pH (Urban & Klingenberg 1969).
+#  - E. coli quinone triad (Unden & Bongaerts 1997, Biochim Biophys Acta 1320:217):
+#    Ubiquinone-8 +0.113 V, 2-Demethylmenaquinone 8 +0.036 V, Menaquinone-8 -0.074 V at pH 7, -60 mV/pH.
+COUPLES = [
+    ("ferricytochrome C", "ferrocytochrome C", 1, 0, 0.25, 0.0, "i"),
+    ("ubiquinone", "ubiquinol", 2, 2, 0.065, -0.060, None),
+    ("ubiquinone-6", "ubiquinol", 2, 2, 0.065, -0.060, None),
+    ("Ubiquinone-8", "Ubiquinol-8", 2, 2, 0.113, -0.060, None),
+    ("2-Demethylmenaquinone 8", "2-Demethylmenaquinol 8", 2, 2, 0.036, -0.060, None),
+    ("Menaquinone-8", "Menaquinol 8", 2, 2, -0.074, -0.060, None),
+]
 FARADAY = 96.485  # kJ/(mol V)
 MAX_SIGMA = 1000.0  # eQuilibrator reports ~1e5 kJ/mol when a group is not covered: no estimate
 
 
 def main():
     slug = sys.argv[1] if len(sys.argv) > 1 else "human-gem"
+    PH, PSI = COND_SETS.get(slug, COND_SETS["animal"])
+    TEMP = float(os.environ.get("MFL_TEMP", TEMP_BY_SLUG.get(slug, 310.15)))
+    print(f"build_thermo: {slug} at T={TEMP:.2f} K ({TEMP - 273.15:.1f} °C), cond_set={'animal' if slug not in COND_SETS else slug}", flush=True)
     from equilibrator_api import ComponentContribution, Q_
     from equilibrator_api.phased_reaction import PhasedReaction
 
@@ -135,7 +175,11 @@ def main():
     proton = next((c for c, b in zip(cpd, bases) if c is not None and b["n"] == "H+"), None)
 
     byname = {b["n"]: i for i, b in enumerate(bases)}
-    couples = [(byname[o], byname[r], n, h, e0, slope, at) for o, r, n, h, e0, slope, at in COUPLES if o in byname and r in byname]
+    couples = [(byname[o], byname[r], n, h, e0, slope, ("i" if "i" in PH else "c") if at == "i" else at)
+               for o, r, n, h, e0, slope, at in COUPLES if o in byname and r in byname]
+    unknown_comps = sorted({m["c"] for m in mets if m["c"] not in PH or m["c"] not in PSI})
+    if unknown_comps:
+        print(f"  WARNING: compartments missing from PH/PSI: {unknown_comps}", flush=True)
     electron = None
 
     def conc_correction(sparse):
