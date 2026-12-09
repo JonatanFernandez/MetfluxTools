@@ -1,0 +1,234 @@
+[
+ {
+  "id": "user:cordero-ctrl-suc",
+  "name": "ISC/EB · control · sacarosa 5 %",
+  "group": "user",
+  "src": "user",
+  "info": {
+   "file": "isc_tpm_model_4cells.tsv",
+   "column": "ctrl_Suc",
+   "matched": 1654,
+   "thr": 1,
+   "log": false,
+   "created": "2026-12-08T01:39:57.843Z"
+  },
+  "off": "AAAAEKBkEAlAAEgBQiAAegBnKagwAubHouwKH6JIhl8rHg0ekDPEeYfH9sYEUB2YmFNocQCkIGghRqCiTN9RwIUMcC2RAIAAIQBwALAlIgCDAshYjIQAEiIUggYGhKABAAAIQI0BqBEQAhAwAYOCMRCoJAQAIBAAAAQoQDCAAAAAsDMAwQMEEEIQBBEAAAABAMAAAAAAAARAAEDABAIAIBWRg+CAQAMgCEEBAACCel4AgKMISIAHEwiCEJAAACAA4AEEAAQAAEA4AKYVAGgQJLhgTAJiECIAAAA=",
+  "nOff0": 416,
+  "rescued": [
+   [
+    450,
+    "Cholesterol de novo synthesis"
+   ],
+   [
+    1184,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    1335,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    929,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    1691,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    589,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    868,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    232,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    1220,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    1612,
+    "Growth on Ham's media (biomass production)"
+   ]
+  ],
+  "nBlocked": 888,
+  "failed": [],
+  "pairs": []
+ },
+ {
+  "id": "user:cordero-ctrl-pe",
+  "name": "ISC/EB · control · P. entomophila",
+  "group": "user",
+  "src": "user",
+  "info": {
+   "file": "isc_tpm_model_4cells.tsv",
+   "column": "ctrl_Pe",
+   "matched": 1654,
+   "thr": 1,
+   "log": false,
+   "created": "2026-12-08T01:40:10.990Z"
+  },
+  "off": "AAAAABBiEAFAAEsBAgIAOjBmKSoQAuLHkmQIGqIIx14uFgUeCDLA+IPF8oASUJ2emFNocYCkOGYhZvBCTBoR0JEceKWwgACAIQBwAKAlMAADAMBYDoBAAAIUAgYKAKEAAAAAYIgBqAEQAhBwAQGANACABAQAIBAAAAQpABKAAAAAsDcAkAEAAAAQBBgAAAABAAAAAAAAAARAQADAAAIAIQGRg+CAQAEgCkEBAACCepQAgCMIwLgHkwCAEIAAAAAA4AEEAAQAAEAIADIQAEgABEBgSAIiECIAAAA=",
+  "nOff0": 361,
+  "rescued": [
+   [
+    779,
+    "ATP de novo synthesis"
+   ],
+   [
+    357,
+    "ATP de novo synthesis"
+   ],
+   [
+    513,
+    "Cholesterol de novo synthesis"
+   ],
+   [
+    1335,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    1691,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    501,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    868,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    232,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    1009,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    1612,
+    "Growth on Ham's media (biomass production)"
+   ]
+  ],
+  "nBlocked": 737,
+  "failed": [],
+  "pairs": []
+ },
+ {
+  "id": "user:cordero-aubrnai-suc",
+  "name": "ISC/EB · aub-RNAi · sacarosa 5 %",
+  "group": "user",
+  "src": "user",
+  "info": {
+   "file": "isc_tpm_model_4cells.tsv",
+   "column": "aubRNAi_Suc",
+   "matched": 1654,
+   "thr": 1,
+   "log": false,
+   "created": "2026-12-08T01:40:23.307Z"
+  },
+  "off": "AAAAACBiAAEAAAgBAgAAOgBmKCAQAuLHgiQAGqAAAloKHAUeCDLAmITE8oAwUIWYgBNIcYCkIGwhBvDCTB4RwIUMeCWQAACAIQBwAMAlEAABAMAYhoAAEgIUAgIOhKEAAAAAQIgBqAEAAhAgIZMCMAAABAQAIBAAAAQAABKAIAAAsDMAgAAAAAAABBgAAAABAIAAAAAAAARAQADAAAIAAQERgICAQAAgCAEBAACCepQAgCMIwIADkwAAAJAAAAAAoAEEAAQAAAAIAPIQAEgABABgCAIiECIAAAA=",
+  "nOff0": 294,
+  "rescued": [
+   [
+    1335,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    1691,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    501,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    868,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    163,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    232,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    1009,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    1612,
+    "Growth on Ham's media (biomass production)"
+   ]
+  ],
+  "nBlocked": 619,
+  "failed": [],
+  "pairs": []
+ },
+ {
+  "id": "user:cordero-aubrnai-pe",
+  "name": "ISC/EB · aub-RNAi · P. entomophila",
+  "group": "user",
+  "src": "user",
+  "info": {
+   "file": "isc_tpm_model_4cells.tsv",
+   "column": "aubRNAi_Pe",
+   "matched": 1654,
+   "thr": 1,
+   "log": false,
+   "created": "2026-12-08T01:40:37.664Z"
+  },
+  "off": "AAAAEDBCAAEAAEsBggIAOgAmKCAQAuLHgiwAGqJIxl4MFgEcCBLA/AfF8oAyUI2fkhNocYCkCG4BRrDCTB4RwIYceCWxAICAIQBwAKAlEAABAMgYjoBAEgIUAgYOgKEBAAAAQIkBqAAQAhBgIZOCMQCABAQAIBAAAAQIADIAAAAAsDMAwAMAAAAAABkAAAABAAAAAAAAAARAQADABAIAAQGRAeCAAAAgCAEBAACCeoQAgCMIwIgFgwCAAJAAAAAAoAAEAAQAAEAIAPIQAEgABEhgAAAiECIAAAA=",
+  "nOff0": 336,
+  "rescued": [
+   [
+    779,
+    "ATP de novo synthesis"
+   ],
+   [
+    1326,
+    "ATP de novo synthesis"
+   ],
+   [
+    1683,
+    "Cholesterol de novo synthesis"
+   ],
+   [
+    1335,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    1691,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    868,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    163,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    1009,
+    "Growth on Ham's media (biomass production)"
+   ],
+   [
+    1612,
+    "Growth on Ham's media (biomass production)"
+   ]
+  ],
+  "nBlocked": 695,
+  "failed": [],
+  "pairs": []
+ }
+]

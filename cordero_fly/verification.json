@@ -1,0 +1,507 @@
+{
+ "verified": "2026-12-08T04:18:50.986Z",
+ "model": "Fruitfly-GEM 1.7.0",
+ "medium": "drosHemolymph",
+ "cells": [
+  {
+   "name": "1 · control · sacarosa 5 % (homeostasis)",
+   "context": "user:cordero-ctrl-suc",
+   "nGenesOff": 406,
+   "nBlocked": 886,
+   "nRescued": 10,
+   "tasksFailed": 0
+  },
+  {
+   "name": "2 · control · P. entomophila (regeneración)",
+   "context": "user:cordero-ctrl-pe",
+   "nGenesOff": 351,
+   "nBlocked": 736,
+   "nRescued": 10,
+   "tasksFailed": 0
+  },
+  {
+   "name": "3 · aub-RNAi · sacarosa 5 %",
+   "context": "user:cordero-aubrnai-suc",
+   "nGenesOff": 286,
+   "nBlocked": 618,
+   "nRescued": 8,
+   "tasksFailed": 0
+  },
+  {
+   "name": "4 · aub-RNAi · P. entomophila",
+   "context": "user:cordero-aubrnai-pe",
+   "nGenesOff": 327,
+   "nBlocked": 694,
+   "nRescued": 9,
+   "tasksFailed": 0
+  }
+ ],
+ "variants": [
+  {
+   "file": "metfluxlive_session_cordero_isc_biomass.json",
+   "objective": "MAR13082",
+   "note": "generic cell biomass (growth rate, h^-1)",
+   "freeNoCellType": 0.03554143002373923,
+   "perCell": [
+    0.03554143002373924,
+    0.03554143002373923,
+    0.03554143002373923,
+    0.03554143002373923
+   ],
+   "active": [
+    814,
+    800,
+    797,
+    831
+   ],
+   "infectionEffectControlPct": 0,
+   "infectionEffectAubRnaiPct": 0,
+   "fluxPairs": [
+    {
+     "a": 1,
+     "b": 2,
+     "differ": 201,
+     "onOff": 116
+    },
+    {
+     "a": 1,
+     "b": 3,
+     "differ": 199,
+     "onOff": 107
+    },
+    {
+     "a": 1,
+     "b": 4,
+     "differ": 130,
+     "onOff": 43
+    },
+    {
+     "a": 2,
+     "b": 3,
+     "differ": 44,
+     "onOff": 31
+    },
+    {
+     "a": 2,
+     "b": 4,
+     "differ": 192,
+     "onOff": 99
+    },
+    {
+     "a": 3,
+     "b": 4,
+     "differ": 198,
+     "onOff": 100
+    }
+   ]
+  },
+  {
+   "file": "metfluxlive_session_cordero_isc_dntp.json",
+   "objective": "MAR09296",
+   "note": "deoxycytidine / dNTP demand (DNA-replication capacity, mmol/gDW/h)",
+   "freeNoCellType": 0.28243830709606,
+   "perCell": [
+    0.20073715991875102,
+    0.263237097418447,
+    0.27291450709595644,
+    0.21041456959608487
+   ],
+   "active": [
+    204,
+    213,
+    209,
+    202
+   ],
+   "infectionEffectControlPct": 31.1,
+   "infectionEffectAubRnaiPct": -22.9,
+   "fluxPairs": [
+    {
+     "a": 1,
+     "b": 2,
+     "differ": 150,
+     "onOff": 63
+    },
+    {
+     "a": 1,
+     "b": 3,
+     "differ": 158,
+     "onOff": 75
+    },
+    {
+     "a": 1,
+     "b": 4,
+     "differ": 121,
+     "onOff": 34
+    },
+    {
+     "a": 2,
+     "b": 3,
+     "differ": 154,
+     "onOff": 56
+    },
+    {
+     "a": 2,
+     "b": 4,
+     "differ": 167,
+     "onOff": 83
+    },
+    {
+     "a": 3,
+     "b": 4,
+     "differ": 131,
+     "onOff": 53
+    }
+   ]
+  }
+ ],
+ "regulators": {
+  "rna_control_Pe_vs_sucrose.tsv": {
+   "nGenes": 9115,
+   "nTfs": 89,
+   "nQ05": 25,
+   "top": [
+    {
+     "tf": "Adf1",
+     "z": -8.88,
+     "q": 8.730712394934603e-17,
+     "nObs": 252,
+     "nTotal": 698,
+     "nMet": 69,
+     "universePct": 5.5,
+     "broad": false
+    },
+    {
+     "tf": "Spps",
+     "z": -8.17,
+     "q": 1.73442823161676e-14,
+     "nObs": 641,
+     "nTotal": 1181,
+     "nMet": 161,
+     "universePct": 14.1,
+     "broad": true
+    },
+    {
+     "tf": "Su(H)",
+     "z": -7.64,
+     "q": 7.744787290272907e-13,
+     "nObs": 254,
+     "nTotal": 441,
+     "nMet": 55,
+     "universePct": 5.6,
+     "broad": false
+    },
+    {
+     "tf": "dl",
+     "z": -7.56,
+     "q": 1.0935955493476283e-12,
+     "nObs": 975,
+     "nTotal": 1779,
+     "nMet": 214,
+     "universePct": 21.4,
+     "broad": true
+    },
+    {
+     "tf": "en",
+     "z": -7.25,
+     "q": 8.478540538404078e-12,
+     "nObs": 1369,
+     "nTotal": 2715,
+     "nMet": 304,
+     "universePct": 30.1,
+     "broad": true
+    },
+    {
+     "tf": "dsx",
+     "z": -6.63,
+     "q": 5.608856353612226e-10,
+     "nObs": 587,
+     "nTotal": 1159,
+     "nMet": 159,
+     "universePct": 12.9,
+     "broad": true
+    },
+    {
+     "tf": "so",
+     "z": -5.58,
+     "q": 3.263672538962699e-7,
+     "nObs": 1167,
+     "nTotal": 2089,
+     "nMet": 260,
+     "universePct": 25.7,
+     "broad": true
+    },
+    {
+     "tf": "Clk",
+     "z": -5.1,
+     "q": 0.000004034902786668381,
+     "nObs": 67,
+     "nTotal": 173,
+     "nMet": 24,
+     "universePct": 1.5,
+     "broad": false
+    }
+   ]
+  },
+  "rna_effect_A_aubRNAi.tsv": {
+   "nGenes": 9115,
+   "nTfs": 89,
+   "nQ05": 4,
+   "top": [
+    {
+     "tf": "Ets97D",
+     "z": -6.37,
+     "q": 1.8029435179959e-8,
+     "nObs": 109,
+     "nTotal": 175,
+     "nMet": 10,
+     "universePct": 2.4,
+     "broad": false
+    },
+    {
+     "tf": "Su(H)",
+     "z": 4.21,
+     "q": 0.0011698615605833902,
+     "nObs": 254,
+     "nTotal": 441,
+     "nMet": 55,
+     "universePct": 5.6,
+     "broad": false
+    },
+    {
+     "tf": "dsx",
+     "z": 3.36,
+     "q": 0.023312384522040295,
+     "nObs": 587,
+     "nTotal": 1159,
+     "nMet": 159,
+     "universePct": 12.9,
+     "broad": true
+    },
+    {
+     "tf": "Ubx",
+     "z": 3.23,
+     "q": 0.02809995663083789,
+     "nObs": 2004,
+     "nTotal": 3655,
+     "nMet": 512,
+     "universePct": 44.1,
+     "broad": true
+    },
+    {
+     "tf": "aop",
+     "z": 2.97,
+     "q": 0.053654893095342805,
+     "nObs": 79,
+     "nTotal": 127,
+     "nMet": 12,
+     "universePct": 1.7,
+     "broad": false
+    },
+    {
+     "tf": "Spps",
+     "z": 2.77,
+     "q": 0.08273253809995383,
+     "nObs": 641,
+     "nTotal": 1181,
+     "nMet": 161,
+     "universePct": 14.1,
+     "broad": true
+    },
+    {
+     "tf": "Dsp1",
+     "z": 2.71,
+     "q": 0.086195800562662,
+     "nObs": 67,
+     "nTotal": 151,
+     "nMet": 11,
+     "universePct": 1.5,
+     "broad": false
+    },
+    {
+     "tf": "en",
+     "z": 2.6,
+     "q": 0.10466063826877081,
+     "nObs": 1369,
+     "nTotal": 2715,
+     "nMet": 304,
+     "universePct": 30.1,
+     "broad": true
+    }
+   ]
+  },
+  "rna_effect_AxB_interaction.tsv": {
+   "nGenes": 9115,
+   "nTfs": 89,
+   "nQ05": 3,
+   "top": [
+    {
+     "tf": "Ets97D",
+     "z": 5.35,
+     "q": 0.000008162583216571468,
+     "nObs": 109,
+     "nTotal": 175,
+     "nMet": 10,
+     "universePct": 2.4,
+     "broad": false
+    },
+    {
+     "tf": "Clk",
+     "z": 4.43,
+     "q": 0.00042911403996027264,
+     "nObs": 67,
+     "nTotal": 173,
+     "nMet": 24,
+     "universePct": 1.5,
+     "broad": false
+    },
+    {
+     "tf": "Adf1",
+     "z": 3.35,
+     "q": 0.024119249039024838,
+     "nObs": 252,
+     "nTotal": 698,
+     "nMet": 69,
+     "universePct": 5.5,
+     "broad": false
+    },
+    {
+     "tf": "dl",
+     "z": 2.41,
+     "q": 0.29150030317950015,
+     "nObs": 975,
+     "nTotal": 1779,
+     "nMet": 214,
+     "universePct": 21.4,
+     "broad": true
+    },
+    {
+     "tf": "Spps",
+     "z": 2.32,
+     "q": 0.29150030317950015,
+     "nObs": 641,
+     "nTotal": 1181,
+     "nMet": 161,
+     "universePct": 14.1,
+     "broad": true
+    },
+    {
+     "tf": "br",
+     "z": 2.28,
+     "q": 0.29150030317950015,
+     "nObs": 7,
+     "nTotal": 8,
+     "nMet": 4,
+     "universePct": 0.2,
+     "broad": false
+    },
+    {
+     "tf": "Stat92E",
+     "z": 2.28,
+     "q": 0.29150030317950015,
+     "nObs": 24,
+     "nTotal": 51,
+     "nMet": 5,
+     "universePct": 0.5,
+     "broad": false
+    },
+    {
+     "tf": "en",
+     "z": 2.17,
+     "q": 0.3185431870333746,
+     "nObs": 1369,
+     "nTotal": 2715,
+     "nMet": 304,
+     "universePct": 30.1,
+     "broad": true
+    }
+   ]
+  },
+  "rna_effect_B_infection.tsv": {
+   "nGenes": 9115,
+   "nTfs": 89,
+   "nQ05": 16,
+   "top": [
+    {
+     "tf": "Su(H)",
+     "z": -8.17,
+     "q": 2.602372143877573e-14,
+     "nObs": 254,
+     "nTotal": 441,
+     "nMet": 55,
+     "universePct": 5.6,
+     "broad": false
+    },
+    {
+     "tf": "Adf1",
+     "z": -8.12,
+     "q": 2.602372143877573e-14,
+     "nObs": 252,
+     "nTotal": 698,
+     "nMet": 69,
+     "universePct": 5.5,
+     "broad": false
+    },
+    {
+     "tf": "dsx",
+     "z": -8.02,
+     "q": 4.058038963939086e-14,
+     "nObs": 587,
+     "nTotal": 1159,
+     "nMet": 159,
+     "universePct": 12.9,
+     "broad": true
+    },
+    {
+     "tf": "Spps",
+     "z": -7.59,
+     "q": 8.420934160741647e-13,
+     "nObs": 641,
+     "nTotal": 1181,
+     "nMet": 161,
+     "universePct": 14.1,
+     "broad": true
+    },
+    {
+     "tf": "dl",
+     "z": -6.11,
+     "q": 1.9049724466729183e-8,
+     "nObs": 975,
+     "nTotal": 1779,
+     "nMet": 214,
+     "universePct": 21.4,
+     "broad": true
+    },
+    {
+     "tf": "en",
+     "z": -5.71,
+     "q": 1.7594118384535146e-7,
+     "nObs": 1369,
+     "nTotal": 2715,
+     "nMet": 304,
+     "universePct": 30.1,
+     "broad": true
+    },
+    {
+     "tf": "Clk",
+     "z": -4.5,
+     "q": 0.00008892738318361701,
+     "nObs": 67,
+     "nTotal": 173,
+     "nMet": 24,
+     "universePct": 1.5,
+     "broad": false
+    },
+    {
+     "tf": "so",
+     "z": -4.06,
+     "q": 0.0005053085048950202,
+     "nObs": 1167,
+     "nTotal": 2089,
+     "nMet": 260,
+     "universePct": 25.7,
+     "broad": true
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "samples": [
+  [
+   "8024327",
+   "ctrl.Suc.rep1",
+   "ctrl",
+   "Suc"
+  ],
+  [
+   "8024328",
+   "ctrl.Suc.rep2",
+   "ctrl",
+   "Suc"
+  ],
+  [
+   "8024329",
+   "ctrl.Pe.rep1",
+   "ctrl",
+   "Pe"
+  ],
+  [
+   "8024330",
+   "ctrl.Pe.rep2",
+   "ctrl",
+   "Pe"
+  ],
+  [
+   "8024331",
+   "aubRNAi.Suc.rep1",
+   "aubRNAi",
+   "Suc"
+  ],
+  [
+   "8024332",
+   "aubRNAi.Suc.rep2",
+   "aubRNAi",
+   "Suc"
+  ],
+  [
+   "8024333",
+   "aubRNAi.Pe.rep1",
+   "aubRNAi",
+   "Pe"
+  ],
+  [
+   "8024334",
+   "aubRNAi.Pe.rep2",
+   "aubRNAi",
+   "Pe"
+  ]
+ ],
+ "nTranscripts": 29918,
+ "nGenes": 13705,
+ "nModelGenes": 1738,
+ "nModelGenesWithTpm": 1654,
+ "nUnmatchedTx": 234,
+ "unmatchedTpmSum": 2747.25
+}

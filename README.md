@@ -54,6 +54,7 @@ atommap_overrides.json       curated atom-mapping rules and manual corrections
 build_layout.py              precomputes pathway and reaction layouts (layout.json)
 build_thermo.py              estimates transformed Gibbs energies with eQuilibrator (thermo.json)
 write_manifest.py            writes data/models.json
+check_i18n.mjs               audits the interface strings: keys used but never defined, and translation cover per language
 inspect_map.py, map_reaction.py   utilities to inspect maps or run RXNMapper on a single reaction SMILES
 contexts/                    cell-type, tissue (HPA, Bgee, Cellosaurus) and microbial strain builders
 test_*.mjs, diag_*.mjs       functional tests and diagnostics running the browser's js/core/ modules in Node
@@ -146,6 +147,7 @@ atommap_overrides.json       reglas curadas de mapeo atómico y correcciones man
 build_layout.py              precalcula disposiciones de rutas y reacciones (layout.json)
 build_thermo.py              estima energías de Gibbs transformadas con eQuilibrator (thermo.json)
 write_manifest.py            genera data/models.json
+check_i18n.mjs               audita las cadenas de interfaz: claves usadas sin definir y cobertura por idioma
 inspect_map.py, map_reaction.py   utilidades para inspeccionar mapas o ejecutar RXNMapper en un SMILES de reacción
 contexts/                    generación de contextos de tipos celulares/tejidos (HPA, Bgee, Cellosaurus) y cepas
 test_*.mjs, diag_*.mjs       pruebas funcionales y diagnósticos que ejecutan los módulos js/core/ en Node

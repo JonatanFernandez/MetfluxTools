@@ -1,0 +1,43 @@
+{
+ "nGenesAll": 13705,
+ "nGenesExpressed": 9115,
+ "minTpm": 1,
+ "s0Quantile": 0,
+ "pseudocount": 1,
+ "samples": [
+  "ctrl.Suc.rep1",
+  "ctrl.Suc.rep2",
+  "ctrl.Pe.rep1",
+  "ctrl.Pe.rep2",
+  "aubRNAi.Suc.rep1",
+  "aubRNAi.Suc.rep2",
+  "aubRNAi.Pe.rep1",
+  "aubRNAi.Pe.rep2"
+ ],
+ "pairwise": {
+  "s0": 0,
+  "df": 2,
+  "nQ05": 5
+ },
+ "A": {
+  "s0": 0.01067213805345929,
+  "df": 4,
+  "sumC2": 1,
+  "seScale": 0.7071067811865476,
+  "nQ05": 228
+ },
+ "B": {
+  "s0": 0.01067213805345929,
+  "df": 4,
+  "sumC2": 1,
+  "seScale": 0.7071067811865476,
+  "nQ05": 968
+ },
+ "AB": {
+  "s0": 0.02134427610691858,
+  "df": 4,
+  "sumC2": 4,
+  "seScale": 1.4142135623730951,
+  "nQ05": 0
+ }
+}

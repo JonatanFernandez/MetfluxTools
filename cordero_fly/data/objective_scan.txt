@@ -1,0 +1,36 @@
+medium drosHemolymph
+biomass          MAR00021           free 1.587e-4  cells 1.587e-4 1.587e-4 1.587e-4 1.587e-4   spread 0.0 %
+biomassGeneric   MAR13082           free 3.554e-2  cells 3.554e-2 3.554e-2 3.554e-2 3.554e-2   spread 0.0 %
+biomassNoCof     MFL_biomass_nocof  free 3.554e-2  cells 3.554e-2 3.554e-2 3.554e-2 3.554e-2   spread 0.0 %
+atp              MAR03964           free 1.507e+1  cells 1.507e+1 1.507e+1 1.507e+1 1.507e+1   spread 0.0 %
+gsh              MAR09351           free 1.583e-2  cells 1.583e-2 1.583e-2 1.583e-2 1.583e-2   spread 0.0 %
+oxATP            MAR06916           free 1.810e+1  cells 1.779e+1 1.803e+1 1.807e+1 1.648e+1   spread 8.8 %
+glutamate        MAR09071           free 8.378e-1  cells 5.927e-1 7.802e-1 8.092e-1 6.217e-1   spread 26.8 %
+gaba             MAR09091           free 8.473e-1  cells 0.000e+0 0.000e+0 0.000e+0 0.000e+0   spread 0.0 %
+dopamine         MAR09092           free 2.143e-2  cells 2.143e-2 2.143e-2 2.143e-2 2.143e-2   spread 0.0 %
+serotonin        MAR09412           free 3.200e-3  cells 0.000e+0 0.000e+0 0.000e+0 0.000e+0   spread 0.0 %
+acetylcholine    MAR09247           free 1.028e-2  cells 1.028e-2 0.000e+0 0.000e+0 0.000e+0   spread 100.0 %
+serine           MAR09069           free 8.086e-1  cells 5.635e-1 7.510e-1 7.800e-1 5.925e-1   spread 27.8 %
+heme             MAR09107           free 2.118e-1  cells 1.506e-1 1.974e-1 2.047e-1 1.110e-1   spread 45.8 %
+no               MAR09381           free 8.473e-1  cells 0.000e+0 0.000e+0 0.000e+0 2.857e-2   spread 100.0 %
+histamine        MAR00619           free 9.524e-3  cells 9.524e-3 9.524e-3 9.524e-3 9.524e-3   spread 0.0 %
+protein          MFL_DM_protein     free 2.717e-1  cells 2.717e-1 2.717e-1 2.717e-1 2.717e-1   spread 0.0 %
+spermidine       MAR11427           free 2.824e-1  cells 0.000e+0 0.000e+0 0.000e+0 0.000e+0   spread 0.0 %
+deoxycytidine    MAR09296           free 2.824e-1  cells 2.007e-1 2.632e-1 2.729e-1 2.104e-1   spread 26.4 %
+citrulline       MAR09201           free 2.857e-2  cells 2.857e-2 2.857e-2 2.857e-2 2.857e-2   spread 0.0 %
+squalene         MAR11842           free 2.533e-1  cells 2.210e-1 2.429e-1 2.458e-1 2.249e-1   spread 10.1 %
+hydroxyproline   MAR08386           free 8.473e-1  cells 1.875e-1 7.897e-1 8.187e-1 8.187e-1   spread 77.1 %
+flyProline       MAR09068           free 6.598e-1  cells 0.000e+0 6.022e-1 6.312e-1 6.312e-1   spread 100.0 %
+flyUrate         MAR09075           free 2.118e-1  cells 0.000e+0 1.974e-1 2.047e-1 1.578e-1   spread 100.0 %
+invMalate        MAR11404           free 3.391e+0  cells 3.133e+0 3.335e+0 3.337e+0 3.137e+0   spread 6.1 %
+invTyramine      MAR11439           free 2.143e-2  cells 2.143e-2 2.143e-2 2.143e-2 2.143e-2   spread 0.0 %
+
+MAR13082 pFBA: active reactions per cell 814 800 797 831
+  cell 1 vs 2: 201 reactions differ, 116 on/off
+  cell 1 vs 3: 199 reactions differ, 107 on/off
+  cell 1 vs 4: 130 reactions differ, 43 on/off
+  cell 2 vs 3: 44 reactions differ, 31 on/off
+  cell 2 vs 4: 192 reactions differ, 99 on/off
+  cell 3 vs 4: 198 reactions differ, 100 on/off
+
+[exited with code 0]

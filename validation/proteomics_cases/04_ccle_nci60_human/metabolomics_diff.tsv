@@ -1,0 +1,226 @@
+metabolite	log2fc	padj
+2-deoxycytidine	2.5189	0.9754
+anthranilic acid	2.5124	0.05254
+1-methylnicotinamide	2.2787	0.9754
+taurodeoxycholate/taurochenodeoxycholate	-1.8396	0.9754
+NADP	1.7264	0.9754
+C34:2 DAG	-1.7018	0.9754
+alpha-glycerophosphocholine	1.4555	0.9754
+inositol	-1.4455	0.2865
+N-carbamoyl-beta-alanine	-1.4435	0.9754
+cytidine	1.4231	0.9754
+phosphocreatine	1.3742	0.9754
+glutamine	-1.3515	0.9754
+methionine	-1.3419	0.9754
+alanine	-1.3086	0.9754
+C14:0 CE	1.2972	0.2865
+guanosine	-1.1877	0.9754
+thymidine	1.1759	0.9754
+isoleucine	-1.1488	0.9754
+acetylcholine	-1.1126	0.9754
+kynurenine	-1.1067	0.9754
+homocysteine	1.0718	0.9754
+niacinamide	-1.0369	0.9754
+acetylcarnitine	1.0366	0.9754
+palmitoylcarnitine	1.0239	0.9754
+urate	0.9956	0.9754
+2-deoxyadenosine	-0.9819	0.9754
+adenosine	-0.9775	0.9754
+oleylcarnitine	0.9118	0.9754
+PEP	-0.8854	0.9754
+C18:1 CE	0.8829	0.9754
+C18:0 LPE	0.8680	0.9754
+sarcosine	-0.8496	0.9754
+cis/trans-hydroxyproline	-0.7900	0.9754
+2-hydroxyglutarate	-0.7771	0.9754
+C56:2 TAG	-0.7640	0.9754
+C16:1 CE	0.7640	0.9754
+C56:3 TAG	-0.7291	0.9754
+ribose-5-P/ribulose5-P	-0.7171	0.9754
+C22:6 CE	0.7169	0.9754
+C18:0 CE	0.7162	0.9754
+inosine	-0.7081	0.9754
+C16:1 LPC	0.7061	0.9754
+fumarate/maleate/alpha-ketoisovalerate	-0.6972	0.9754
+C18:2 LPC	-0.6786	0.9754
+malate	-0.6654	0.9754
+trimethylamine-N-oxide	0.6556	0.9754
+butyrylcarnitine/isobutyrylcarnitine	0.6475	0.9754
+C20:3 CE	0.6420	0.9754
+C38:2 PC	-0.6306	0.9754
+C56:4 TAG	-0.6187	0.9754
+lysine	0.6135	0.9754
+5-adenosylhomocysteine	0.6077	0.9754
+C48:0 TAG	0.6035	0.9754
+pipecolic acid	0.5931	0.9754
+C32:2 PC	0.5881	0.9754
+C38:6 PC	0.5827	0.9754
+3-phosphoglycerate	-0.5795	0.9754
+lauroylcarnitine	0.5780	0.9754
+glutathione reduced	0.5522	0.9754
+C18:1 LPE	0.5416	0.9754
+isocitrate	-0.5281	0.9754
+propionylcarnitine	0.5266	0.9754
+thiamine	-0.5211	0.9754
+C52:5 TAG	-0.5184	0.9754
+C36:4 PC-B	0.5169	0.9754
+butyrobetaine	0.5085	0.9754
+aspartate	-0.4901	0.9754
+GABA	0.4852	0.9754
+C54:2 TAG	-0.4816	0.9754
+ornithine	0.4798	0.9754
+C16:0 CE	0.4772	0.9754
+myristoylcarnitine	0.4590	0.9754
+UDP-galactose/UDP-glucose	-0.4585	0.9754
+C54:4 TAG	-0.4537	0.9754
+C18:0 SM	0.4509	0.9754
+C14:0 LPC	-0.4502	0.9754
+creatine	0.4490	0.9754
+C32:0 PC	-0.4426	0.9754
+C48:3 TAG	0.4402	0.9754
+C54:3 TAG	-0.4270	0.9754
+dimethylglycine	-0.4190	0.9754
+F1P/F6P/G1P/G6P	-0.4180	0.9754
+NAD	-0.4175	0.9754
+glutathione oxidized	0.4140	0.9754
+C56:8 TAG	0.4127	0.9754
+C54:1 TAG	-0.4104	0.9754
+C16:0 LPC	0.4060	0.9754
+aconitate	-0.4022	0.9754
+C18:2 CE	0.4012	0.9754
+C22:0 SM	0.3994	0.9754
+leucine	-0.3994	0.9754
+C34:1 DAG	-0.3874	0.9754
+2-aminoadipate	-0.3820	0.9754
+uracil	0.3796	0.9754
+thyroxine	-0.3772	0.9754
+adipate	0.3763	0.9754
+heptanoylcarnitine	-0.3754	0.9754
+malonylcarnitine	0.3695	0.9754
+carnitine	0.3634	0.9754
+C58:7 TAG	-0.3614	0.9754
+asparagine	-0.3602	0.9754
+C16:0 LPE	0.3590	0.9754
+C34:4 PC	0.3522	0.9754
+glutamate	-0.3452	0.9754
+erythrose-4-phosphate	-0.3438	0.9754
+adenine	0.3399	0.9754
+histidine	0.3359	0.9754
+serotonin	-0.3339	0.9754
+C18:2 SM	0.3333	0.9754
+C38:5 PC	0.3298	0.9754
+C46:2 TAG	-0.3288	0.9754
+C34:3 PC	0.3248	0.9754
+valerylcarnitine/isovalerylcarnitine/2-methylbutyroylcarnitine	0.3138	0.9754
+C18:1 SM	-0.3124	0.9754
+C54:5 TAG	-0.2986	0.9754
+pyroglutamic acid	-0.2951	0.9754
+C36:1 DAG	-0.2905	0.9754
+alpha-ketoglutarate	-0.2850	0.9754
+C22:1 SM	0.2833	0.9754
+C52:3 TAG	-0.2803	0.9754
+C22:6 LPE	-0.2718	0.9754
+NMMA	0.2695	0.9754
+uridine	-0.2695	0.9754
+glycine	-0.2676	0.9754
+C18:1 LPC	0.2669	0.9754
+stearoylcarnitine	-0.2649	0.9829
+UMP	0.2641	0.9754
+6-phosphogluconate	0.2616	0.9754
+C50:0 TAG	0.2582	0.9754
+glucuronate	-0.2575	0.9754
+citrulline	-0.2519	0.9754
+C20:5 CE	0.2501	0.9754
+C56:7 TAG	0.2498	0.9754
+C24:1 SM	0.2488	0.9754
+putrescine	-0.2466	0.9754
+C36:4 PC-A	-0.2456	0.9754
+C50:1 TAG	0.2431	0.9754
+taurocholate	0.2385	0.9754
+C18:3 CE	0.2247	0.9754
+oxalate	0.2229	0.9754
+beta-alanine	0.2222	0.9754
+taurine	-0.2221	0.9754
+C50:3 TAG	-0.2194	0.9754
+hypoxanthine	0.2179	0.9829
+thymine	0.2172	0.9754
+C54:7 TAG	-0.2142	0.9754
+C56:6 TAG	0.2059	0.9754
+C36:2 DAG	-0.2024	0.9754
+hexoses (HILIC neg)	0.1969	0.9754
+hexanoylcarnitine	0.1912	0.9754
+dCMP	0.1878	0.9754
+4-pyridoxate	0.1856	0.9754
+C20:3 LPC	-0.1822	0.9754
+C48:1 TAG	0.1756	0.9829
+C52:4 TAG	-0.1713	0.9754
+C36:3 PC	0.1707	0.9754
+threonine	0.1672	0.9754
+C34:2 PC	0.1668	0.9754
+cystathionine	0.1618	0.9867
+creatinine	0.1588	0.9754
+SDMA/ADMA	0.1575	0.9754
+C52:2 TAG	-0.1563	0.9829
+succinate/methylmalonate	0.1561	0.9754
+C20:4 LPE	0.1520	0.9754
+lactose	-0.1482	0.9829
+3-methyladipate/pimelate	-0.1435	0.9754
+cotinine	-0.1407	0.9829
+GMP	-0.1343	0.9754
+C40:6 PC	0.1336	0.9754
+pantothenate	0.1309	0.9754
+DHAP/glyceraldehyde 3P	-0.1298	0.9754
+C54:6 TAG	0.1276	0.9754
+proline	-0.1257	0.9754
+C22:6 LPC	-0.1257	0.9754
+sorbitol	0.1251	0.9754
+serine	-0.1226	0.9885
+C36:2 PC	-0.1210	0.9754
+C58:6 TAG	-0.1209	0.9885
+tryptophan	0.1190	0.9754
+C32:1 PC	0.1157	0.9754
+C34:1 PC	-0.1070	0.9754
+CMP	0.1054	0.9754
+arachidonyl_carnitine	-0.1047	0.9754
+lactate	-0.1009	0.9754
+C36:1 PC	-0.1008	0.9754
+kynurenic acid	0.0977	0.9885
+tyrosine	-0.0902	0.9754
+arginine	0.0878	0.9754
+C48:2 TAG	0.0850	0.9885
+anserine	-0.0848	0.9829
+C56:5 TAG	-0.0758	0.9885
+allantoin	-0.0716	0.9754
+acetylglycine	-0.0713	0.9829
+alpha-hydroxybutyrate	0.0683	0.9829
+carnosine	0.0667	0.9829
+C16:0 SM	0.0650	0.9754
+glycodeoxycholate/glycochenodeoxycholate	0.0644	0.9829
+xanthine	-0.0623	0.9829
+hexoses (HILIC pos)	0.0584	0.9885
+5-HIAA	0.0580	0.9885
+xanthosine	-0.0571	0.9829
+choline	-0.0541	0.9885
+C20:4 LPC	0.0521	0.9885
+citrate	0.0516	0.9885
+phenylalanine	0.0450	0.9885
+AMP	-0.0440	0.9885
+alpha-glycerophosphate	-0.0424	0.9885
+C18:0 LPC	0.0392	0.9885
+C46:1 TAG	0.0351	0.9982
+C20:4 CE	0.0348	0.9885
+valine	0.0342	0.9885
+C24:0 SM	0.0320	0.9885
+C46:0 TAG	-0.0315	0.9982
+betaine	0.0286	0.9754
+methionine sulfoxide	-0.0282	0.9885
+hippurate	-0.0275	0.9885
+C16:1 SM	-0.0275	0.9885
+C14:0 SM	0.0207	0.9885
+C52:1 TAG	0.0186	0.9982
+sucrose	0.0109	0.9982
+malondialdehyde	0.0062	0.9982
+cAMP	-0.0035	0.9982
+C38:4 PC	-0.0035	0.9982
+C58:8 TAG	-0.0023	0.9982
+C50:2 TAG	-0.0014	0.9982

@@ -1,0 +1,501 @@
+metabolite	log2fc	padj
+maltotriose	5.6848	1.091e-54
+2-palmitoylglycerophosphoethanolamine*	-5.5565	9.475e-52
+1-heptadecanoylglycerophosphoethanolamine*	-5.5370	8.268e-52
+maltose	5.0565	6.656e-55
+1-palmitoylglycerophosphoethanolamine	-5.0236	3.117e-63
+1-oleoylglycerophosphoethanolamine	-4.1837	2.158e-60
+maltotetraose	4.1510	3.853e-38
+glutathione, reduced (GSH)	3.8627	2.457e-23
+vanillylmandelate (VMA)	-3.8097	1.262e-53
+glucose 1-phosphate	3.7708	1.245e-49
+cysteine-glutathione disulfide	3.7512	3.504e-25
+4-hydroxyhippurate	-3.6779	3.28e-48
+fructose 1-phosphate	3.6609	2.515e-32
+2-stearoylglycerophosphoethanolamine*	-3.4613	1.348e-25
+N-acetylaspartate (NAA)	-3.4476	4.543e-55
+N-acetyl-aspartyl-glutamate (NAAG)	-3.4237	2.237e-43
+1-stearoylglycerophosphoethanolamine	-3.3926	5.853e-34
+phenylacetylglutamine	-3.3758	3.122e-62
+hippurate	-3.3583	1.183e-57
+2-oleoylglycerophosphoethanolamine*	-3.2411	3.914e-53
+1-palmitoleoylglycerophosphoethanolamine*	-3.2199	2.908e-35
+glucose-6-phosphate (G6P)	3.1917	8.25e-56
+mannose-6-phosphate	3.1083	2.465e-43
+citramalate	-3.0666	6.96e-33
+phenylalanylserine	2.9847	1.274e-30
+phenylalanylalanine	2.9791	1.283e-36
+1-palmitoylplasmenylethanolamine*	-2.8977	2.518e-51
+citrate	2.8674	8.101e-22
+kynurenine	2.8655	8.057e-44
+N2,N2-dimethylguanosine	-2.8546	5.796e-50
+3-hydroxyhippurate	-2.8542	5.547e-31
+gamma-tocopherol	2.8301	6.611e-23
+N1-methylguanosine	-2.8072	1.647e-42
+indoleacetate	-2.7780	1.826e-29
+fructose-6-phosphate	2.7462	3.888e-48
+1-linoleoylglycerophosphoethanolamine*	-2.7274	4.946e-47
+arginylphenylalanine	2.6988	5.875e-14
+threonylphenylalanine	2.6501	2.02e-14
+arginylleucine	2.6115	4.346e-10
+alpha-tocopherol	2.6076	1.395e-37
+phenylalanylaspartate	2.5841	6.048e-17
+erucate (22:1n9)	2.5419	3.423e-28
+N2-methylguanosine	-2.5340	9.334e-36
+pyridoxate	-2.4506	2.623e-41
+leucylhistidine	2.4340	7.164e-15
+glucose	2.4159	3.204e-35
+5-methyltetrahydrofolate (5MeTHF)	-2.3996	2.465e-43
+sorbitol	2.3847	1.56e-13
+1-myristoylglycerophosphoethanolamine	-2.3158	2.303e-26
+5-HETE	-2.3082	4.435e-21
+5,6-dihydrouracil	2.2983	1.047e-19
+scyllo-inositol	-2.2693	2.52e-36
+flavin adenine dinucleotide (FAD)	-2.2542	1.355e-40
+nervonate (24:1n9)	2.2541	3.994e-18
+gamma-glutamylglutamate	2.2537	5.434e-25
+lysyltyrosine	2.2423	4.372e-17
+leucylserine	2.2377	1.586e-11
+4-hydroxyglutamate	2.2235	7.795e-16
+phenylalanylleucine	2.2040	7.745e-13
+N-acetylglutamine	2.2012	1.343e-28
+methionylalanine	2.1993	1.008e-12
+tryptophan	-2.1825	3.525e-30
+3-methylglutarylcarnitine (C6)	-2.1697	3.583e-32
+1-palmitoylglycerophosphoinositol*	-2.1632	1.685e-46
+eicosenoate (20:1n9 or 11)	2.1460	5.721e-48
+N-methylglutamate	-2.1328	2.025e-14
+laurylcarnitine	2.1321	8.946e-22
+glucuronate	-2.1318	5.04e-25
+methyl-alpha-glucopyranoside	2.1273	3.857e-41
+N1-methyladenosine	-2.1244	4.703e-33
+pantothenate	-2.0982	3.589e-53
+phenylalanylphenylalanine	2.0754	1.569e-12
+5-oxoETE	-2.0708	2.059e-26
+putrescine	2.0584	1.024e-24
+nicotinamide adenine dinucleotide (NAD+)	-2.0516	1.498e-13
+7-alpha-hydroxy-3-oxo-4-cholestenoate (7-Hoca)	2.0508	4.387e-27
+oleoylcarnitine	2.0361	5.415e-13
+beta-tocopherol	1.9910	1.635e-16
+2-hydroxyglutarate	1.9902	2.633e-31
+4-hydroxyphenylacetate	-1.9797	7.843e-31
+ergothioneine	1.9763	3.133e-47
+3,4-dihydroxyphenethyleneglycol	-1.9743	9.617e-27
+fructose	1.9607	7.123e-30
+VGAHAGEYGAEALER*	1.9571	3.85e-17
+N6-acetyllysine	-1.9504	4.742e-42
+tyrosylvaline	1.9312	2.637e-21
+myo-inositol	-1.9298	2.209e-24
+pseudouridine	-1.9135	7.539e-51
+tyrosylleucine	1.9053	1.054e-08
+isovalerylcarnitine	-1.8789	3.273e-28
+maltopentaose	1.8721	1.547e-18
+glycerophosphoethanolamine	-1.8705	3.003e-17
+heme	1.8665	2.766e-05
+N6-carbamoylthreonyladenosine	-1.8165	2.456e-34
+tryptophylleucine	1.8134	4.01e-11
+gamma-aminobutyrate (GABA)	-1.8015	9.363e-29
+malonylcarnitine	-1.7892	7.799e-31
+tryptophan betaine	1.7844	3.582e-29
+1-pentadecanoylglycerophosphocholine*	-1.7834	1.789e-14
+glycylthreonine	-1.7816	3.993e-32
+dimethylarginine (SDMA + ADMA)	-1.7796	6.511e-33
+1-stearoylglycerophosphoinositol	-1.7611	1.121e-36
+cis-aconitate	1.7458	3.3e-14
+fumarate	-1.7416	2.555e-36
+1-heptadecanoylglycerophosphocholine	-1.7405	1.775e-13
+beta-alanine	1.7404	1.931e-25
+pyridoxal	-1.7080	1.894e-31
+alanylphenylalanine	1.6802	1.868e-10
+phenylalanylmethionine	1.6747	2.356e-10
+2-hydroxyisobutyrate	-1.6609	6.924e-21
+serylleucine	1.6540	1.82e-21
+phosphoenolpyruvate (PEP)	-1.6255	1.735e-13
+adipate	-1.6220	5.777e-20
+tartarate	-1.6209	4.016e-10
+histamine	1.6202	5.259e-08
+isoleucyltyrosine	1.6198	1.868e-09
+3-aminoisobutyrate	1.6161	4.493e-15
+tyrosylphenylalanine	1.6047	2.111e-15
+phenylalanylglycine	1.6016	2.207e-19
+2-methylbutyrylcarnitine (C5)	-1.5994	6.212e-37
+docosadienoate (22:2n6)	1.5980	7.071e-32
+gluconate	-1.5895	1.255e-22
+arachidonate (20:4n6)	-1.5860	1.666e-44
+phenylalanyltyrosine	1.5801	3.221e-16
+guanidinoacetate	-1.5643	5.879e-12
+mannitol	-1.5567	1.914e-18
+guanosine 5'- monophosphate (5'-GMP)	1.5488	6.899e-12
+2-linoleoylglycerophosphoethanolamine*	-1.5402	2.393e-21
+1-oleoylglycerophosphoinositol*	-1.5270	1.086e-28
+valylmethionine	1.5253	7.22e-11
+sphingosine	1.5139	8.305e-13
+gamma-glutamylglutamine	1.5054	8.846e-10
+arabitol	-1.5042	6.732e-29
+serine	-1.4914	5.853e-34
+acetylcarnitine	1.4908	4.098e-35
+1-oleoylglycerophosphocholine	-1.4781	1.787e-13
+histidylleucine	1.4685	2.286e-24
+octanoylcarnitine	1.4685	1.643e-13
+cortisone	-1.4634	7.502e-15
+alanylleucine	1.4545	2.161e-15
+N-acetylmethionine	1.4532	3.352e-24
+2-palmitoleoylglycerophosphocholine*	1.4517	1.101e-15
+phenylalanylglutamate	1.4403	1.043e-10
+1-palmitoylglycerophosphocholine	-1.4242	1.845e-12
+5-aminovalerate	1.4240	1.319e-15
+6-phosphogluconate	1.4239	5.805e-18
+phenylalanylproline	1.4228	7.086e-20
+glycylglycine	-1.4227	3.829e-25
+2-aminoadipate	1.3991	4.489e-16
+threitol	-1.3960	2.236e-19
+glutarylcarnitine (C5)	-1.3923	6.905e-14
+ethanolamine	-1.3914	6.96e-21
+methionylleucine	1.3833	1.322e-06
+trans-urocanate	-1.3564	6.941e-19
+xylose	-1.3409	4.378e-08
+N-acetylarginine	1.3408	1.063e-10
+Isobar: fructose 1,6-diphosphate, glucose 1,6-diphosphate, myo-inositol 1,4 or 1,3-diphosphate	1.3345	1.838e-13
+prolylglycine	-1.3323	1.05e-16
+palmitoylcarnitine	1.3280	9.571e-09
+asparagine	-1.3217	1.111e-23
+creatinine	-1.3200	1.237e-29
+3-(4-hydroxyphenyl)lactate	1.3139	1.031e-16
+valyltryptophan	1.3109	8.179e-08
+tyrosylalanine	1.3088	1.486e-17
+docosahexaenoate (DHA; 22:6n3)	-1.3072	2.467e-31
+sarcosine (N-Methylglycine)	1.2931	3.035e-25
+sphinganine	1.2913	4.658e-09
+glycylvaline	-1.2891	1.571e-31
+threonine	-1.2882	3.701e-29
+dihomo-linoleate (20:2n6)	1.2864	4.195e-35
+inositol 1-phosphate (I1P)	-1.2855	2.538e-30
+nicotinamide ribonucleotide (NMN)	-1.2851	4.421e-07
+uridine monophosphate (5' or 3')	1.2732	8.123e-12
+pyroglutamine*	1.2730	9.361e-24
+trigonelline (N'-methylnicotinate)	-1.2580	9.088e-20
+methionylglycine	1.2482	1.358e-07
+xanthosine	-1.2475	3.389e-24
+docosatrienoate (22:3n3)	1.2418	1.315e-29
+pivaloylcarnitine	-1.2402	2.158e-13
+pro-hydroxy-pro	-1.2345	1.093e-22
+1-myristoylglycerophosphocholine	-1.2294	2.173e-10
+riboflavin (Vitamin B2)	-1.2243	5.798e-23
+malate	-1.2243	4.495e-22
+aspartylleucine	1.2143	2.564e-21
+N-acetylneuraminate	1.2106	9.044e-26
+glutamate, gamma-methyl ester	-1.2047	3.325e-20
+myristoylcarnitine	1.1986	1.193e-08
+arachidate (20:0)	1.1946	1.509e-12
+2-hydroxypalmitate	1.1933	8.257e-13
+homoserine	1.1783	3.06e-12
+glycylphenylalanine	1.1674	8.33e-20
+1-arachidonoylglycerophosphoethanolamine*	-1.1638	1.12e-34
+threonylleucine	1.1638	4.471e-08
+aspartate	-1.1559	1.021e-23
+Isobar: ribulose 5-phosphate, xylulose 5-phosphate	1.1548	1.651e-21
+1-oleoylglycerophosphoserine	-1.1489	1.263e-24
+cytidine-3'-monophosphate (3'-CMP)	-1.1363	5.126e-12
+isoleucylmethionine	1.1355	9.521e-05
+alanylglutamate	1.1343	1.886e-05
+arginyltyrosine	1.1290	2.382e-06
+valerylcarnitine	-1.1218	1.076e-17
+N-acetylalanine	-1.1199	3.561e-28
+1-methylimidazoleacetate	-1.1194	1.2e-14
+alanyltyrosine	1.1186	1.007e-06
+cytidine	-1.1143	1.226e-09
+1-stearoylglycerophosphocholine	-1.1137	1.007e-06
+gamma-glutamylisoleucine*	-1.1033	1.129e-10
+leucylleucine	1.1024	8.082e-07
+histidylphenylalanine	1.0974	1.8e-07
+serylphenyalanine	1.0922	9.694e-16
+xylitol	-1.0907	1.253e-15
+10-nonadecenoate (19:1n9)	1.0872	3.343e-30
+2-stearoylglycerophosphocholine*	-1.0868	6.1e-06
+gamma-glutamylcysteine	1.0682	2.266e-07
+leucylglutamate	1.0583	4.759e-06
+leucylphenylalanine	1.0530	0.002051
+1-docosahexaenoylglycerophosphocholine*	-1.0514	5.087e-07
+cystine	1.0467	0.00155
+valylleucine	1.0368	1.928e-07
+phenylalanylvaline	1.0282	1.322e-06
+cytosine-2',3'-cyclic monophosphate	-1.0020	6.192e-08
+1-palmitoleoylglycerophosphocholine*	-0.9953	1.884e-07
+chiro-inositol	-0.9952	6.187e-09
+isoleucyltryptophan	0.9867	0.0003587
+tyrosylglutamine	0.9860	1.449e-16
+squalene	-0.9837	1.343e-08
+docosapentaenoate (n6 DPA; 22:5n6)	-0.9787	4.52e-13
+trans-4-hydroxyproline	-0.9747	5.707e-06
+cytidine 5'-monophosphate (5'-CMP)	0.9736	2.181e-19
+eicosapentaenoate (EPA; 20:5n3)	-0.9728	4.003e-17
+isobutyrylcarnitine	-0.9644	8.553e-13
+adenosine 3'-monophosphate (3'-AMP)	-0.9643	5.349e-17
+N-acetylleucine	0.9557	1.38e-07
+methionine	-0.9463	1.483e-32
+androsterone sulfate	-0.9451	2.448e-10
+3-methylhistidine	-0.9442	2.824e-16
+2-isopropylmalate	-0.9435	6.791e-11
+methionylasparagine	0.9397	3.539e-06
+2-linoleoylglycerol (2-monolinolein)	0.9387	6.57e-05
+quinate	-0.9382	1.066e-10
+methionylglutamate	0.9349	9.636e-05
+lysylleucine	0.9301	2.059e-06
+valylphenylalanine	0.9218	1.024e-06
+homostachydrine*	0.9216	3.715e-13
+glycylproline	0.9207	6.313e-22
+2-myristoylglycerophosphocholine*	0.9178	1.273e-07
+proline	-0.9065	1.506e-30
+tryptophylasparagine	0.9049	0.004539
+histidine	-0.9039	3.256e-27
+S-adenosylhomocysteine (SAH)	0.9033	4.054e-24
+gulono-1,4-lactone	-0.8933	1.169e-10
+guanosine	0.8928	5.401e-27
+valyltyrosine	0.8900	0.0002919
+tyrosine	-0.8874	8.74e-34
+N-acetylglucosamine 6-phosphate	0.8851	6.314e-19
+1-arachidonoylglycerophosphoinositol*	-0.8834	4.112e-27
+alanyltryptophan	0.8767	2.26e-05
+alanylmethionine	0.8589	0.0009169
+7-beta-hydroxycholesterol	0.8569	0.0002855
+xylulose	0.8465	5.639e-14
+leucylalanine	0.8440	6.675e-07
+aspartyltryptophan	-0.8293	1.206e-07
+adenosine 2'-monophosphate (2'-AMP)	-0.8141	5.348e-16
+mannose	0.8127	7.092e-09
+spermidine	0.8085	5.755e-17
+histidyltryptophan	0.8049	7.244e-07
+catechol sulfate	-0.8021	5.525e-10
+leucylglycine	0.7986	2.364e-05
+N-acetylserine	-0.7952	1.162e-13
+succinate	0.7928	4.57e-09
+hexanoylcarnitine	0.7905	2.709e-10
+phenol sulfate	-0.7833	1.736e-11
+3-indoxyl sulfate	-0.7806	4.896e-06
+guanine	0.7784	0.005462
+alpha-glutamyltyrosine	0.7714	0.005054
+creatine	0.7690	8.817e-15
+urea	-0.7677	8.268e-15
+leucylmethionine	-0.7669	0.0003205
+N-acetylasparagine	0.7662	2.394e-05
+undecanedioate	0.7613	2.901e-11
+stearidonate (18:4n3)	0.7583	6.453e-13
+isoleucine	-0.7571	2.044e-25
+valine	-0.7490	6.25e-26
+Ac-Ser-Asp-Lys-Pro-OH	0.7487	5.154e-12
+4-hydroxybutyrate (GHB)	0.7401	3.746e-06
+aspartate-glutamate	-0.7336	6.479e-08
+tyrosylhistidine	0.7157	1.093e-07
+sedoheptulose-7-phosphate	0.7156	2.66e-07
+valylarginine	0.7136	0.0001099
+10-heptadecenoate (17:1n7)	0.7116	1.587e-19
+hypoxanthine	-0.6977	1.372e-27
+phenylalanine	-0.6948	5.835e-27
+leucine	-0.6911	4.141e-28
+sorbitol 6-phosphate	0.6909	3.827e-08
+uracil	-0.6853	6.716e-12
+allo-threonine	-0.6618	0.01188
+p-cresol sulfate	-0.6569	2.557e-08
+tyrosylglycine	0.6510	3.5e-10
+6'-sialyllactose	0.6457	0.001379
+adenosine 5'-monophosphate (AMP)	0.6437	3.857e-06
+glutamate	0.6418	1.237e-29
+linolenate [alpha or gamma; (18:3n3 or 6)]	0.6392	5.54e-12
+butyrylcarnitine	0.6382	3.875e-08
+N1-Methyl-2-pyridone-5-carboxamide	-0.6336	6.036e-08
+adenosine	-0.6335	3.679e-08
+aspartylphenylalanine	0.6311	0.0002144
+citrulline	0.6276	3.524e-08
+glycerophosphorylcholine (GPC)	0.6231	2.612e-10
+methylphosphate	-0.6158	2.357e-09
+stearoylcarnitine	0.6117	0.01508
+ribulose	0.6089	2.26e-10
+valylserine	0.6044	2.209e-05
+1-stearoylglycerol (1-monostearin)	-0.6021	2.739e-11
+3-phosphoglycerate	-0.5916	0.0001449
+N-acetylphenylalanine	-0.5885	3.067e-05
+glucarate (saccharate)	0.5831	0.001831
+2-phosphoglycerate	-0.5683	0.03054
+dihydrocholesterol	0.5673	0.002525
+cytidine 5'-diphosphocholine	0.5672	0.006168
+lysylmethionine	0.5629	0.001847
+betaine	-0.5614	0.00149
+1-oleoylglycerol (1-monoolein)	0.5594	6.746e-06
+glutamine	0.5465	2.001e-11
+lysine	-0.5435	8.836e-13
+lactate	0.5330	2.032e-15
+xanthine	-0.5324	4.836e-18
+isoleucylglycine	-0.5314	2.408e-06
+choline	-0.5293	7.991e-12
+leucylasparagine	0.5288	0.001346
+threonylmethionine	0.5279	0.01475
+2-oleoylglycerophosphoserine*	-0.5243	0.0003837
+stachydrine	0.5243	1.391e-08
+N-acetylthreonine	0.5239	7.385e-05
+glycyltyrosine	0.5226	3.044e-07
+isoleucylisoleucine	0.5214	0.0339
+valylglutamate	0.5180	3.153e-06
+palmitoleate (16:1n7)	0.5170	4.449e-11
+N-6-trimethyllysine	-0.5159	1.581e-08
+cis-vaccenate (18:1n7)	0.5063	3.519e-07
+aspartylvaline	-0.5044	0.03416
+N-acetylisoleucine	0.5017	0.0002414
+valylhistidine	-0.5010	0.0007352
+valylglycine	-0.4929	0.0002113
+oleate (18:1n9)	0.4929	8.359e-08
+15-methylpalmitate (isobar with 2-methylpalmitate)	0.4927	4.496e-12
+imidazole propionate	-0.4888	0.0001713
+gamma-glutamylphenylalanine	-0.4831	1.028e-06
+alanine	-0.4768	3.461e-09
+glycylmethionine	0.4668	0.0001083
+1-linoleoylglycerol (1-monolinolein)	0.4588	0.006976
+5-methylthioadenosine (MTA)	0.4549	0.0007795
+threonate	0.4537	0.008727
+1,3-dihydroxyacetone	0.4532	0.008778
+succinylcarnitine	-0.4517	0.006568
+isoleucylalanine	0.4386	0.02651
+isoleucylserine	0.4355	0.006169
+3-ureidopropionate	0.4322	0.05031
+stearate (18:0)	0.4303	4.37e-09
+inosine	0.4292	3.702e-22
+linoleate (18:2n6)	0.4263	2.7e-10
+1-linoleoylglycerophosphocholine	-0.4211	0.01241
+tryptophylglutamate	0.4162	0.00276
+arginine	-0.4087	1.562e-08
+arginylvaline	0.4082	0.0008966
+glycerol 2-phosphate	0.4050	5.406e-05
+3-hydroxyoctanoate	-0.4036	0.002108
+deoxycarnitine	0.4003	5.553e-07
+homocysteine	-0.3972	0.06811
+myristoleate (14:1n5)	-0.3950	1.19e-07
+pentadecanoate (15:0)	0.3949	9.648e-06
+glycylisoleucine	-0.3942	0.0004106
+2-aminobutyrate	0.3900	2.352e-07
+2'-deoxyadenosine 3'-monophosphate	0.3896	0.05455
+choline phosphate	0.3857	2.413e-07
+isoleucylarginine	-0.3793	0.01184
+glycyllysine	0.3777	0.08649
+2'-deoxyinosine	0.3771	0.01035
+urate	-0.3741	0.0001114
+propionylcarnitine	-0.3733	5.481e-05
+5-oxoproline	-0.3641	0.0002531
+valylalanine	0.3603	0.00738
+glycolate (hydroxyacetate)	-0.3455	7.46e-07
+carnitine	0.3398	9.832e-07
+adenylosuccinate	-0.3386	0.02261
+3-hydroxydecanoate	-0.3366	0.05025
+phosphate	-0.3365	3.656e-09
+1-palmitoylglycerol (1-monopalmitin)	-0.3354	0.0009568
+isoleucylhistidine	-0.3340	0.1163
+argininosuccinate	-0.3300	0.3634
+hypotaurine	0.3252	0.0132
+2-oleoylglycerophosphocholine*	-0.3211	0.1008
+glycerol 3-phosphate (G3P)	-0.3187	0.003311
+2-arachidonoylglycerophosphocholine*	0.3119	0.1013
+3-carboxy-4-methyl-5-propyl-2-furanpropanoate (CMPF)	0.3116	0.007048
+threonylglutamate	-0.3068	0.1051
+laurate (12:0)	-0.3067	0.00243
+1-arachidonoylglycerophosphocholine*	-0.2964	0.1015
+glycine	-0.2924	0.0008236
+ribitol	-0.2908	0.02306
+theobromine	-0.2836	0.05819
+2-docosahexaenoylglycerophosphocholine*	-0.2832	0.164
+2-palmitoylglycerophosphocholine*	-0.2815	0.1424
+azelate (nonanedioate)	0.2813	0.0005022
+leucyltryptophan	0.2806	0.1331
+leucylarginine	0.2760	0.191
+S-methylcysteine	-0.2756	0.0005401
+benzoate	-0.2751	0.03019
+valylvaline	0.2721	0.1811
+nicotinate	0.2719	0.004929
+valylglutamine	0.2698	0.0514
+cholesterol	0.2665	0.001394
+caprylate (8:0)	-0.2650	0.02385
+methionylphenylalanine	0.2574	0.4906
+2-docosapentaenoylglycerophosphocholine*	0.2565	0.2154
+margarate (17:0)	0.2550	0.0002683
+caproate (6:0)	-0.2515	0.007362
+2-ethylhexanoate	-0.2512	0.0526
+indolelactate	-0.2472	0.2981
+fucose	-0.2445	0.01284
+agmatine	0.2442	0.08293
+palmitate (16:0)	0.2366	0.0007734
+pyrophosphate (PPi)	-0.2331	0.1175
+alpha-hydroxyisovalerate	0.2218	0.01586
+N-acetylvaline	-0.2193	0.2096
+alanylalanine	-0.2186	0.121
+adrenate (22:4n6)	0.2159	0.001878
+serylvaline	0.2156	0.2006
+S-adenosylmethionine (SAM)	0.2128	0.01063
+N-acetylglucosamine	-0.2097	0.4736
+valylisoleucine	0.2070	0.2902
+galactose	0.2052	0.2525
+2'-deoxyguanosine	0.2047	0.2394
+2-arachidonoylglycerophosphoethanolamine*	-0.2027	0.0147
+erythritol	0.2024	0.05994
+pipecolate	0.1951	0.1734
+nicotinamide	-0.1948	0.004487
+caprate (10:0)	-0.1945	0.02141
+thymine	-0.1883	0.2467
+N2-acetyllysine	-0.1743	0.3931
+glycerate	-0.1733	0.05031
+arabonate	0.1730	0.1028
+16-hydroxypalmitate	-0.1661	0.2021
+gamma-glutamylvaline	-0.1595	0.3422
+testosterone	0.1511	0.3488
+N-acetylglycine	0.1470	0.09206
+C-glycosyltryptophan*	-0.1464	0.03548
+ascorbate (Vitamin C)	-0.1462	0.4741
+pelargonate (9:0)	-0.1378	0.09014
+lidocaine	0.1355	0.2259
+dimethylglycine	0.1354	0.1807
+valyllysine	-0.1345	0.3365
+isoleucylglutamate	0.1343	0.6211
+valylaspartate	0.1335	0.3388
+glycyltryptophan	0.1315	0.4611
+prolylmethionine	0.1247	0.4329
+2-hydroxybutyrate (AHB)	0.1239	0.1383
+alanylglycine	0.1222	0.2275
+lysyllysine	0.1193	0.583
+alpha-glutamylglutamate	0.1161	0.4614
+2-palmitoylglycerol (2-monopalmitin)	-0.1161	0.4736
+4-guanidinobutanoate	0.1135	0.3387
+isoleucylphenylalanine	0.1085	0.7768
+4-androsten-3beta,17beta-diol disulfate 1*	-0.1066	0.4663
+dihomo-linolenate (20:3n3 or n6)	0.1013	0.198
+2-docosahexaenoylglycerophosphoethanolamine*	0.0979	0.6263
+phosphoethanolamine	-0.0957	0.1574
+isoleucylvaline	-0.0891	0.629
+glycerol	-0.0879	0.2467
+13-HODE + 9-HODE	0.0817	0.4954
+docosapentaenoate (n3 DPA; 22:5n3)	0.0801	0.3422
+phytosphingosine	-0.0792	0.6866
+2-eicosatrienoylglycerophosphocholine*	0.0778	0.742
+ribose	-0.0752	0.6608
+xylonate	0.0725	0.5017
+piperine	0.0674	0.5545
+erythronate*	-0.0652	0.3963
+2-linoleoylglycerophosphocholine*	0.0610	0.7523
+serylisoleucine*	-0.0555	0.6681
+nicotinamide riboside*	0.0551	0.7695
+uridine	-0.0526	0.3765
+palmitoyl sphingomyelin	-0.0470	0.6731
+cysteine	0.0452	0.8148
+4-methyl-2-oxopentanoate	-0.0438	0.8427
+1,2-propanediol	-0.0429	0.6866
+gamma-glutamylleucine	-0.0388	0.688
+ornithine	0.0325	0.8052
+3-dehydrocarnitine*	-0.0265	0.6609
+triethyleneglycol	-0.0239	0.8268
+3-hydroxybutyrate (BHBA)	-0.0205	0.7933
+3-methyl-2-oxovalerate	-0.0195	0.9301
+glycylleucine	0.0170	0.8823
+taurine	-0.0125	0.9059
+1,5-anhydroglucitol (1,5-AG)	0.0101	0.898
+alanylvaline	0.0094	0.9577
+myristate (14:0)	-0.0092	0.9103
+alanylisoleucine	0.0089	0.9679
+adenine	-0.0041	0.9846
+quebrachitol	-0.0032	0.9878
+N-acetylornithine	-0.0031	0.9861
+glutarate (pentanedioate)	0.0004	0.9976

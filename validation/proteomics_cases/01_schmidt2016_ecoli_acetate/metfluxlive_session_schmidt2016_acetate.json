@@ -1,0 +1,687 @@
+{
+  "format": "metfluxlive-session",
+  "version": 1,
+  "app": "MetfluxLive",
+  "created": "2026-12-08T02:10:00.619Z",
+  "model": {
+    "slug": "ecoli-gem",
+    "id": "iML1515",
+    "version": "1"
+  },
+  "model_edits": {
+    "format": "metfluxlive-model-edits",
+    "version": 1,
+    "model": {
+      "id": "iML1515",
+      "version": "1",
+      "slug": "ecoli-gem"
+    },
+    "created": "2026-12-08T02:10:00.619Z",
+    "operations": []
+  },
+  "settings": {
+    "mode": "steady",
+    "medium": {
+      "id": "m9ace",
+      "name": "M9 Acetate",
+      "saved": null,
+      "components": [
+        {
+          "met": "ac_e",
+          "conc": 48.8,
+          "conc0": 48.8,
+          "vmax": 25,
+          "km": 0.5,
+          "unlimited": false,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "o2_e",
+          "conc": 0.2,
+          "conc0": 0.2,
+          "vmax": 15,
+          "km": 0.001,
+          "unlimited": false,
+          "hold": true,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "h2o_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "h_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "pi_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "so4_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "nh4_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "k_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "na1_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "mg2_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "ca2_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "cl_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "fe2_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "fe3_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "zn2_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "cu2_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "mn2_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "cobalt2_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "mobd_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "ni2_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "sel_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "slnt_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "tungs_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        },
+        {
+          "met": "co2_e",
+          "conc": 1,
+          "conc0": 1,
+          "vmax": 1000,
+          "km": 0.1,
+          "unlimited": true,
+          "hold": false,
+          "label": null,
+          "fraction": 1
+        }
+      ]
+    },
+    "measured": {
+      "set": "none",
+      "tol": 0.25,
+      "ngam": 0,
+      "trace": false,
+      "userName": null,
+      "edited": false,
+      "items": []
+    },
+    "context": {
+      "id": "strain:BW25113",
+      "mode": "complex",
+      "rescued": []
+    },
+    "perturbations": [],
+    "objective": {
+      "reaction": "BIOMASS_Ec_iML1515_core_75p37M",
+      "maximize": true,
+      "parsimonious": true,
+      "secondary": null
+    },
+    "pools": {
+      "mode": "both"
+    },
+    "dynamic": {
+      "hours": 24,
+      "biomass": 0.5,
+      "pool": 0.5
+    },
+    "omics": {
+      "exo": null,
+      "mtb": null,
+      "rna": null,
+      "prot": {
+        "mode": "diff",
+        "diffTable": "gene\tlog2fc\nglnK\t-5.9163\nydcH\t5.2993\nglcA\t5.2636\nzinT\t-4.8132\nhdeB\t4.4868\nshiA\t-4.1458\nyeiU\t-4.1458\nhdeA\t4.0002\nproV\t-3.9163\naceK\t3.9113\nhdeD\t3.7997\nyebO\t-3.7555\nglcG\t3.7337\nrhlE\t-3.7022\nygdR\t3.6141\npyrE\t-3.5177\npuuE\t-3.4159\npmrD\t3.3680\ndinI\t-3.2935\nfadM\t3.2636\nydeN\t3.2218\ncbl\t-3.1626\nrluF\t-3.0583\naceA\t3.0487\nyfgJ\t3.0292\ngatD\t3.0252\nglcB\t3.0171\nhemE\t-3.0125\nactP\t3.0121\ngatZ\t2.9995\nmglC\t2.9417\nmhpR\t2.9417\nyjjG\t-2.9328\ngatY\t2.9227\ngltP\t-2.8657\niclR\t-2.8657\nmepA\t-2.8657\nyceA\t-2.8025\nglnL\t-2.7808\naspA\t2.7677\nfucI\t2.6787\nacs\t2.6692\nfliG\t-2.6433\ncsdA\t-2.6433\nglsA\t2.6239\ngpmI\t-2.5879\nyiaD\t-2.5777\nybaQ\t-2.5729\npckA\t2.5710\nmglB\t2.5425\ngatR\t2.5267\nlipB\t2.5267\ngatB\t2.5211\nemrA\t-2.5177\nrpmJ\t2.5090\nmetA\t-2.5076\nybiJ\t-2.4798\nfadI\t2.4516\naidB\t2.4442\ndctA\t2.4257\ncheW\t-2.3802\ntatE\t-2.3802\ncstA\t2.3766\nptsG\t-2.3699\nproP\t-2.3695\nytfQ\t2.3595\ndhaM\t-2.3592\nfolE\t-2.3377\nycaO\t-2.3220\ncutA\t2.3109\nfucO\t2.3052\ndadX\t2.2841\nrihC\t2.2705\nfolB\t2.2636\nrsfS\t-2.2599\ngpr\t2.2550\noppC\t-2.2509\nznuA\t-2.2500\naldA\t2.2397\namiA\t-2.2188\nyhjE\t-2.1977\nyjcE\t2.1842\nhisI\t-2.1842\nholD\t-2.1738\naceB\t2.1534\nfadL\t2.1465\nmglA\t2.1433\nnudJ\t-2.1224\nserB\t-2.1210\nrnd\t2.1116\nyehT\t2.1116\npuuC\t-2.1089\nrnhB\t-2.1067\ncsiD\t2.1059\nttcA\t-2.0958\nhisG\t-2.0601\nnikA\t-2.0583\nyciB\t-2.0583\nyfdH\t-2.0583\ngntK\t-2.0583\nilvG\t-2.0583\npqqL\t-2.0583\nrfaL\t-2.0583\nhha\t-2.0438\nfadH\t2.0390\nspeD\t-2.0390\nslp\t2.0377\nbioB\t-2.0348\ngatC\t1.9990\nptsI\t-1.9963\nhycA\t-1.9932\nmgtA\t-1.9932\naraF\t1.9923\ntypA\t-1.9750\nfadJ\t1.9566\nargF\t-1.9555\nqueD\t-1.9550\nbhsA\t-1.9514\nyebG\t-1.9458\natoC\t1.9417\ndcuR\t1.9417\nfdoH\t1.9417\ntilS\t1.9417\nwecA\t1.9417\nyahJ\t1.9417\nydaM\t1.9417\nhisF\t-1.9412\ngatA\t1.9399\nompX\t-1.9254\ncodB\t-1.9214\nyafK\t-1.9208\ntnaA\t1.9162\ndeaD\t-1.9115\nglnA\t-1.8974\nyhfG\t-1.8948\npntB\t-1.8923\nhisH\t-1.8915\npsuG\t1.8892\nborD\t-1.8826\nfldB\t-1.8814\nmetK\t-1.8758\nydhZ\t-1.8754\nfis\t-1.8751\nlpxK\t-1.8657\nychJ\t-1.8657\nargG\t-1.8569\ncspA\t-1.8563\nsad\t-1.8238\nhmp\t-1.8180\nrbsC\t1.8162\nsucD\t1.8151\nhisC\t-1.8126\nfadE\t1.7962\nsrlB\t-1.7953\nyfhG\t-1.7953\nproW\t-1.7953\nepmB\t-1.7862\neptC\t-1.7862\nspeE\t-1.7860\nchaA\t-1.7841\npcnB\t-1.7841\nasnA\t-1.7812\nhsdM\t-1.7787\nydcS\t1.7690\nfumA\t1.7645\nfadB\t1.7621\npurT\t-1.7568\ngltA\t1.7561\npntA\t-1.7547\nhisB\t-1.7532\nhisD\t-1.7528\nstpA\t-1.7524\nyccF\t-1.7494\nygeA\t1.7491\naroA\t-1.7488\nydfW\t-1.7482\nglnG\t-1.7476\ntdh\t1.7365\nmpaA\t1.7260\nhsdS\t-1.7213\ngadB\t1.7193\napt\t-1.7118\ndusB\t-1.7104\nyegD\t-1.7104\ncrl\t-1.7072\nwecB\t-1.7068\ncarA\t-1.7026\nmqo\t-1.6935\nyidA\t-1.6892\nmiaB\t-1.6811\nhisA\t-1.6784\noppB\t-1.6750\nydjN\t-1.6714\nmurB\t-1.6697\ntolR\t-1.6684\nhicB\t-1.6663\nyciA\t-1.6650\nychF\t-1.6522\nprpC\t-1.6494\nrbsD\t1.6465\ndef\t-1.6449\npabB\t-1.6433\naroH\t-1.6433\nmutY\t-1.6433\nnadB\t-1.6433\nybjX\t-1.6433\nyeeE\t-1.6433\nyjbB\t-1.6433\nyqaB\t-1.6433\ndusA\t-1.6433\nrnhA\t-1.6433\nyncD\t-1.6433\nzntA\t-1.6433\ndsbC\t-1.6392\nartJ\t-1.6385\nrplQ\t-1.6309\nmetE\t-1.6251\nmaeB\t1.6228\ndadA\t1.6180\nyrdA\t-1.6177\ncarB\t-1.6121\nompW\t1.6101\nucpA\t1.6072\nsucC\t1.6026\nrimO\t-1.5997\nrpmH\t-1.5851\ndut\t-1.5759\ngppA\t-1.5729\nfepA\t-1.5718\nrpsU\t-1.5657\nyebY\t-1.5627\nlysC\t-1.5553\nsdhA\t1.5521\nndh\t-1.5463\nyjiY\t-1.5437\nybiU\t-1.5437\nlasT\t-1.5437\nmetC\t-1.5437\npspE\t1.5431\nproX\t-1.5423\nglpX\t-1.5391\nlsrF\t1.5375\nguaB\t-1.5338\nyfdI\t-1.5336\nguaA\t-1.5335\nwecC\t-1.5308\nacnB\t1.5302\neptB\t1.5267\nydjY\t1.5267\nyeaJ\t1.5267\npurF\t-1.5196\nylaC\t-1.5103\nrffG\t-1.5090\nentA\t-1.5076\nrpmG\t-1.5070\nargB\t-1.5060\nsthA\t1.5049\nybdZ\t-1.5008\noppF\t-1.4989\nybjN\t-1.4952\npurB\t-1.4951\ncnu\t-1.4944\ngsk\t-1.4944\ngss\t-1.4944\nthrA\t-1.4941\nrplX\t-1.4938\nwbbJ\t1.4910\nrplV\t-1.4895\nglyA\t-1.4892\nppc\t-1.4876\npstB\t-1.4862\nargE\t-1.4812\naldB\t1.4802\nyibT\t-1.4778\ntrmL\t-1.4733\nrpsT\t-1.4667\nsixA\t-1.4655\nfeaB\t1.4653\npuuD\t-1.4649\nentC\t-1.4609\nsdhB\t1.4598\nmetI\t-1.4590\ntolA\t-1.4588\ngcvT\t-1.4574\npurD\t-1.4573\ncysH\t-1.4546\npdxK\t1.4507\nyeiR\t-1.4473\nfrdA\t1.4465\nyhdE\t-1.4453\nlnt\t-1.4430\nthrC\t-1.4414\nptsH\t-1.4405\nrlmJ\t-1.4387\nybbO\t-1.4368\nglpE\t-1.4368\nrlmA\t-1.4368\nexbD\t-1.4321\nbisC\t-1.4275\nrluC\t-1.4236\npyrF\t-1.4210\nentH\t-1.4209\ngnd\t-1.4162\nrplI\t-1.4158\nrlmF\t-1.4119\nyceD\t-1.4088\ntatA\t-1.4064\nhisJ\t-1.4058\nnuoK\t-1.4057\nagp\t1.4035\nrplL\t-1.4029\naceF\t-1.4026\nftsK\t-1.4023\nhisQ\t-1.4012\nydeJ\t1.4011\nyrbA\t-1.3991\nargD\t-1.3974\nspeC\t-1.3971\nrplK\t-1.3903\nyedF\t1.3902\npyrD\t-1.3872\ngnsA\t-1.3848\nybiT\t-1.3823\nansB\t-1.3802\nfes\t-1.3802\ntnaB\t-1.3802\namiB\t-1.3802\nemtA\t-1.3802\nrplD\t-1.3778\nrbsB\t1.3776\npurK\t-1.3771\nadhP\t1.3705\nacnA\t1.3697\npanD\t-1.3694\nddpA\t1.3680\ntsf\t-1.3679\nrpmA\t-1.3654\nrplU\t-1.3628\nrnt\t-1.3621\nsdaB\t-1.3609\npyrG\t-1.3579\nrpsJ\t-1.3573\ngarL\t1.3567\nyecD\t1.3567\ncirA\t-1.3554\nentB\t-1.3538\nyfiH\t-1.3478\nrplA\t-1.3463\nrpmD\t-1.3447\nfklB\t-1.3440\nserA\t-1.3424\nrlmH\t-1.3421\ntrpB\t-1.3391\nmetQ\t-1.3390\nmenC\t-1.3384\nybhA\t-1.3378\naroG\t-1.3362\nglmS\t-1.3352\nyaiE\t-1.3328\nhpt\t-1.3306\nrpsH\t-1.3276\ntrpC\t-1.3256\nrpsS\t-1.3252\ndapD\t-1.3228\nmioC\t-1.3209\npurH\t-1.3196\nargI\t-1.3188\nyebV\t1.3184\nrpmF\t-1.3177\ndsdA\t-1.3170\ncspE\t-1.3166\nlivK\t-1.3147\nrpsG\t-1.3127\nthiI\t-1.3126\nrplE\t-1.3122\naroK\t-1.3099\nilvD\t-1.3086\naceE\t-1.3082\nsolA\t-1.3076\nnudK\t-1.3074\nampC\t-1.3062\nhemH\t-1.3062\nhisP\t-1.3012\nmetH\t-1.3002\nargH\t-1.3002\nrplR\t-1.3000\nprfA\t-1.2953\nyciF\t1.2953\nrpsP\t-1.2916\ninfA\t-1.2915\nInsH-1\t-1.2910\ntrpE\t-1.2842\nrpmB\t-1.2834\nrplM\t-1.2825\nfruK\t-1.2807\nmscK\t-1.2807\nubiX\t-1.2807\nyedV\t-1.2807\nyjhU\t-1.2807\nacrR\t-1.2807\nftsB\t-1.2807\ngapA\t-1.2754\nrplJ\t-1.2753\nyqhD\t-1.2739\nyciH\t-1.2713\nmazG\t1.2636\ncyoD\t-1.2631\npth\t-1.2631\naroP\t-1.2592\nyciK\t-1.2568\ngltD\t-1.2556\ntgt\t-1.2553\nrplW\t-1.2530\nrpoE\t-1.2525\ntsaD\t-1.2520\nyeiP\t-1.2515\nhscB\t-1.2497\nsrkA\t-1.2473\nrsmA\t-1.2469\npheP\t-1.2442\nyfcF\t-1.2434\nyecF\t-1.2422\ngrxD\t-1.2408\nftsL\t-1.2405\nserC\t-1.2398\nsucA\t1.2398\nsecG\t-1.2374\npitA\t-1.2352\nilvA\t-1.2334\ngmk\t-1.2299\ntig\t-1.2286\ndgoD\t-1.2282\nydbL\t-1.2282\ntdk\t-1.2243\ntmk\t-1.2229\nmalQ\t-1.2227\ndosC\t1.2218\nefeO\t-1.2214\nefp\t-1.2178\nyqeF\t1.2173\nrpiR\t-1.2158\nrpsB\t-1.2154\nbfr\t1.2114\nycdY\t-1.2108\nrpsA\t-1.2076\nyagU\t-1.2051\nrph\t1.2047\nrpsC\t-1.2016\ncysD\t-1.2005\ncysN\t-1.1998\nyedE\t1.1995\nyqgE\t-1.1986\nslmA\t-1.1977\nsdhC\t1.1956\ndacA\t-1.1939\nrpsE\t-1.1937\nyeaC\t-1.1922\nmlaA\t-1.1899\nrlmB\t-1.1897\nrplT\t-1.1878\nhscA\t-1.1841\nfruB\t-1.1834\ndegP\t-1.1828\nrpsK\t-1.1806\nyegS\t1.1787\nynjE\t1.1762\nslyX\t-1.1755\nskp\t-1.1752\nyfcL\t-1.1716\nrpsN\t-1.1713\nbcp\t-1.1678\ncodA\t-1.1663\nybiS\t-1.1658\nlsrK\t1.1641\nlivM\t-1.1637\nbamD\t-1.1607\nyciS\t1.1605\nadd\t-1.1587\nlepA\t-1.1581\nera\t-1.1578\nuspF\t1.1567\npuuA\t1.1556\ncmoA\t-1.1549\nrsmC\t-1.1547\nrpsR\t-1.1544\nilvC\t-1.1536\nyggX\t-1.1535\nlivF\t-1.1532\npurM\t-1.1508\nyagE\t1.1493\nytfP\t-1.1466\nrpmC\t-1.1439\nnikR\t-1.1434\nyeaH\t1.1433\nyddH\t1.1433\nargA\t-1.1431\ncmoB\t-1.1414\nrplF\t-1.1411\nftsP\t-1.1408\ntsx\t-1.1398\nydbC\t1.1389\nargS\t-1.1387\ncysJ\t-1.1365\nbirA\t-1.1363\nnadK\t-1.1363\nrdgB\t-1.1349\nnfnB\t-1.1342\nqueF\t-1.1336\nyfgD\t-1.1335\nfolC\t-1.1315\nackA\t-1.1288\ntrxB\t-1.1279\nghrB\t-1.1277\ngltB\t-1.1270\npaaX\t1.1261\nmlaD\t-1.1200\ntrmH\t-1.1172\nyagH\t-1.1172\ngadC\t1.1168\nwbbI\t-1.1161\nrnk\t1.1149\nmdh\t1.1143\nilvE\t-1.1141\nppsA\t1.1136\ntonB\t-1.1127\nvalS\t-1.1122\nclpX\t-1.1103\nrplB\t-1.1097\nlolC\t-1.1089\nlptG\t-1.1078\nbdcR\t-1.1056\ncoaD\t-1.1056\ndsbG\t-1.1034\nargC\t-1.1026\nrplP\t-1.1024\nfiu\t-1.1018\nrplO\t-1.1015\nrimM\t-1.0998\nyqjA\t-1.0978\nrnb\t-1.0978\naroD\t-1.0965\nyecJ\t-1.0964\nyeeN\t-1.0959\nfabA\t-1.0958\nprfC\t-1.0955\nyebC\t-1.0952\nbaeS\t1.0937\nracR\t-1.0935\nsseB\t-1.0918\nrpsD\t-1.0913\nybiV\t-1.0907\nyaiI\t-1.0880\ntreA\t1.0871\nrplC\t-1.0869\nglcC\t1.0861\nyfgM\t-1.0856\nrplY\t-1.0849\ntyrS\t-1.0845\nspeA\t-1.0819\nupp\t-1.0815\nyncE\t-1.0793\nmoaC\t-1.0767\ngcvH\t-1.0762\npurU\t-1.0747\nqueE\t-1.0734\nyidQ\t-1.0731\nparC\t-1.0699\nyddE\t-1.0697\nerpA\t-1.0691\ncspD\t1.0690\nyadG\t-1.0689\nnusA\t-1.0671\nnfsA\t-1.0652\npepE\t1.0651\nsstT\t1.0610\nrdgC\t-1.0609\nmoaD\t-1.0608\nrpsF\t-1.0586\nnirD\t-1.0583\nrsxC\t-1.0583\nyciC\t-1.0583\nyigA\t-1.0583\nepd\t-1.0583\nibpB\t-1.0583\nyhbW\t-1.0583\narnA\t-1.0583\narsC\t-1.0583\ncomR\t-1.0583\nebgR\t-1.0583\nlolE\t-1.0583\nrlmD\t-1.0583\nrlmM\t-1.0583\nrstB\t-1.0583\ntar\t-1.0583\nyaeQ\t-1.0583\nyedK\t-1.0583\nyfeY\t-1.0583\nyiiQ\t-1.0583\ndacB\t-1.0583\nholC\t-1.0583\nhypE\t-1.0583\nmdtK\t-1.0583\nsbmA\t-1.0583\nybhK\t-1.0583\nybjS\t-1.0583\nyfiB\t-1.0583\nyggU\t-1.0583\nyhhK\t-1.0583\npnuC\t-1.0583\npykF\t-1.0570\niscA\t-1.0494\ncysS\t-1.0478\nyejL\t-1.0439\nbolA\t-1.0429\nansA\t-1.0428\nmetN\t-1.0425\npotD\t-1.0416\nfucR\t1.0412\nrffA\t-1.0402\nzwf\t-1.0397\natpE\t-1.0383\nffh\t-1.0382\nsuhB\t-1.0374\nyeeX\t-1.0369\nrpsI\t-1.0357\nmnmA\t-1.0354\nfkpA\t-1.0354\ncycA\t1.0348\naccA\t-1.0347\nlysA\t-1.0347\nmetF\t-1.0345\ntrpS\t-1.0331\nprmB\t-1.0308\nmreC\t-1.0303\npdhR\t-1.0303\ntrpD\t-1.0290\ncrr\t-1.0288\nmlaC\t-1.0264\ntrmJ\t-1.0251\nmdoH\t-1.0244\nysgA\t1.0199\ntrxC\t-1.0195\noppA\t-1.0190\npurN\t-1.0180\ntolB\t-1.0179\nwzzB\t-1.0175\nacrA\t-1.0155\nbamC\t-1.0153\ncyaY\t-1.0152\nyciG\t-1.0139\ndsbA\t-1.0137\nycjX\t-1.0125\nsufA\t-1.0116\npdxB\t-1.0102\nhisS\t-1.0065\nyfcE\t-1.0037\nmodF\t-1.0036\nrplS\t-1.0025\nyajG\t-1.0014\nycaR\t-1.0013\niadA\t-1.0012\nrpoS\t-1.0002\nmprA\t-0.9971\nentE\t-0.9969\npheS\t-0.9960\nyccX\t0.9957\nrpsM\t-0.9945\nyecS\t-0.9942\ncysI\t-0.9932\nnudC\t-0.9912\nftsZ\t-0.9905\nftnA\t-0.9905\ndcrB\t-0.9897\nproS\t-0.9892\nybaB\t-0.9883\ndedD\t-0.9879\nelaA\t-0.9874\ndapB\t-0.9871\nyfbR\t-0.9867\nmetG\t-0.9867\nargT\t0.9853\nnlpD\t-0.9847\nyhbY\t-0.9833\ncoaA\t-0.9817\ncyoC\t0.9812\nrbsA\t0.9812\nacpP\t-0.9811\nrplN\t-0.9811\ndsbB\t-0.9803\nlldD\t0.9802\nuvrY\t-0.9784\nhldE\t-0.9778\nhemL\t-0.9778\nfrmR\t-0.9776\noxyR\t-0.9767\nmetL\t-0.9726\nyefM\t-0.9719\nkdsB\t-0.9711\nispH\t-0.9708\nyjgM\t-0.9708\nzapE\t-0.9708\nylbA\t0.9703\ntrxA\t-0.9697\neno\t-0.9677\ncutC\t-0.9675\nholB\t-0.9652\nfnr\t-0.9643\nmrp\t-0.9619\nrlmI\t-0.9610\nycgL\t-0.9595\npyrC\t-0.9586\naccB\t-0.9576\nmlaF\t-0.9574\nxylF\t0.9570\ndhaL\t-0.9557\nthyA\t-0.9530\nyaaA\t-0.9527\nparE\t-0.9514\nyceG\t-0.9514\naccC\t-0.9493\nmsbA\t-0.9487\nsecE\t-0.9487\nrsmD\t-0.9473\nyjjA\t-0.9465\nsecY\t-0.9454\nyeiE\t-0.9446\nfolX\t-0.9434\nlysU\t-0.9430\nmltA\t-0.9428\nrsuA\t-0.9427\nyidR\t-0.9418\nidi\t0.9417\nahr\t0.9417\ndjlA\t0.9417\nfecA\t0.9417\nkefC\t0.9417\nlsrG\t0.9417\nmdtE\t0.9417\npgaB\t0.9417\npreT\t0.9417\nxylG\t0.9417\nybdD\t0.9417\nycaP\t0.9417\nynfD\t0.9417\nsufE\t0.9417\npotA\t-0.9415\nrsmJ\t-0.9397\ntrpA\t-0.9388\nsecF\t0.9386\nyhcB\t-0.9379\ndmsD\t-0.9376\nrfbB\t-0.9363\nmurA\t-0.9350\nnth\t-0.9328\npspF\t-0.9328\nyegH\t-0.9328\nsyd\t-0.9328\ntrmD\t-0.9328\nyehS\t-0.9328\nygiM\t-0.9319\nribD\t-0.9303\nrpmI\t-0.9300\nslyD\t-0.9300\nfusA\t-0.9279\nyacG\t-0.9277\nmlaB\t-0.9274\nulaR\t-0.9250\nallR\t-0.9246\ndps\t0.9233\nypeB\t-0.9208\ncydD\t-0.9208\nglyQ\t-0.9208\ngalF\t-0.9201\nfbp\t0.9194\nrelB\t-0.9193\niscR\t-0.9190\nrsmE\t-0.9169\nftsH\t-0.9159\nyjbD\t-0.9153\nzapA\t-0.9148\nfrr\t-0.9143\nfadA\t0.9143\nsucB\t0.9123\nlptE\t-0.9110\nyqiA\t0.9100\nfbaB\t0.9100\nynbE\t-0.9098\nrcsB\t-0.9094\ncpdB\t0.9090\nappA\t-0.9063\ncytR\t-0.9063\nnagK\t-0.9063\nnemA\t-0.9063\ntolQ\t-0.9052\nnagD\t-0.9052\nmug\t-0.9051\nhupA\t-0.9043\nexbB\t-0.9031\nfdhE\t-0.9009\nlepB\t-0.9004\ntrmA\t-0.8996\nhslR\t0.8986\npsd\t-0.8983\nmdoG\t-0.8976\nhchA\t0.8962\ncysM\t-0.8956\nynhG\t-0.8946\nyhjJ\t-0.8939\nmetB\t-0.8934\nlptB\t-0.8926\ngph\t-0.8923\nglpQ\t-0.8923\npheT\t-0.8922\nrluB\t-0.8912\nhflC\t-0.8896\nrsmF\t0.8892\nyfaY\t-0.8884\nnadR\t-0.8884\nxerC\t-0.8884\ncmk\t-0.8867\nyieP\t-0.8863\ncfa\t-0.8861\nfumC\t0.8856\nlptD\t-0.8844\nmutS\t-0.8843\nlpxD\t-0.8827\ncreA\t-0.8819\ninfC\t-0.8810\nlsrB\t0.8810\nhtpX\t-0.8809\nmelA\t0.8803\ncysC\t-0.8796\nfbaA\t-0.8789\nmipA\t-0.8784\nybbN\t-0.8782\nfabZ\t-0.8781\nygiC\t-0.8760\nguaC\t-0.8751\ngltX\t-0.8740\nydhS\t0.8713\nyqcC\t-0.8709\nspy\t0.8666\nrpsO\t-0.8660\nyedP\t0.8657\nlgt\t-0.8657\nmnmC\t-0.8657\nnrdE\t-0.8657\nptrA\t-0.8657\nrbn\t-0.8657\nrep\t-0.8657\nrpiB\t-0.8657\nrseP\t-0.8657\nselB\t-0.8657\nybiX\t-0.8657\nyhaM\t-0.8657\nyifK\t-0.8657\nyqgF\t-0.8657\nyajC\t-0.8652\nydiZ\t0.8647\naccD\t-0.8633\nosmY\t-0.8620\nmalP\t-0.8617\nyahK\t0.8596\nydgH\t-0.8587\nmscS\t-0.8576\ntam\t0.8575\nbamA\t-0.8563\ngdhA\t-0.8556\nnudE\t-0.8548\ntyrR\t-0.8548\npfkA\t-0.8542\nasnS\t-0.8542\nftsE\t-0.8542\nbamE\t-0.8538\nmmuM\t-0.8538\nyejK\t-0.8536\nyniA\t0.8535\nyecM\t-0.8529\nssb\t-0.8524\nyifE\t-0.8522\nrpoZ\t-0.8518\nfabI\t-0.8512\nyidC\t-0.8512\ntopA\t-0.8505\ntrmB\t-0.8495\nsspB\t-0.8494\nybhC\t-0.8472\nsurA\t-0.8463\ncysB\t-0.8458\nengB\t-0.8451\nycbX\t-0.8437\nplsC\t-0.8407\nalaS\t-0.8401\nnarP\t-0.8400\nrbsK\t0.8398\nqorA\t0.8396\nybgF\t-0.8393\nnupC\t-0.8393\ndamX\t-0.8370\ncan\t-0.8362\nybcJ\t-0.8359\nmobB\t-0.8359\noppD\t-0.8359\npaaY\t0.8348\nyedQ\t0.8348\nlolD\t-0.8343\nung\t-0.8341\nnfuA\t-0.8321\npurL\t-0.8305\nyqiC\t-0.8305\nfur\t-0.8291\nmoaE\t-0.8260\nmetR\t0.8249\nyigL\t-0.8249\nrof\t-0.8242\nhdhA\t0.8235\nilvH\t-0.8235\nselA\t-0.8167\nyjfP\t-0.8166\ntufA\t-0.8163\nrecR\t-0.8144\nybhG\t-0.8132\nproQ\t-0.8128\nyfhM\t0.8116\nglnS\t-0.8108\npliG\t-0.8102\naroL\t-0.8095\nbaeR\t-0.8093\nyfcN\t-0.8083\nmnmG\t-0.8068\nlon\t-0.8067\nseqA\t-0.8045\nprmA\t-0.8025\nnadE\t-0.8016\ngltL\t-0.8011\nfabD\t-0.8002\nnikC\t-0.7953\nnuoM\t-0.7953\ntauA\t-0.7953\nwecF\t-0.7953\nxerD\t-0.7953\nybgK\t-0.7953\nyhaJ\t-0.7953\nyraQ\t-0.7953\nalaA\t-0.7953\nfolA\t-0.7953\nycfS\t-0.7953\nyjaG\t-0.7953\nyqjI\t-0.7953\ntsaB\t-0.7953\nydcY\t-0.7953\nhybD\t-0.7953\nftsY\t-0.7940\nnadA\t-0.7940\nphoU\t-0.7938\npurC\t-0.7937\nydcI\t0.7933\ntas\t-0.7933\naroM\t0.7927\ntldD\t-0.7927\nybiC\t-0.7914\nmdoD\t-0.7901\nudp\t0.7889\nhemC\t-0.7888\nmpl\t-0.7871\nastC\t0.7860\nrpoN\t-0.7856\nmrcB\t-0.7847\nasd\t-0.7845\nrcsF\t-0.7842\nnfo\t-0.7836\nispG\t-0.7831\nlysS\t-0.7794\nydhF\t0.7794\nybdL\t-0.7782\nygaM\t0.7755\nuup\t-0.7738\nfsaA\t-0.7736\ngshA\t-0.7736\nyggL\t-0.7721\nputP\t-0.7705\nyggS\t-0.7701\natpF\t-0.7682\ntyrA\t-0.7677\ngabT\t0.7665\nyfiF\t-0.7648\nwaaA\t-0.7646\ngloA\t-0.7645\nenvC\t-0.7619\nhslO\t-0.7609\nmntR\t-0.7600\nradA\t-0.7587\nyhgF\t-0.7587\nubiE\t-0.7580\nribA\t-0.7541\nyeeZ\t-0.7532\ntruD\t-0.7526\nnagZ\t-0.7519\nyjjV\t-0.7502\nnfi\t0.7491\nyggN\t-0.7482\npncB\t-0.7466\nrsmB\t-0.7464\nkatE\t0.7463\nmtn\t-0.7454\npyrH\t-0.7453\nyjjK\t-0.7453\nnrdA\t-0.7446\ncra\t0.7435\nileS\t-0.7425\nompT\t-0.7423\nribB\t-0.7418\nompA\t-0.7401\npdxY\t-0.7398\ndksA\t-0.7397\nhflD\t-0.7381\nlpoA\t-0.7376\nyheS\t-0.7364\nribF\t-0.7364\nnadD\t-0.7364\nhrpA\t-0.7364\nyaiL\t-0.7364\nyihI\t-0.7351\nrimP\t-0.7350\nzapD\t-0.7344\ngcvP\t-0.7338\nrraA\t-0.7325\ngyrB\t-0.7316\nsmpB\t-0.7311\nsufC\t-0.7309\nhslV\t-0.7308\ninfB\t-0.7306\ncueO\t-0.7302\nhslU\t-0.7286\nyecC\t-0.7264\npuuR\t-0.7234\nqueC\t-0.7232\nybhL\t-0.7231\nmurQ\t0.7224\nilvN\t0.7218\nyajQ\t-0.7201\ntalB\t-0.7193\ndapA\t-0.7160\nyibN\t-0.7155\npgi\t-0.7153\nrsmI\t-0.7147\nrlpA\t-0.7146\nhtpG\t-0.7145\nmalE\t0.7130\nybdH\t-0.7124\nyigB\t-0.7120\nqorB\t-0.7119\nrho\t-0.7116\nybaK\t-0.7116\nyihD\t-0.7112\nmobA\t-0.7104\nycgJ\t-0.7104\nispA\t-0.7104\nphnB\t0.7104\nyggT\t-0.7094\nrlmN\t-0.7085\nyahO\t0.7078\nyiaF\t-0.7074\nyegQ\t-0.7073\nyfcG\t0.7072\nrmlA\t-0.7071\nrnpA\t-0.7056\ngyrA\t-0.7052\nsecA\t-0.7048\ngsiC\t-0.7047\nproB\t-0.7028\nthrB\t-0.7028\npyrI\t-0.7026\nycdX\t-0.7018\nihfB\t-0.7015\nnadC\t-0.6980\nfldA\t-0.6974\nyhjG\t0.6966\npoxB\t0.6953\nspeG\t-0.6922\nmnaT\t-0.6915\nfabF\t-0.6915\nldhA\t-0.6912\nbtuB\t-0.6910\nargR\t-0.6908\nrbfA\t-0.6896\nyraP\t-0.6889\ndcyD\t-0.6878\neda\t-0.6864\nibpA\t-0.6856\nmukF\t-0.6839\nyfbT\t-0.6834\nygfB\t-0.6831\naroC\t-0.6817\nnlpA\t-0.6804\ndcm\t-0.6798\nglmU\t-0.6790\nldcC\t0.6787\nleuS\t-0.6773\ngcd\t-0.6772\nsohB\t-0.6768\ngnsB\t-0.6741\nblc\t0.6729\nmatP\t-0.6713\nlpxA\t-0.6709\nnusG\t-0.6697\ndppA\t0.6678\niciA\t-0.6665\navtA\t-0.6656\nyifL\t-0.6654\nygaU\t0.6646\nyddM\t-0.6640\nrsmG\t-0.6628\ncsdE\t-0.6618\ndiaA\t-0.6606\ncdsA\t-0.6598\nrodZ\t-0.6597\nfolP\t-0.6595\nmodE\t-0.6594\nfolD\t-0.6592\npepA\t-0.6581\nprr\t0.6573\nyibF\t-0.6558\npurR\t-0.6555\nratB\t-0.6547\nrlmE\t-0.6533\naspS\t-0.6525\nsbcD\t0.6522\natpD\t-0.6512\ngalU\t-0.6504\nppiB\t-0.6477\nybeZ\t-0.6472\nfrsA\t-0.6462\ncspC\t-0.6461\nrfbC\t-0.6442\nrne\t-0.6441\nyobA\t-0.6433\natpB\t-0.6433\npspB\t-0.6433\ndnaG\t-0.6433\nkdpD\t-0.6433\nnanR\t-0.6433\nrecG\t-0.6433\nsrlR\t-0.6433\ntamB\t-0.6433\nwaaU\t-0.6433\nygdG\t-0.6433\nyrbL\t-0.6433\nyhhM\t-0.6433\nyihX\t0.6430\ndnaN\t-0.6420\ngreA\t-0.6412\nybeX\t0.6406\npgl\t0.6400\nfhuA\t-0.6383\nxthA\t-0.6356\nmukE\t-0.6348\nglmM\t-0.6347\nrpoD\t-0.6333\nppa\t-0.6326\nglnB\t-0.6326\nmsyB\t0.6325\nglyS\t-0.6312\nrpoB\t-0.6307\nsspA\t-0.6306\ndnaT\t-0.6302\nkch\t-0.6302\nyceI\t-0.6299\nclpA\t-0.6284\ncydC\t-0.6246\ngalT\t-0.6243\nyceB\t-0.6241\nybdK\t0.6232\nmreB\t-0.6227\nycgB\t0.6198\npmbA\t-0.6190\npheA\t-0.6175\npal\t-0.6167\nfucU\t-0.6163\nprfB\t-0.6157\nglpR\t-0.6147\nrcnR\t-0.6144\nartP\t-0.6141\ntatB\t-0.6135\nder\t-0.6112\nrseA\t-0.6108\nbamB\t-0.6106\ncsrA\t-0.6100\nrng\t-0.6097\nosmB\t0.6083\nmtfA\t0.6080\ncysP\t-0.6047\nyieF\t0.6041\ntktA\t-0.6035\naroF\t-0.6032\nprlF\t-0.6026\nybaL\t-0.6019\nerfK\t0.6014\nleuB\t0.6008\nlpxC\t-0.5999\nyedD\t-0.5993\nflgM\t-0.5989\npriC\t-0.5989\nthrS\t-0.5979\nwbbK\t-0.5967\nygaP\t-0.5962\ndapE\t-0.5953\nyeaD\t-0.5944\nnlpE\t0.5938\nxseB\t-0.5902\ncysW\t-0.5888\nleuA\t0.5880\niscS\t-0.5879\nsecB\t-0.5878\nddlA\t-0.5877\nhupB\t-0.5859\nribC\t-0.5858\ntamA\t-0.5844\naroB\t-0.5830\nmetJ\t-0.5812\nilvI\t-0.5808\ncgtA\t-0.5808\nyfbU\t-0.5803\nqmcA\t0.5791\nwrbA\t0.5783\nyniC\t-0.5780\nfruA\t-0.5777\nsecD\t-0.5777\npflA\t-0.5761\nfabH\t-0.5758\nyeaY\t-0.5757\nuxuB\t0.5740\ndnaX\t-0.5729\nsapA\t-0.5729\nyedY\t-0.5729\nygiF\t-0.5722\nmdoB\t-0.5702\ntruB\t-0.5702\nspeB\t-0.5698\nispD\t-0.5698\nrhlB\t-0.5683\nclpP\t-0.5672\ndeoA\t-0.5653\nrimL\t0.5651\nsseA\t0.5642\nmsbB\t-0.5642\ndxs\t-0.5632\napaG\t0.5632\nrpmE\t-0.5630\nyfcH\t0.5617\nynjB\t-0.5608\natpC\t-0.5608\ntolC\t-0.5602\ncorA\t-0.5595\npsiF\t-0.5579\nahpC\t-0.5577\nslyB\t-0.5559\npurE\t-0.5547\nydgJ\t0.5536\nmanZ\t-0.5531\nyqfB\t0.5525\natpG\t-0.5506\nyggE\t-0.5504\nglpF\t0.5474\nrnc\t-0.5473\nghrA\t-0.5468\nfadD\t0.5458\nmap\t-0.5457\ntsaE\t-0.5456\nudk\t-0.5452\ncbpA\t0.5449\ndtd\t-0.5437\nsbcC\t-0.5437\nhemN\t-0.5437\npldA\t-0.5437\nymbA\t-0.5437\nyhbJ\t-0.5437\nrihA\t0.5434\ngrxB\t-0.5417\nprc\t-0.5414\nhflX\t-0.5413\nbioD\t-0.5405\nhfq\t-0.5403\ncusF\t-0.5399\ngrpE\t-0.5379\ndnaJ\t-0.5362\nypeA\t-0.5332\nlpdA\t-0.5326\ncpxP\t0.5325\nrstA\t-0.5319\nloiP\t-0.5317\nftsN\t-0.5304\nosmC\t0.5298\nlrhA\t-0.5278\npaaJ\t-0.5278\niscU\t-0.5270\npncA\t0.5267\nfepC\t0.5267\nampE\t0.5267\ndgt\t0.5267\nglpB\t0.5267\nnuoL\t0.5267\nynaI\t0.5267\nyojI\t0.5267\nfpr\t-0.5266\ntatC\t-0.5262\nydbK\t-0.5261\nruvB\t-0.5254\nlptA\t-0.5244\ngabD\t0.5226\nadeP\t-0.5217\nrseB\t-0.5217\nrlmL\t-0.5213\nglf\t-0.5201\nosmE\t0.5198\nymdB\t0.5197\nhemG\t-0.5194\nhflK\t-0.5193\nproA\t-0.5189\nfetA\t-0.5152\nyhhA\t0.5131\nihfA\t-0.5117\nubiG\t-0.5117\nhemX\t-0.5107\nyrfF\t-0.5090\nyeaO\t0.5069\nnnr\t0.5065\nypdB\t-0.5058\nndk\t0.5049\nmqsA\t-0.5019\nyebE\t-0.5017\ndeoC\t-0.5009\nsppA\t-0.5008\ntrpR\t-0.4995\nyciN\t-0.4990\nlacI\t-0.4989\natpH\t-0.4975\ngcvR\t-0.4973\nmurC\t-0.4967\npnp\t-0.4949\nrna\t-0.4927\norn\t-0.4914\nbetB\t-0.4904\nydiI\t-0.4903\nligA\t-0.4900\nfocA\t0.4892\nlpxB\t-0.4889\nprs\t-0.4869\nlpoB\t-0.4864\nyoaB\t-0.4853\npgk\t-0.4843\nelaB\t0.4843\nbglX\t-0.4826\nglcD\t0.4823\nhemB\t-0.4821\ncobT\t-0.4791\nyfcD\t-0.4791\npykA\t-0.4789\nbglA\t-0.4773\ngpt\t-0.4763\nmiaA\t-0.4733\nrfaY\t-0.4733\nsdaA\t-0.4733\nytfL\t-0.4733\ncheY\t-0.4733\nchpB\t0.4722\nugpB\t0.4702\nrecA\t-0.4702\nacrB\t-0.4699\ndinJ\t-0.4660\npstS\t-0.4655\nrsxG\t-0.4627\nfdx\t-0.4625\nchbB\t0.4594\nthiL\t-0.4594\nbtuR\t-0.4588\nlolA\t-0.4579\nyibL\t-0.4578\nyiaJ\t-0.4576\nphoB\t0.4563\nybeY\t0.4563\natpA\t-0.4561\nminC\t-0.4538\nmtlA\t0.4522\ndnaK\t-0.4507\nsufD\t-0.4506\nhiuH\t-0.4494\nnudF\t-0.4493\nelbB\t0.4491\nltaE\t0.4485\nadk\t-0.4482\nmukB\t-0.4470\npta\t-0.4468\nubiI\t-0.4453\nftsX\t-0.4453\nprkB\t0.4437\nyajD\t-0.4410\nentF\t-0.4402\nycfH\t-0.4402\nyfiQ\t0.4392\nybeD\t-0.4380\nppiD\t-0.4369\nfolM\t-0.4368\nmhpE\t-0.4368\ngalK\t0.4366\ngrcA\t0.4358\nypfJ\t-0.4357\nluxS\t-0.4355\nilvB\t-0.4340\nserS\t-0.4336\npdxA\t-0.4321\ntehB\t-0.4310\ndnaA\t-0.4303\nychN\t0.4300\nycfD\t-0.4289\nmscL\t-0.4286\nkdsD\t-0.4283\nrapA\t-0.4283\nmrcA\t-0.4275\nubiF\t-0.4275\ndppB\t0.4271\nade\t0.4271\nsodC\t-0.4268\nynfB\t-0.4249\nmsrA\t-0.4245\ngor\t-0.4244\nnrdR\t-0.4218\nfeoB\t-0.4209\nnusB\t-0.4203\nybhB\t-0.4196\nubiC\t-0.4182\nazoR\t-0.4180\nzapB\t-0.4173\nmnmE\t-0.4152\nmacA\t-0.4144\nmalM\t0.4142\nrpoA\t-0.4120\ndnaB\t-0.4119\nrpoC\t-0.4085\nchaB\t-0.4079\nldcA\t-0.4075\nyccJ\t-0.4058\nispF\t-0.4045\nyhhX\t-0.4025\npdxH\t-0.4019\nhldD\t-0.4005\notsB\t-0.3986\nhslJ\t-0.3953\nxylB\t-0.3953\npcm\t-0.3937\nglpD\t-0.3937\nispB\t-0.3935\nmgsA\t0.3916\nftsI\t0.3892\nfadR\t-0.3880\nbioF\t0.3865\ngntR\t-0.3821\ntesB\t-0.3817\nmodA\t-0.3817\nfliY\t-0.3813\ncohE\t-0.3802\ngcvA\t-0.3802\nhybC\t-0.3802\ntreR\t-0.3802\ncysA\t-0.3802\nwzzE\t-0.3802\nqueA\t-0.3802\nydhQ\t-0.3802\npolA\t-0.3802\nrpsQ\t0.3785\nycbL\t-0.3772\nprlC\t-0.3749\ncyoA\t-0.3732\nmurG\t-0.3724\nnagA\t0.3720\ndppF\t0.3707\ncusC\t-0.3705\nnagC\t-0.3686\nybjP\t0.3680\nmoeA\t-0.3676\nsufB\t-0.3654\ncopA\t0.3626\nrluD\t-0.3610\niraP\t0.3605\ndeoD\t-0.3603\nfabB\t-0.3592\nyeeD\t0.3587\ncca\t-0.3579\nrelA\t-0.3579\nmtlD\t0.3572\nsufS\t-0.3570\nyaiA\t-0.3569\ndnaE\t0.3567\nyfdC\t0.3567\nyhjK\t0.3567\nyeaG\t0.3567\nzntB\t0.3567\nkdgR\t-0.3566\nosmF\t-0.3560\nivy\t-0.3542\nsbp\t-0.3534\nyjbR\t0.3533\nyccU\t-0.3528\nyjeI\t0.3462\nycbZ\t-0.3437\nyebK\t0.3422\nrcnB\t-0.3410\nypfH\t-0.3384\nrsmH\t-0.3384\ncusB\t-0.3371\nnagE\t-0.3365\nydjA\t-0.3365\ncobB\t-0.3360\ngroS\t-0.3353\nnlpI\t-0.3339\nsurE\t-0.3339\nushA\t-0.3333\nuvrA\t-0.3327\ndeoB\t0.3327\nydcF\t-0.3286\ndegQ\t-0.3275\nnuoI\t-0.3272\nydjF\t0.3250\nlivG\t-0.3228\nydfZ\t-0.3213\nlhgO\t0.3202\nyebT\t0.3202\nleuD\t0.3194\nytfB\t-0.3184\ndkgB\t-0.3182\nnuoF\t0.3177\nyciI\t-0.3175\ngpmB\t-0.3174\nfrdB\t-0.3161\nyghU\t0.3134\ntsaC\t-0.3130\nppiC\t-0.3129\nrfaH\t-0.3111\nnrdB\t-0.3105\nyhjD\t-0.3098\nprpD\t0.3094\nybiB\t-0.3085\nyebF\t-0.3063\nfhuE\t-0.3062\nasnB\t-0.3059\nxylA\t-0.3059\nygiB\t-0.3055\ngsiA\t0.3043\nnanK\t0.3043\neutM\t0.3043\nzur\t0.3043\nuvrB\t-0.3042\nleuC\t0.3037\nplsB\t-0.3034\nrssB\t-0.2993\nnagB\t0.2978\nasmA\t0.2978\ngalE\t-0.2978\npepB\t-0.2975\nhpf\t0.2972\ngstB\t0.2968\nydcJ\t0.2968\nyffS\t-0.2965\npyrB\t-0.2964\nyecA\t-0.2960\nkbl\t-0.2947\nompR\t-0.2944\npanC\t-0.2942\nispE\t-0.2937\ntktB\t0.2932\nmsrC\t-0.2917\nproC\t-0.2917\nygjR\t0.2913\ngloB\t0.2900\nmurD\t-0.2896\nfrlR\t0.2896\nybbP\t0.2896\nmanX\t-0.2878\nevgA\t0.2857\ndcuA\t-0.2855\nyceH\t-0.2855\nlexA\t-0.2837\ndhaK\t-0.2836\nyjiA\t0.2827\nlpp\t-0.2825\nyciE\t0.2813\npfkB\t-0.2804\nybeL\t-0.2802\nrpiA\t-0.2789\npotF\t-0.2786\nmepS\t-0.2783\ndgoR\t0.2773\ngroL\t-0.2770\nygdI\t-0.2765\npspA\t-0.2763\ngpmA\t-0.2741\nglgA\t0.2715\notsA\t0.2709\npotG\t-0.2698\nsdaC\t-0.2698\ngmhB\t-0.2693\nflu\t0.2685\nyiiM\t-0.2678\nyhfA\t-0.2670\narnB\t-0.2648\ndnaQ\t-0.2648\nyidB\t-0.2643\ngsiB\t-0.2641\nompC\t0.2640\neutC\t0.2636\nphoQ\t0.2636\nyqjE\t0.2636\nhsdR\t0.2636\nmutL\t0.2636\ntreC\t0.2636\nyafC\t0.2636\nyraR\t0.2636\ngstA\t0.2632\nhemY\t-0.2624\nglgB\t-0.2618\nacpS\t-0.2599\nyghA\t0.2598\nsra\t0.2594\nyajL\t-0.2588\nyfeX\t-0.2573\ncydA\t0.2569\nyicH\t-0.2568\nkdsC\t-0.2560\npurA\t-0.2555\ngshB\t-0.2550\nompF\t-0.2533\npepQ\t-0.2524\ncreB\t-0.2509\ncvpA\t-0.2509\neutB\t-0.2509\nyaeP\t-0.2505\nnuoB\t-0.2503\nmenB\t-0.2487\napaH\t-0.2473\nuxuA\t-0.2452\nmanY\t-0.2412\nydeI\t-0.2397\nybfF\t-0.2389\nfmt\t-0.2386\nnanE\t0.2372\nnrdF\t-0.2366\nrpsL\t-0.2352\ndeoR\t-0.2352\ncysU\t-0.2352\ntyrB\t-0.2350\ncoaBC\t-0.2347\nyjgR\t-0.2345\nslyA\t-0.2340\ndppC\t0.2339\nyqjG\t0.2337\ncyoB\t-0.2328\nycgM\t0.2325\npflB\t0.2323\nkatG\t0.2287\nfkpB\t0.2285\nglnD\t-0.2282\ncpxA\t-0.2282\nybhP\t-0.2282\nlrp\t-0.2280\nggt\t-0.2272\nyciT\t-0.2260\nlptF\t-0.2258\nybgS\t-0.2256\nglgP\t0.2224\nicd\t-0.2222\ntrkA\t0.2218\nyicC\t-0.2194\ncusS\t0.2191\nhelD\t-0.2188\nnarL\t-0.2182\nydcL\t-0.2180\ncydB\t0.2159\nugpC\t-0.2158\nbioH\t-0.2150\ncysQ\t-0.2143\nglk\t0.2134\nycjW\t0.2130\nyhiI\t0.2128\nbioA\t-0.2115\nmltB\t-0.2103\nmraY\t-0.2103\npotC\t-0.2103\ndcp\t-0.2100\ncoaE\t-0.2080\nkgtP\t-0.2051\nglgC\t0.2047\nyhcO\t0.2047\nastD\t0.2047\nyegP\t-0.2037\npepT\t0.2029\nahpF\t-0.2028\nmdtA\t-0.2027\nydiJ\t-0.2027\nbcsG\t-0.2027\nppiA\t-0.1994\niaaA\t0.1975\narcA\t-0.1972\nfepB\t-0.1958\nexuR\t-0.1958\nrsd\t0.1956\nyfcZ\t-0.1953\ncysK\t-0.1932\ngalM\t-0.1923\nmsrB\t0.1916\nzipA\t0.1892\nputA\t-0.1879\nyafJ\t-0.1861\nydcT\t-0.1838\nyfeC\t-0.1838\ncrp\t0.1831\nhycI\t0.1827\ntalA\t-0.1822\nygdH\t-0.1792\nlivJ\t-0.1790\npepD\t0.1782\nrimI\t0.1778\nmrr\t0.1762\nyajO\t0.1760\nacuI\t-0.1747\namn\t-0.1746\nydgA\t-0.1745\na\t-0.1738\nbasR\t-0.1738\nycfP\t-0.1718\namiD\t-0.1693\ngarR\t-0.1693\nyeaK\t-0.1678\ngltI\t-0.1672\nuxaC\t0.1655\necnB\t0.1652\nyhbO\t0.1641\nrclA\t0.1641\nytfE\t0.1641\nycaC\t-0.1639\nadhE\t-0.1635\nyiiD\t0.1610\nybgJ\t-0.1610\nyeiG\t0.1593\nnuoG\t-0.1591\ntreB\t-0.1578\ncysG\t-0.1578\neco\t-0.1559\nubiD\t0.1556\nmaeA\t0.1547\nppx\t-0.1545\npepN\t-0.1514\nygiN\t-0.1511\ngpsA\t-0.1494\nfdoG\t0.1481\nmurI\t-0.1471\nuspG\t0.1454\nravA\t0.1452\nartI\t0.1433\nyiiS\t0.1422\nnanA\t0.1410\nyjgA\t-0.1387\nydiH\t-0.1364\nselD\t-0.1357\nrnr\t-0.1350\nclpB\t0.1343\nlamB\t0.1343\nmscM\t0.1343\nspoT\t0.1343\nmalT\t0.1343\nuspA\t0.1320\nminD\t-0.1319\nnuoC\t-0.1311\nyigP\t-0.1305\nyqjH\t-0.1297\nyodD\t-0.1296\ntusC\t-0.1287\nyaeH\t0.1284\nsdhD\t0.1281\nuspD\t0.1276\ncdd\t-0.1273\nplsX\t0.1273\nsrmB\t-0.1270\ncusR\t-0.1267\nsodA\t0.1261\nnuoH\t0.1248\nydhR\t-0.1247\npssA\t-0.1231\nyqcA\t0.1228\nalr\t0.1223\nhypB\t-0.1197\nmurF\t-0.1166\nlolB\t-0.1158\nrob\t0.1148\nglpT\t-0.1138\nuxuR\t0.1116\nyejM\t0.1116\npepP\t0.1114\nmak\t0.1108\naspC\t0.1107\nbepA\t-0.1081\nagaR\t-0.1072\ngmhA\t-0.1071\neutL\t-0.1032\nrcsD\t-0.1027\nhns\t0.1023\nglnP\t0.1022\nfrmA\t-0.1008\nyciW\t-0.1001\nddlB\t-0.0955\nagaV\t0.0937\ngarD\t0.0937\nnuoA\t-0.0917\nytfJ\t-0.0915\nphnA\t-0.0907\nfre\t-0.0901\ndkgA\t-0.0894\ngrxA\t-0.0891\ndld\t0.0861\nmlc\t0.0861\nycjF\t0.0861\ngrxC\t0.0837\nlptC\t-0.0834\nyihW\t0.0826\ndcd\t0.0810\ncysE\t-0.0801\narcB\t0.0792\nnudL\t0.0792\nmanA\t-0.0790\ndegS\t-0.0779\nyheO\t-0.0777\nghxP\t-0.0762\nyhhW\t-0.0762\nmdaB\t-0.0745\npdxJ\t-0.0740\nyjbJ\t0.0723\nyqjD\t0.0709\ntabA\t0.0703\nyhbS\t-0.0698\nanmK\t0.0695\nmurE\t-0.0668\nphoP\t-0.0666\nminE\t-0.0639\nprpB\t0.0620\nclsA\t-0.0583\nrarA\t-0.0583\nsgcX\t-0.0583\nglgX\t-0.0583\ngadA\t-0.0583\nglnE\t-0.0583\naas\t-0.0583\ncyaA\t-0.0583\nfliC\t-0.0583\nmenF\t-0.0583\nmodC\t-0.0583\nnirB\t-0.0583\nubiB\t-0.0583\nybiI\t-0.0583\nyrdD\t-0.0583\nacrD\t-0.0583\nalsB\t-0.0583\ncheA\t-0.0583\ndmsA\t-0.0583\nfdhD\t-0.0583\nfhuF\t-0.0583\nfliA\t-0.0583\ngreB\t-0.0583\ngudD\t-0.0583\nhyaB\t-0.0583\nmalF\t-0.0583\nmfd\t-0.0583\nmrdA\t-0.0583\nnarJ\t-0.0583\npaaC\t-0.0583\nrecC\t-0.0583\nrmuC\t-0.0583\nuidA\t-0.0583\nuvrC\t-0.0583\nxylE\t-0.0583\nybjQ\t-0.0583\nydeH\t-0.0583\nydiE\t-0.0583\nyfeA\t-0.0583\nyggW\t-0.0583\nyhdP\t-0.0583\nyidE\t-0.0583\nyliI\t-0.0583\nyoaC\t-0.0583\nbarA\t-0.0583\ncas1\t-0.0583\ncvrA\t-0.0583\npgm\t-0.0583\nuxaB\t-0.0583\nybjT\t-0.0583\nyceM\t-0.0583\nycgE\t-0.0583\nyeaR\t-0.0583\nyffB\t-0.0583\nygeR\t-0.0583\nykgG\t-0.0583\nfliJ\t-0.0583\nhemD\t0.0572\nkdgK\t-0.0557\ncueR\t0.0549\nmalK\t0.0533\nglnH\t-0.0530\ncpdA\t-0.0498\nyjdC\t0.0486\nmppA\t0.0455\nybjI\t0.0448\nygfZ\t-0.0414\nglpA\t0.0412\nftsA\t-0.0408\nkdsA\t-0.0377\nmaa\t-0.0372\nnrdD\t0.0348\ntusA\t0.0335\nsodB\t-0.0332\nydfG\t-0.0318\nyigI\t-0.0316\nglnQ\t0.0299\nglpK\t0.0292\nmog\t-0.0279\nalaC\t-0.0276\ncpxR\t-0.0262\nmoaB\t-0.0260\ndppD\t0.0257\npncC\t-0.0255\nybaY\t-0.0250\nygiW\t-0.0241\nyciO\t-0.0240\nppsR\t0.0231\nugpQ\t-0.0218\nthiB\t0.0197\nyohF\t0.0197\npanB\t-0.0191\nbtuE\t0.0181\nxseA\t-0.0177\npatA\t-0.0165\ntesA\t-0.0160\nyceF\t-0.0158\nuhpA\t0.0138\nridA\t0.0134\nraiA\t-0.0128\nuvrD\t-0.0125\nuspE\t-0.0121\ndicA\t0.0121\nnuoN\t0.0121\nymjA\t-0.0116\naroE\t-0.0114\nnuoE\t0.0114\nhinT\t-0.0112\ncurA\t-0.0112\nppk\t-0.0110\nybbA\t-0.0110\nrmf\t-0.0098\naphA\t0.0088\ngutQ\t-0.0068\namyA\t-0.0063\nyaeR\t-0.0062\nybgI\t-0.0059\ngldA\t-0.0058\nrraB\t0.0057\ntpiA\t-0.0052\ncusA\t0.0051\nyoaE\t0.0018\ndacC\t-0.0010\nmraZ\t-0.0010\nlipA\t-0.0001\n",
+        "basalTable": "gene\tabundance\ntufA\t2.43e+05\nhupA\t1.28e+05\nompA\t1.152e+05\ncysK\t7.058e+04\nrpsP\t6.266e+04\nrplL\t5.941e+04\ncspC\t5.661e+04\nrpsG\t5.201e+04\nmdh\t5.116e+04\nrpmC\t5.097e+04\nmetE\t4.966e+04\nrplX\t4.797e+04\nrplV\t4.787e+04\nlpp\t4.712e+04\ngapA\t4.533e+04\nhupB\t4.036e+04\npgk\t3.855e+04\nrpsJ\t3.831e+04\nfusA\t3.757e+04\nuspA\t3.612e+04\neno\t3.48e+04\necnB\t3.439e+04\nrplI\t3.359e+04\nrplJ\t3.317e+04\nicd\t3.242e+04\nompC\t3.237e+04\ncrr\t3.228e+04\nilvC\t3.21e+04\nrplP\t3.188e+04\nrpsO\t3.188e+04\nrplE\t3.059e+04\nrplM\t3.032e+04\nmetQ\t2.877e+04\ncusF\t2.842e+04\nrpsB\t2.807e+04\nacpP\t2.787e+04\nrpsT\t2.777e+04\nrplA\t2.744e+04\nrpsU\t2.733e+04\naceA\t2.712e+04\nrpmG\t2.692e+04\nrpmF\t2.564e+04\nrpsR\t2.447e+04\ntig\t2.4e+04\nptsH\t2.392e+04\nahpC\t2.377e+04\nglyA\t2.36e+04\natpD\t2.326e+04\nompF\t2.312e+04\nrpsA\t2.291e+04\nrpsM\t2.258e+04\nrpmA\t2.244e+04\nupp\t2.244e+04\nlivJ\t2.211e+04\ngroL\t2.189e+04\nhns\t2.17e+04\nompX\t2.161e+04\nrpsH\t2.133e+04\nsodA\t2.085e+04\nrplD\t2.03e+04\ntrxA\t2.017e+04\nyeeX\t1.952e+04\nrplY\t1.942e+04\nfbaA\t1.93e+04\ntsf\t1.913e+04\nslyD\t1.895e+04\npyrI\t1.837e+04\nrpsS\t1.83e+04\ndnaK\t1.791e+04\nrplQ\t1.771e+04\npal\t1.755e+04\nserC\t1.747e+04\nrplF\t1.743e+04\nrpsE\t1.737e+04\nefp\t1.727e+04\nglnA\t1.716e+04\nrpsF\t1.68e+04\ncspE\t1.653e+04\nsecB\t1.611e+04\nrplC\t1.589e+04\nrpsC\t1.536e+04\ntabA\t1.526e+04\ngroS\t1.425e+04\nthrC\t1.406e+04\nrpoA\t1.403e+04\nrpmH\t1.402e+04\natpA\t1.401e+04\nrplB\t1.366e+04\nfolE\t1.365e+04\nslyB\t1.359e+04\ngnd\t1.357e+04\nompT\t1.339e+04\nasd\t1.326e+04\niscS\t1.317e+04\nrpsD\t1.31e+04\nfabB\t1.297e+04\nlpdA\t1.213e+04\nmetK\t1.203e+04\ngpmA\t1.161e+04\nndk\t1.123e+04\nfliY\t1.098e+04\nserA\t1.093e+04\nguaB\t1.082e+04\nrplK\t1.073e+04\ndapD\t1.059e+04\nzapB\t1.044e+04\nrpsK\t1.037e+04\nhisJ\t1.036e+04\ntalB\t1.023e+04\nosmY\t1.01e+04\nptsI\t9780\natpC\t9735\nrpsN\t9704\nyajQ\t9682\nrpmB\t9430\ngltA\t9311\nyqjD\t9083\niscU\t9080\nartJ\t9010\nridA\t8918\ncarA\t8911\nrpoZ\t8776\naceF\t8720\natpF\t8653\npykF\t8570\npyrB\t8557\nclpP\t8492\nrpsI\t8492\nfldA\t8329\nppa\t8039\nargG\t8015\nrpmD\t7989\nskp\t7918\npurC\t7883\nrpmE\t7838\natpH\t7413\niscR\t7401\nacnB\t7313\nosmC\t7313\nbcp\t7312\ntpiA\t7161\nprs\t7151\nrplU\t7084\nribC\t7068\nelaB\t6986\nrplN\t6834\nrplO\t6726\naspC\t6725\ninfC\t6672\nsucD\t6666\nluxS\t6633\nybaB\t6624\npurA\t6607\nstpA\t6607\nglnH\t6507\naroG\t6429\nfur\t6250\ngatB\t6217\ngrxD\t6182\nargB\t6153\ngdhA\t6107\nsucC\t5982\nargT\t5932\nrplR\t5917\nlrp\t5865\nftsZ\t5844\ngrpE\t5685\ndksA\t5626\naceE\t5598\noppA\t5541\nthrA\t5491\nfkpA\t5467\ngatA\t5460\nyifE\t5460\nfrr\t5439\nnusA\t5368\nasnS\t5322\nrplS\t5298\nyhcB\t5241\ntrpB\t5177\nihfB\t5160\nwrbA\t5108\nadk\t5086\nsucB\t5056\nleuD\t4928\npheS\t4889\nrbsB\t4850\npheT\t4836\nyajC\t4834\nfabI\t4827\ndppA\t4755\ngatY\t4755\ngltI\t4752\nfabZ\t4746\ntolC\t4702\ngalF\t4684\nadhE\t4670\nsspA\t4542\ndps\t4523\nihfA\t4502\naccC\t4501\nybaY\t4455\npflB\t4443\nosmE\t4438\npgi\t4430\nleuB\t4417\nyajG\t4402\ninfA\t4328\npyrC\t4318\ncarB\t4279\ntrxB\t4274\naceB\t4229\ntrpA\t4224\nmetF\t4222\nfklB\t4218\nybgI\t4166\nproS\t4161\ngrxC\t4106\nsodB\t4056\nrpsQ\t4024\nmioC\t4015\ndsbA\t3984\nybeD\t3977\nosmB\t3922\nyahO\t3879\nglmS\t3875\nhisG\t3875\nmsyB\t3820\nrpoB\t3810\nnadE\t3792\nnusG\t3787\nargD\t3773\ncysP\t3768\ntktA\t3738\nguaA\t3726\naccA\t3683\nnfuA\t3613\nlysC\t3581\ncan\t3506\neda\t3500\nppc\t3498\nssb\t3477\npurE\t3476\nerpA\t3473\ndapA\t3455\nrplT\t3444\nfis\t3392\nyeiP\t3388\naldA\t3371\nybiS\t3340\nyncE\t3337\nsra\t3329\nhisD\t3319\nyggX\t3318\nbfr\t3286\nyeeD\t3280\nfabD\t3259\ngpt\t3257\ngmhA\t3244\narcA\t3242\npotD\t3217\ndegP\t3214\nmipA\t3204\ncysJ\t3193\nmreB\t3155\nclpX\t3130\nrho\t3122\nmglB\t3103\npnp\t3053\ndut\t3043\npepB\t3037\ndapB\t2967\ncodA\t2951\nackA\t2948\napt\t2947\ninfB\t2934\npotF\t2916\ntypA\t2901\ncysI\t2899\npntB\t2866\nphoP\t2857\ngltD\t2855\nyggL\t2812\nglyS\t2805\nydhR\t2804\nhemL\t2801\nhldD\t2790\nargH\t2776\ngltB\t2753\nmscS\t2748\nhisB\t2690\nrpoC\t2676\nminD\t2673\nptsG\t2672\ncopA\t2666\nrcsB\t2666\ndeoD\t2661\nleuC\t2660\nychF\t2659\nrpiA\t2655\nyifL\t2651\nfdx\t2640\nydgH\t2627\npurH\t2626\nbamE\t2624\nleuA\t2610\nybbN\t2592\nmetA\t2587\ngrxB\t2567\ngpmI\t2557\nlivK\t2548\nkdsA\t2546\ncyoA\t2519\nilvE\t2512\npanB\t2483\nppiA\t2480\naccB\t2478\nyjjK\t2475\nlysS\t2469\nyccJ\t2469\ngltX\t2466\nmoaB\t2465\npurM\t2449\nserS\t2434\nborD\t2431\nyihD\t2417\nnudK\t2398\nsdhB\t2389\ntatA\t2385\nsecG\t2383\npurL\t2365\ngreA\t2358\nahpF\t2344\nacrA\t2333\npepD\t2318\npurT\t2290\ncspA\t2287\nhslO\t2275\nyceF\t2253\ncusB\t2246\nrpsL\t2236\nproQ\t2232\nhpf\t2226\natpG\t2221\nppiB\t2219\npurU\t2218\nmanX\t2206\ntyrS\t2192\naspS\t2187\nyfgD\t2160\nftsH\t2153\nydjN\t2147\nhisC\t2121\nkatG\t2117\nmtn\t2099\ndcrB\t2095\nileS\t2085\nyeaD\t2081\nfbaB\t2080\nraiA\t2074\nargE\t2065\nmalE\t2062\nmetC\t2049\nhisA\t2042\nfabH\t2041\nyciI\t2037\npurD\t2036\naroK\t2033\nhdeA\t2021\nyeeN\t2020\nhtpG\t2018\nyceI\t2016\nsdhA\t2005\nmetG\t2004\naroF\t1999\nfabA\t1990\nminE\t1980\naroA\t1979\ncrp\t1972\nbamA\t1953\nychN\t1946\nydjA\t1938\nhinT\t1916\ngloA\t1893\ncrl\t1887\nycaR\t1886\nalaS\t1875\nrraB\t1867\npntA\t1866\npurB\t1861\nartI\t1855\nyfcZ\t1849\nfabF\t1846\nmetB\t1845\ncsrA\t1836\nhisI\t1832\npykA\t1831\niraP\t1823\nydfG\t1821\nhisS\t1819\nycaC\t1814\nrplW\t1807\nnlpA\t1797\ncysH\t1792\nfolD\t1792\nygaU\t1788\nyoaB\t1785\nyccU\t1778\nleuS\t1777\nilvB\t1755\ntrpS\t1750\npgl\t1735\nghrB\t1721\nmepS\t1716\nspeD\t1714\ntyrB\t1704\nasnA\t1700\nbamC\t1688\ngnsB\t1663\nudp\t1662\nvalS\t1655\nargC\t1654\nyebF\t1652\nyiaF\t1650\nyaeH\t1644\nsucA\t1642\nivy\t1641\ntolB\t1627\nyieF\t1624\nprfB\t1619\nygiW\t1607\nyedD\t1604\nglyQ\t1598\nwzzB\t1576\nlptB\t1574\nybiC\t1573\npsd\t1560\ngalU\t1559\nygfZ\t1550\npheA\t1525\nhisH\t1516\nmlaC\t1509\nrraA\t1501\nsurA\t1496\npyrD\t1487\nrodZ\t1486\nyibL\t1481\nrbfA\t1478\ncysM\t1476\nilvH\t1476\ncysN\t1463\nyqiC\t1463\nhfq\t1458\nrecA\t1458\nrsuA\t1454\npyrF\t1451\nnfnB\t1447\nyaeP\t1443\nispF\t1431\nmap\t1424\ncusC\t1420\nyahK\t1419\nydcL\t1415\niscA\t1397\npfkA\t1394\ntalA\t1392\nygdI\t1392\nuspE\t1391\nsuhB\t1385\ndsbC\t1368\nyfcD\t1366\ntyrA\t1363\ngatZ\t1360\nmscL\t1357\nprmB\t1353\nyebY\t1341\nybgF\t1333\nuspF\t1327\nybhC\t1326\nbamD\t1321\nyibN\t1321\nyebV\t1318\nhslU\t1316\nsbp\t1306\nseqA\t1306\nfumA\t1302\nprlC\t1300\ndacA\t1299\nhflK\t1299\nyaiE\t1295\npgm\t1294\nybjP\t1294\nubiG\t1285\ntsx\t1280\nmrp\t1268\nmsrB\t1253\ncysD\t1252\npepN\t1248\npmbA\t1247\nspeA\t1247\nhflC\t1242\npanC\t1238\nhpt\t1237\nspeB\t1235\ngshB\t1231\nglnB\t1228\nelbB\t1227\ngnsA\t1222\nnagD\t1221\nrnb\t1213\nfkpB\t1208\ncspD\t1201\ngalM\t1194\nnarL\t1193\npepQ\t1193\nzwf\t1188\nyfbU\t1186\nyfbT\t1175\nengB\t1173\nydgA\t1170\nilvD\t1154\nfolX\t1138\nkatE\t1136\nyihI\t1131\nuspG\t1130\nyceD\t1129\nmoaD\t1125\ndeoC\t1119\nbtuE\t1115\nppsA\t1115\natpB\t1112\nasnB\t1111\nftsY\t1106\npta\t1105\npckA\t1104\nguaC\t1102\nlon\t1097\nyfiF\t1084\nmlaD\t1057\nacuI\t1056\nmetN\t1049\ntrpE\t1049\nppiC\t1047\nglmM\t1047\nnusB\t1046\nmprA\t1045\nlptA\t1043\nytfP\t1038\npepA\t1036\nilvN\t1035\nppiD\t1018\nyqhD\t1013\nmsrC\t1012\nzipA\t1003\nspeE\t1001\ncueO\t995.5\nhisF\t990.7\ntrpD\t986.8\nghrA\t982\nyfgM\t975.3\ndeoB\t974.3\nrfbB\t971.4\nglnS\t961.8\nacs\t957.9\nmdoG\t956\nmetJ\t953.1\ndacC\t951.2\ndcyD\t950.2\ngor\t949.3\nlpxA\t937.7\nygfB\t936.8\nmiaB\t931\nbamB\t926.2\npyrG\t924.2\ncyoB\t921.4\ncmk\t914.6\nyggE\t912.7\nfbp\t908.8\nproA\t908.8\nargS\t906\npfkB\t904\nthrS\t904\nnuoC\t900.2\nnuoG\t899.2\npspA\t899.2\ncpxR\t898.3\ncusR\t894.4\nubiE\t894.4\nffh\t890.6\nxseB\t886.7\ncysQ\t882.8\nmanA\t880\ntsaE\t880\ndamX\t877.1\nyfcE\t873.2\nlamB\t869.4\ngrcA\t867.4\ndef\t853\naroD\t848.2\nfhuA\t840.5\nqorA\t838.6\nmgsA\t836.6\nnagE\t828.9\nsdhC\t828\nyceH\t826\nyigL\t822.2\nrne\t816.4\ndegQ\t814.5\ntgt\t814.5\nhscB\t813.5\ngyrB\t810.6\nycbL\t810.6\nyidC\t810.6\nyrdA\t808.7\nglf\t804.9\ncysC\t802.9\nyejK\t802\nompR\t797.2\npurR\t795.2\nprfC\t794.3\nyjeI\t791.4\nsseA\t790.4\nycfD\t790.4\nexbB\t788.5\nsolA\t782.7\nzapA\t782.7\nargI\t775\ntrpC\t774.1\nyaaA\t773.1\nyecA\t773.1\nazoR\t772.1\nhldE\t772.1\naroC\t768.3\nycfP\t763.5\nyebC\t762.5\nwbbI\t759.6\nproX\t756.7\nslyA\t755.8\nrcsF\t750\nrimM\t747.1\npurF\t742.3\nyghU\t740.4\nrfbC\t732.7\nmodA\t728.8\ndhaK\t725.9\ntktB\t725.9\nyraP\t725.9\ngyrA\t722.1\nlepA\t720.1\nnuoE\t720.1\ngph\t710.5\nrof\t710.5\npdxB\t709.6\nybeZ\t706.7\npth\t705.7\nybdH\t699.9\nlysA\t699\nmtlD\t698\ngabD\t691.3\nybiB\t689.3\nfmt\t688.4\npyrH\t683.6\nyicC\t683.6\nselD\t681.6\nsecA\t679.7\nyciO\t679.7\ncysA\t678.7\nlpoB\t678.7\nyqfB\t673.9\nglnQ\t672\nfldB\t664.3\ndnaJ\t662.4\nmsrA\t661.4\nyedF\t661.4\ngstA\t659.5\nysgA\t656.6\naroL\t654.7\nproB\t654.7\nyciN\t654.7\nycdY\t652.7\nrdgB\t651.8\nbtuB\t650.8\npanD\t640.2\nrsmC\t640.2\ncurA\t638.3\ngcvT\t637.3\nndh\t637.3\nxthA\t633.5\nrnc\t629.6\nsecY\t626.8\nyagU\t626.8\nmurA\t625.8\nargR\t623.9\ngcvH\t623.9\nrpoD\t623.9\ntatB\t623.9\npdxJ\t621\nfre\t619.1\nyibT\t618.1\nyibF\t613.3\nefeO\t612.3\nrmlA\t611.4\nnadC\t607.5\nhchA\t604.6\nsufC\t604.6\nyhbS\t604.6\ngstB\t603.6\niciA\t601.7\ngalE\t597.9\nmlaB\t597.9\npepP\t594\ntnaA\t590.2\nygiN\t587.3\nfnr\t586.3\nrimP\t586.3\ndld\t585.4\nmetI\t579.6\ngabT\t576.7\nacnA\t572.8\ncobB\t571.9\nthrB\t571.9\npncB\t570.9\ndcp\t569\nispG\t568\naldB\t567.1\nartP\t566.1\nhemX\t565.1\nhscA\t565.1\ngatC\t558.4\ndnaN\t555.5\ngntR\t555.5\ncirA\t553.6\nftsA\t550.7\nmtlA\t548.8\nydiH\t547.8\nldhA\t544.9\nnudE\t540.1\nrdgC\t540.1\ndeaD\t539.1\nlexA\t539.1\nnrdA\t539.1\nmenB\t537.2\ncmoA\t535.3\nansA\t533.4\navtA\t532.4\nslp\t531.4\nfrmA\t530.5\ncysS\t529.5\ngshA\t529.5\nnagB\t529.5\nproC\t528.6\nkdgK\t526.6\nkdgR\t525.7\nkdsB\t525.7\nnikR\t520.9\nybeL\t519.9\nmoeA\t518.9\nclpA\t510.3\nmurF\t510.3\nmaeA\t508.3\ncysB\t503.5\nlptD\t503.5\nyheO\t503.5\nyjdC\t500.6\nybaK\t499.7\nyeaG\t499.7\nyniC\t499.7\nynhG\t496.8\ndcd\t493.9\nmurE\t492.9\nddlB\t492\nyidA\t492\nyidB\t492\norn\t490\nsufS\t489.1\nprc\t487.2\nchbB\t486.2\nagp\t482.3\nygaM\t482.3\nlolD\t481.4\nmnmA\t481.4\nyrbA\t480.4\nfumC\t479.5\nglk\t478.5\nrhlB\t478.5\nglpK\t477.5\nrcnR\t475.6\nlysU\t474.6\nlpoA\t471.8\nyfeX\t470.8\nyidQ\t470.8\npliG\t466.9\nygaP\t464\nyebE\t462.1\nfadL\t454.4\nrlmB\t453.5\nprpC\t452.5\nmaeB\t451.5\nhslV\t449.6\nyhjE\t449.6\nsecF\t447.7\nyajO\t447.7\nyecJ\t442.9\npurN\t441.9\nynfB\t441.9\nmoaE\t440.9\naccD\t439\nloiP\t437.1\nyjbJ\t437.1\nhtpX\t434.2\nyfcL\t433.2\nnrdB\t432.3\nmdaB\t430.4\nsthA\t428.4\nrcnB\t427.5\ntrmB\t426.5\nilvI\t424.6\nyebO\t424.6\nbioD\t423.6\nhemB\t423.6\npolA\t423.6\nyeaK\t421.7\nyhfA\t421.7\ngmk\t420.7\nlipA\t420.7\nnuoA\t420.7\nycaO\t420.7\nsseB\t419.8\nmurC\t418.8\nrnk\t418.8\nyqjH\t418.8\nznuA\t417.8\nmtfA\t414.9\nsecD\t414\namn\t410.1\nfadA\t409.2\nspy\t408.2\nyhhX\t408.2\nmetH\t405.3\ncgtA\t402.4\nyjbR\t399.5\ntsaC\t398.6\nsohB\t397.6\nydbC\t397.6\nyqgE\t394.7\nglmU\t393.8\nrsmG\t393.8\nybcJ\t392.8\ncysE\t385.1\noxyR\t380.3\nsufA\t380.3\nuxuA\t380.3\nnuoF\t378.4\nrluD\t376.4\nrpoE\t374.5\nyegP\t371.6\nygiC\t371.6\nrsmI\t368.7\nthyA\t368.7\nydcY\t365.8\nhiuH\t364.9\nyecC\t361\nfepA\t360.1\nftnA\t360.1\nrsmH\t360.1\nfdhE\t359.1\nyceB\t359.1\nribB\t357.2\ntldD\t357.2\nyajL\t356.2\nbglA\t355.3\ngalK\t355.3\nexbD\t354.3\nnadA\t354.3\ndppD\t353.3\nbioB\t352.4\nfrmR\t351.4\ngpmB\t351.4\nfolC\t350.4\nibpA\t349.5\nushA\t349.5\ncstA\t347.6\ncusA\t342.7\ntopA\t341.8\nmpl\t339.9\nsspB\t339.9\nyaiA\t339.9\nybhA\t338.9\nhsdM\t333.1\nsodC\t333.1\ncydA\t331.2\nmlaA\t331.2\nnlpD\t331.2\nyiaD\t331.2\nmetL\t330.2\nybiT\t330.2\nyiiS\t329.3\nmanZ\t328.3\ndhaM\t327.3\nmukE\t327.3\nphoU\t325.4\nybgS\t325.4\ngcvP\t324.4\nargA\t320.6\nglgA\t318.7\nsmpB\t317.7\ncpxP\t315.8\ndkgA\t315.8\ngpsA\t314.8\nyeeZ\t314.8\nrimO\t313.9\ngcvR\t311.9\nuspD\t308.1\nyciK\t307.1\npspB\t306.2\ngmhB\t304.2\ngsiB\t304.2\nltaE\t304.2\nmoaC\t304.2\nybhB\t304.2\nprr\t301.3\nydiI\t301.3\nribA\t299.4\ndppF\t297.5\nyciE\t297.5\nlptE\t295.6\nqueC\t294.6\naroB\t293.6\nnuoB\t293.6\npstS\t293.6\nymjA\t292.7\npdxH\t290.8\nrlmJ\t290.8\nfruB\t289.8\nsrmB\t289.8\naroH\t288.8\nnlpI\t287.9\nyejL\t287.9\ndxs\t286.9\nrpoN\t286.9\npssA\t285\nydhF\t285\nyebG\t285\nfolA\t284\nnuoI\t283.1\nzapD\t283.1\ndiaA\t282.1\nppsR\t282.1\nmnmE\t281.1\nligA\t279.2\nrlpA\t279.2\nyhbO\t277.3\nygiF\t276.3\natpE\t275.3\nqueD\t272.5\nacrB\t271.5\nglcB\t271.5\ngloB\t271.5\nnagA\t271.5\nslyX\t271.5\nyecM\t270.5\nyhbY\t270.5\nbolA\t268.6\nbaeR\t265.7\ncorA\t265.7\ncoaA\t264.8\nmalP\t263.8\ntusA\t263.8\nygiM\t262.8\nyadG\t261.9\nyciF\t259.9\nqorB\t259\nproP\t258\ntolQ\t258\nyccF\t258\nder\t257.1\nsufB\t256.1\nfucU\t255.1\nyegQ\t255.1\npepT\t252.2\ncysU\t250.3\ndinJ\t250.3\nxylA\t250.3\nyecF\t249.4\npoxB\t248.4\ntrmJ\t248.4\ncdd\t247.4\ntrxC\t247.4\nlolB\t246.5\nadd\t243.6\nrsmA\t243.6\ncoaBC\t242.6\nsufD\t242.6\nnarP\t241.7\nrnr\t241.7\nftsE\t240.7\npotA\t239.7\nfrsA\t238.8\nyigB\t237.8\ncreA\t236.8\nubiD\t234.9\nentB\t234\nrstA\t234\ntas\t234\nmug\t232\nglgC\t231.1\nmalM\t231.1\nydcF\t231.1\nhflX\t230.1\nrsd\t230.1\ntesB\t230.1\nycdX\t230.1\nrnt\t228.2\nruvB\t226.2\nmodF\t224.3\ntruD\t224.3\nprfA\t222.4\nydiJ\t222.4\nyhbJ\t222.4\nnuoK\t220.5\npurK\t218.5\nhemC\t215.7\nispH\t215.7\ntehB\t215.7\nfolP\t214.7\niadA\t214.7\nyeaO\t212.8\nlivF\t211.8\nrpoS\t210.8\ncusS\t208.9\nrlmE\t208\nrlmN\t207\nybeX\t207\neco\t206\ntatC\t205.1\nycbX\t204.1\nyggT\t204.1\ncodB\t203.1\nnfsA\t203.1\nnrdR\t203.1\nyjjA\t203.1\npitA\t200.3\nyggS\t200.3\ndnaB\t199.3\nallR\t198.3\nnfo\t197.4\ntmk\t196.4\nybfF\t196.4\nyhdE\t196.4\nkdsC\t195.4\nlivG\t195.4\nfiu\t194.5\nmak\t193.5\nprmA\t193.5\naroP\t192.6\ndcuA\t191.6\nmukB\t191.6\notsA\t191.6\ntsaD\t191.6\nygdH\t191.6\ncyaY\t190.6\ndusA\t190.6\nhha\t190.6\nthiI\t190.6\nhdhA\t189.7\ncsdE\t188.7\nugpQ\t187.7\nribD\t186.8\nyniA\t186.8\nytfB\t186.8\nentC\t185.8\nplsB\t184.8\nqueE\t184.8\nudk\t184.8\nyjbD\t184.8\nyfcF\t183.9\nhicB\t182\npflA\t182\npcm\t181\nserB\t181\nglpX\t180\nfadR\t179.1\nispE\t179.1\nygjR\t179.1\nfpr\t177.1\ngss\t177.1\npdxA\t177.1\nselA\t174.3\ntdh\t174.3\ncycA\t173.3\nyobA\t173.3\nyhiI\t172.3\nrelB\t171.4\nbepA\t170.4\nrbsD\t170.4\ntolR\t167.5\nyjgR\t167.5\nfadB\t166.6\nprkB\t166.6\nfruA\t165.6\nftsN\t165.6\nggt\t165.6\nkbl\t165.6\nrlmI\t165.6\nminC\t164.6\nydfW\t164.6\nyggN\t164.6\ncpdA\t163.7\nemtA\t163.7\nyhgF\t162.7\ntesA\t161.7\ngpr\t160.8\ntrpR\t160.8\nracR\t159.8\nyjgA\t159.8\nbtuR\t158.9\nfrdB\t158.9\nhflD\t158.9\nyjiA\t158.9\nglpQ\t157.9\nsurE\t155\nribF\t154\nyjfP\t153.1\nyqaB\t153.1\nyieP\t152.1\nbglX\t151.2\nyqcA\t151.2\nbhsA\t150.2\nuup\t150.2\nubiC\t148.3\nmsbA\t146.3\nrluC\t146.3\nsecE\t146.3\nslmA\t146.3\ngalT\t145.4\nmmuM\t145.4\nrpmJ\t145.4\nfadD\t144.4\nyghA\t144.4\nargF\t143.5\ndmsD\t143.5\nhmp\t143.5\ncra\t142.5\nglcG\t142.5\nlldD\t142.5\nmntR\t142.5\nmraZ\t142.5\nlepB\t141.5\nnudC\t141.5\nmqo\t140.6\nylaC\t139.6\nhemY\t138.6\noppD\t138.6\nrihA\t137.7\nuxaC\t137.7\nentA\t136.7\ngrxA\t136.7\nhisP\t136.7\nddlA\t134.8\nilvA\t134.8\npepE\t134.8\nwzzE\t134.8\nbioA\t133.8\nelaA\t133.8\nnudF\t133.8\notsB\t132.9\nyqcC\t131.9\ncyoD\t130.9\nrsmE\t130.9\nyaeR\t130.9\ndeoA\t130\nglgP\t130\nglpD\t130\nmodE\t130\nybiV\t130\ncpdB\t129\nuvrB\t129\nyiiD\t129\nnuoH\t128\nydcI\t128\ntyrR\t127.1\nyecS\t127.1\ncbpA\t126.1\nlpxC\t126.1\nnagZ\t126.1\nybgJ\t126.1\nyihX\t126.1\ndsbG\t125.2\nrnpA\t125.2\nglnG\t124.2\nyeiG\t124.2\ngatD\t123.2\nputA\t123.2\nyfaY\t123.2\nyjgM\t123.2\nratB\t122.3\nuvrA\t122.3\nycgL\t122.3\nyddE\t122.3\nygiB\t122.3\nglnD\t121.3\nmdtA\t121.3\nypfJ\t121.3\ncmoB\t120.3\nparC\t120.3\nydiZ\t120.3\nbdcR\t119.4\nkgtP\t119.4\nnagC\t119.4\nuvrY\t118.4\nnupC\t117.5\npuuA\t117.5\nrlmM\t117.5\nucpA\t117.5\nyeiE\t117.5\naroE\t116.5\ntrmD\t116.5\nclpB\t114.6\nosmF\t113.6\nyccX\t113.6\nnanR\t112.6\nrmf\t112.6\npspE\t111.7\npuuC\t111.7\nwecB\t111.7\nyhjJ\t111.7\npuuD\t109.8\nrluB\t109.8\nyfdI\t109.8\ndinI\t108.8\npstB\t108.8\nugpB\t108.8\nung\t108.8\nepd\t107.8\nglgX\t106.9\npuuR\t106.9\nwecC\t106.9\nybjN\t106.9\naspA\t105.9\nfsaA\t105.9\nydeI\t105.9\nyhbW\t105.9\namyA\t104.9\ntonB\t104\naroM\t103\nldcA\t103\nyhhA\t103\nyidR\t103\nyigI\t103\nyqjG\t103\nhemG\t102.1\nybdZ\t102.1\ntsaB\t101.1\nhisQ\t100.1\nthiL\t99.16\nyajD\t99.16\nycgM\t99.16\npdhR\t98.2\nrlmL\t98.2\nrob\t98.2\nyciH\t98.2\nalaA\t96.28\nyjaG\t96.28\nnemA\t95.31\nytfQ\t95.31\neutL\t94.35\ntam\t93.39\noppC\t92.42\ndhaL\t91.46\nyacG\t91.46\nyfcH\t91.46\nxylF\t90.5\nalaC\t89.54\nmdoD\t89.54\nprpD\t89.54\nentE\t88.57\nmurG\t88.57\ntdk\t88.57\nadeP\t87.61\ndkgB\t87.61\nmrcB\t87.61\npheP\t87.61\nrnhB\t87.61\nrseB\t87.61\nyiaJ\t87.61\nphnA\t86.65\nrsxG\t86.65\nspeG\t86.65\nlptG\t85.69\nlsrF\t84.72\nyaiL\t84.72\nmalK\t83.76\npncC\t83.76\nybjQ\t83.76\nfadE\t82.8\nrpmI\t82.8\nspeC\t82.8\ntrmA\t82.8\nybaL\t82.8\nbetB\t81.83\nlpxD\t81.83\nlsrB\t81.83\npdxY\t81.83\nrng\t81.83\nydhQ\t81.83\nyqjI\t81.83\naphA\t80.87\nkdsD\t80.87\nmdoH\t80.87\nmnmG\t80.87\nrapA\t80.87\nymbA\t80.87\ncobT\t79.91\nynbE\t79.91\nyodD\t79.91\ngltL\t78.95\nispB\t78.95\nyciT\t78.95\nydcS\t78.95\nypeA\t78.95\nghxP\t77.98\nmurD\t77.98\nnanA\t77.98\nybhG\t77.98\nyefM\t77.98\nyhhW\t77.98\nmiaA\t77.02\nmltB\t77.02\nyafK\t77.02\nchaB\t76.06\nrffA\t76.06\nyeaC\t76.06\nttcA\t75.1\ncutC\t74.13\ncydC\t74.13\nfepB\t74.13\nhemN\t74.13\nmdoB\t74.13\nputP\t74.13\nsyd\t74.13\ntruB\t74.13\namiA\t73.17\nglgB\t73.17\nmnaT\t73.17\nrecR\t73.17\nglpR\t72.21\nhdeB\t72.21\nybiJ\t72.21\ndapE\t71.24\ndegS\t71.24\nrimL\t71.24\nydhZ\t71.24\nyfcN\t71.24\nyiiM\t71.24\nlptF\t70.28\nmfd\t70.28\nyeaY\t70.28\nbioF\t69.32\nchpB\t69.32\ngsiC\t69.32\nyohF\t69.32\ncfa\t68.36\ncoaE\t68.36\nlivM\t68.36\nmsbB\t68.36\nfetA\t67.39\nlasT\t67.39\nprlF\t67.39\nyciW\t67.39\nyddM\t67.39\nyicH\t67.39\nyqgF\t67.39\nzur\t67.39\nerfK\t66.43\nmlaF\t66.43\nrsfS\t66.43\nymdB\t66.43\nbioH\t65.47\nmaa\t65.47\ndsdA\t64.5\niaaA\t64.5\nispD\t64.5\nmppA\t64.5\nmurI\t64.5\nyceA\t64.5\nyciA\t64.5\ndnaA\t63.54\nglnL\t63.54\nrbsK\t63.54\nsdaC\t63.54\ntolA\t63.54\ntreA\t63.54\nyjjG\t63.54\nhycA\t62.58\nmalQ\t62.58\nmgtA\t62.58\nqueA\t62.58\nybhL\t62.58\nydbK\t62.58\ncca\t61.62\nrelA\t61.62\nyciG\t61.62\nubiX\t60.65\ncoaD\t59.69\ngadC\t59.69\nlolA\t59.69\nsixA\t58.73\nwbbK\t58.73\ncydD\t57.77\ngppA\t57.77\npnuC\t57.77\nppk\t57.77\nyhhM\t57.77\nflu\t56.8\nftsL\t56.8\nqueF\t56.8\nyafJ\t56.8\nyfbR\t56.8\nglnK\t55.84\nlptC\t55.84\nrpiR\t55.84\nrsmB\t55.84\nsstT\t55.84\nyciS\t55.84\napaH\t54.88\nenvC\t54.88\noppF\t54.88\nsrkA\t54.88\ncsiD\t53.91\nfruK\t53.91\nrfaH\t53.91\nrlmH\t53.91\nybdL\t53.91\nybiU\t53.91\nyfeY\t53.91\nyheS\t53.91\nyjcE\t53.91\ndnaT\t52.95\nglsA\t52.95\ngutQ\t52.95\nkch\t52.95\nmurB\t52.95\nyeiR\t52.95\namiD\t51.99\nanmK\t51.99\ngldA\t51.99\nmukF\t51.99\namtB\t51.03\nepmB\t51.03\neptC\t51.03\nglpT\t51.03\nsppA\t51.03\nybdK\t51.03\nydgJ\t51.03\nevgA\t50.06\nilvG\t50.06\nmatP\t50.06\npdxK\t50.06\ndadA\t49.1\nmreC\t49.1\nplsX\t49.1\nypfH\t49.1\narcB\t48.14\nblc\t48.14\nrna\t48.14\nrsmD\t48.14\ncueR\t47.18\ndppC\t47.18\nptrA\t47.18\nselB\t47.18\nyaiI\t47.18\nnnr\t46.21\nxylB\t46.21\nInsH-1\t45.25\nlnt\t45.25\nmog\t45.25\nyoaE\t45.25\nacpS\t44.29\ncnu\t44.29\nglpF\t44.29\ngsk\t44.29\nnudJ\t44.29\noppB\t44.29\nyffS\t44.29\nyggU\t44.29\ncpxA\t43.32\nera\t43.32\nmetR\t43.32\nrimI\t43.32\ntatE\t43.32\nastC\t42.36\ncdsA\t42.36\nemrA\t42.36\nexuR\t42.36\npotG\t42.36\nrseA\t42.36\nytfJ\t42.36\ncbl\t41.4\nchaA\t41.4\ncydB\t41.4\nentF\t41.4\nfadH\t41.4\ngcd\t41.4\nnrdF\t41.4\npcnB\t41.4\nplsC\t41.4\nycfH\t41.4\nydcJ\t41.4\nbcsG\t40.44\ndgoR\t40.44\nmanY\t40.44\nrihC\t40.44\nrsmF\t40.44\ntrkA\t40.44\nyagE\t40.44\nydhS\t40.44\nyegS\t40.44\nfucO\t39.47\npsiF\t39.47\npuuE\t39.47\nrffG\t39.47\nwbbJ\t39.47\nyigP\t39.47\nyrfF\t39.47\nactP\t38.51\ndedD\t38.51\nnadD\t38.51\ntrmL\t38.51\nybaQ\t38.51\nypeB\t38.51\ncysW\t37.55\nfolM\t37.55\nmurQ\t37.55\nmutS\t37.55\nparE\t37.55\nradA\t37.55\nuhpA\t37.55\nybbO\t37.55\nycbZ\t37.55\nyceM\t37.55\nyedP\t37.55\nyihW\t37.55\nhelD\t36.58\ndctA\t35.62\nfrdA\t35.62\nsdaB\t35.62\nyqjA\t35.62\ndsbB\t34.66\nftsP\t34.66\npabB\t34.66\ntamA\t34.66\naraF\t33.7\nrpiB\t33.7\nrsmJ\t33.7\nxseA\t33.7\nyhcO\t33.7\nftsX\t32.73\nglnP\t32.73\nmqsA\t32.73\nmrr\t32.73\npatA\t32.73\npncA\t32.73\nshiA\t32.73\nftsK\t31.77\nglcD\t31.77\nravA\t31.77\nrcsD\t31.77\nyehS\t31.77\neutB\t30.81\nhrpA\t30.81\nmacA\t30.81\nzapE\t30.81\nbisC\t29.85\nhemE\t29.85\nlpxB\t29.85\nmrcA\t29.85\nppx\t29.85\nubiF\t29.85\nulaR\t29.85\nuvrD\t29.85\nwaaA\t29.85\nycjX\t29.85\nagaR\t28.88\ncysG\t28.88\nnadB\t28.88\nnrdD\t28.88\npotC\t28.88\nproW\t28.88\nybbA\t28.88\nlolC\t27.92\nproV\t27.92\nsdhD\t27.92\nugpC\t27.92\nycjW\t27.92\nyfhM\t27.92\ncheY\t26.96\ndadX\t26.96\nftsB\t26.96\nompW\t26.96\ngarR\t25.99\nphnB\t25.99\nybjI\t25.99\nzinT\t25.99\nadhP\t25.03\ndeoR\t25.03\nfocA\t25.03\nholD\t25.03\nasmA\t24.07\ngadA\t24.07\nglnE\t24.07\nmglA\t24.07\nrhlE\t24.07\ntrmH\t24.07\nyagH\t24.07\nyebK\t24.07\nyhfG\t24.07\nyhjD\t24.07\nylbA\t24.07\nebgR\t23.11\nfadJ\t23.11\nhslJ\t23.11\nhypB\t23.11\nmltA\t23.11\nrnhA\t23.11\nydcT\t23.11\nyejM\t23.11\nfadI\t22.14\nprpB\t22.14\nrlmF\t22.14\nydjF\t22.14\nyedE\t22.14\nyqiA\t22.14\ndusB\t21.18\nmobA\t21.18\nnanE\t21.18\npspF\t21.18\npyrE\t21.18\nycgJ\t21.18\nyegD\t21.18\nyegH\t21.18\nyfiH\t21.18\nacrR\t20.22\nmalT\t20.22\npldA\t20.22\ntusC\t20.22\nyjjV\t20.22\ndcm\t19.26\ndicA\t19.26\nibpB\t19.26\nmraY\t19.26\nnuoN\t19.26\nsapA\t19.26\nuxuB\t19.26\nycfS\t19.26\nyeaH\t19.26\nyedY\t19.26\nyfcG\t19.26\nalsB\t18.29\nampC\t18.29\nbirA\t18.29\nfhuE\t18.29\nglcC\t18.29\nhemH\t18.29\nhsdS\t18.29\nlacI\t18.29\nmlc\t18.29\nnadK\t18.29\nycjF\t18.29\nyqeF\t18.29\nagaV\t17.33\ncyoC\t17.33\nentH\t17.33\nfolB\t17.33\nlrhA\t17.33\npaaJ\t17.33\nrbsA\t17.33\nrclA\t17.33\nthiB\t17.33\nydfZ\t17.33\nyecD\t17.33\nhslR\t16.37\nidi\t16.37\nmenC\t16.37\nsad\t16.37\nubiI\t16.37\nyeiU\t16.37\nyfiQ\t16.37\nynjB\t16.37\nynjE\t16.37\nddpA\t15.4\nflgM\t15.4\ngntK\t15.4\nhypE\t15.4\nnadR\t15.4\npriC\t15.4\nrluF\t15.4\nxerC\t15.4\nybjS\t15.4\nyhjG\t15.4\nalr\t14.44\namiB\t14.44\narnB\t14.44\ndnaQ\t14.44\ndppB\t14.44\nfliJ\t14.44\nholB\t14.44\nhybD\t14.44\ntreB\t14.44\nypdB\t14.44\neutM\t13.48\nglpA\t13.48\nlpxK\t13.48\nmscM\t13.48\nnrdE\t13.48\nspoT\t13.48\nybeY\t13.48\nybiX\t13.48\nydeN\t13.48\nyjiY\t13.48\na\t12.52\napaG\t12.52\nbasR\t12.52\nfadM\t12.52\nfdoG\t12.52\nglpE\t12.52\nmdtE\t12.52\nmhpE\t12.52\nrlmA\t12.52\nrssB\t12.52\nyceG\t12.52\nyffB\t12.52\ncsdA\t11.55\ncutA\t11.55\neutC\t11.55\nfepC\t11.55\nhemD\t11.55\nmelA\t11.55\nmobB\t11.55\nphoQ\t11.55\nsrlR\t11.55\nydeJ\t11.55\nyfdC\t11.55\nyfeC\t11.55\nyiiQ\t11.55\nyqjE\t11.55\nyrbL\t11.55\nytfL\t11.55\nzntA\t11.55\nfrlR\t10.59\nftsI\t10.59\nhycI\t10.59\nispA\t10.59\nmhpR\t10.59\nnth\t10.59\npaaX\t10.59\nsbcD\t10.59\nybbP\t10.59\nclsA\t9.628\ndnaX\t9.628\nlhgO\t9.628\nnirD\t9.628\nnudL\t9.628\nnuoM\t9.628\nrsxC\t9.628\nsrlB\t9.628\ntnaB\t9.628\nxerD\t9.628\nybgK\t9.628\nyciC\t9.628\nyddH\t9.628\nyebT\t9.628\nyfhG\t9.628\nyigA\t9.628\nyraQ\t9.628\nappA\t8.665\nbaeS\t8.665\ncytR\t8.665\ndgoD\t8.665\nfeoB\t8.665\ngarD\t8.665\nmpaA\t8.665\nnagK\t8.665\npriB\t8.665\nqmcA\t8.665\nybhP\t8.665\nydbL\t8.665\nzntB\t8.665\ncreB\t7.702\ncvpA\t7.702\ndacB\t7.702\nfeaB\t7.702\nmdtK\t7.702\nmutL\t7.702\nnfi\t7.702\npqqL\t7.702\nrfaL\t7.702\nuxuR\t7.702\nyafC\t7.702\nyhhK\t7.702\nyraR\t7.702\ndosC\t6.739\ndtd\t6.739\nfucR\t6.739\ngadB\t6.739\ngltP\t6.739\ngsiA\t6.739\niclR\t6.739\nlgt\t6.739\nmepA\t6.739\nmnmC\t6.739\nmrdA\t6.739\nmscK\t6.739\nnanK\t6.739\nnlpE\t6.739\npaaY\t6.739\nphoB\t6.739\npsuG\t6.739\nrbn\t6.739\nrep\t6.739\nrseP\t6.739\nsbcC\t6.739\nychJ\t6.739\nyedQ\t6.739\nyedV\t6.739\nyhaM\t6.739\nyifK\t6.739\nyjhU\t6.739\nyoaC\t6.739\naas\t5.777\narnA\t5.777\ndnaG\t5.777\nfliG\t5.777\nhemA\t5.777\nldcC\t5.777\nlsrK\t5.777\nmodC\t5.777\nrbsC\t5.777\nrstB\t5.777\nyfgJ\t5.777\nyncD\t5.777\nytfE\t5.777\nade\t4.814\nansB\t4.814\nastD\t4.814\ncheW\t4.814\ncohE\t4.814\nfes\t4.814\ngcvA\t4.814\nhybC\t4.814\nnikC\t4.814\nrarA\t4.814\nrph\t4.814\nsgcX\t4.814\nsufE\t4.814\ntauA\t4.814\ntreR\t4.814\nwecF\t4.814\nycgB\t4.814\nyhaJ\t4.814\nampE\t3.851\nfdoH\t3.851\nglpB\t3.851\nholC\t3.851\nhsdR\t3.851\nlsrG\t3.851\nnikA\t3.851\npmrD\t3.851\nrfaY\t3.851\nsbmA\t3.851\nsdaA\t3.851\ntreC\t3.851\nybhK\t3.851\nycaP\t3.851\nyciB\t3.851\nyfdH\t3.851\nyfiB\t3.851\nygdR\t3.851\nygeA\t3.851\naceK\t2.888\naidB\t2.888\ncyaA\t2.888\ndnaE\t2.888\nfliC\t2.888\nfucI\t2.888\ngarL\t2.888\nkdpD\t2.888\nmenF\t2.888\nmutM\t2.888\nmutY\t2.888\nnirB\t2.888\nrecG\t2.888\ntamB\t2.888\nubiB\t2.888\nwaaU\t2.888\nybiI\t2.888\nybjX\t2.888\nydaM\t2.888\nyeeE\t2.888\nygdG\t2.888\nyhjK\t2.888\nyjbB\t2.888\nyrdD\t2.888\narsC\t1.926\natoC\t1.926\nbarA\t1.926\ncas1\t1.926\ncomR\t1.926\ncvrA\t1.926\ndgt\t1.926\nfecA\t1.926\nhdeD\t1.926\nkefC\t1.926\nlipB\t1.926\nlolE\t1.926\nmazG\t1.926\nnuoL\t1.926\npgaB\t1.926\nrlmD\t1.926\nrnd\t1.926\ntar\t1.926\nuxaB\t1.926\nyaeQ\t1.926\nyahJ\t1.926\nybjT\t1.926\nycgE\t1.926\nyeaR\t1.926\nyedK\t1.926\nyehT\t1.926\nygeR\t1.926\nykgG\t1.926\nynaI\t1.926\nyojI\t1.926\nzraP\t1.926\nacrD\t0.9628\nahr\t0.9628\nappC\t0.9628\ncheA\t0.9628\ndcuR\t0.9628\ndjlA\t0.9628\ndmsA\t0.9628\neptB\t0.9628\nfdhD\t0.9628\nfhuF\t0.9628\nfliA\t0.9628\nfxsA\t0.9628\ngatR\t0.9628\nglcA\t0.9628\ngreB\t0.9628\ngudD\t0.9628\nhyaB\t0.9628\nhycE\t0.9628\nmalF\t0.9628\nmalZ\t0.9628\nmglC\t0.9628\nnarJ\t0.9628\npaaC\t0.9628\npreT\t0.9628\nrcsC\t0.9628\nrecC\t0.9628\nrmuC\t0.9628\nrspA\t0.9628\nrtn\t0.9628\nsgcQ\t0.9628\nsoxR\t0.9628\ntilS\t0.9628\nuhpT\t0.9628\nuidA\t0.9628\nuvrC\t0.9628\nwecA\t0.9628\nxylE\t0.9628\nxylG\t0.9628\nxylR\t0.9628\nyaiW\t0.9628\nybdD\t0.9628\nydcH\t0.9628\nydeH\t0.9628\nydiE\t0.9628\nydjY\t0.9628\nyeaJ\t0.9628\nyfeA\t0.9628\nyggW\t0.9628\nyhdP\t0.9628\nyicI\t0.9628\nyidE\t0.9628\nyliI\t0.9628\nynfD\t0.9628\n",
+        "phosphoTable": "",
+        "capsApplied": false
+      },
+      "mapping": {}
+    },
+    "events": [],
+    "view": {
+      "grouping": "cell",
+      "filter": "all",
+      "quantity": "carbon",
+      "layer": "pools",
+      "inactive": false,
+      "blocked": false,
+      "particles": false,
+      "adaptive": false,
+      "cbEl": "C",
+      "cofTab": "ATP"
+    }
+  },
+  "scenarios": [
+    {
+      "name": "E. coli M9 Glucose",
+      "created": "2026-12-08T02:10:00.619Z",
+      "summary": {
+        "mode": "steady",
+        "objective": 0.7081468687822554,
+        "status": "optimal"
+      },
+      "model_edits": [],
+      "settings": {
+        "mode": "steady",
+        "medium": {
+          "id": "m9glc",
+          "name": "M9 Glucose",
+          "saved": null,
+          "components": [
+            {
+              "met": "glc__D_e",
+              "conc": 22.2,
+              "conc0": 22.2,
+              "vmax": 10.5,
+              "km": 0.01,
+              "unlimited": false,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "o2_e",
+              "conc": 0.2,
+              "conc0": 0.2,
+              "vmax": 15,
+              "km": 0.001,
+              "unlimited": false,
+              "hold": true,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "h2o_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "h_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "pi_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "so4_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "nh4_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "k_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "na1_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "mg2_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "ca2_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "cl_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "fe2_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "fe3_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "zn2_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "cu2_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "mn2_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "cobalt2_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "mobd_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "ni2_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "sel_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "slnt_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "tungs_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            },
+            {
+              "met": "co2_e",
+              "conc": 1,
+              "conc0": 1,
+              "vmax": 1000,
+              "km": 0.1,
+              "unlimited": true,
+              "hold": false,
+              "label": null,
+              "fraction": 1
+            }
+          ]
+        },
+        "measured": {
+          "set": "none",
+          "tol": 0.25,
+          "ngam": 0,
+          "trace": false,
+          "userName": null,
+          "edited": false,
+          "items": []
+        },
+        "context": {
+          "id": "strain:BW25113",
+          "mode": "complex",
+          "rescued": []
+        },
+        "perturbations": [],
+        "objective": {
+          "reaction": "BIOMASS_Ec_iML1515_core_75p37M",
+          "maximize": true,
+          "parsimonious": true,
+          "secondary": null
+        },
+        "pools": {
+          "mode": "both"
+        },
+        "dynamic": {
+          "hours": 24,
+          "biomass": 0.5,
+          "pool": 0.5
+        },
+        "omics": {
+          "exo": null,
+          "mtb": null,
+          "rna": null,
+          "prot": null,
+          "mapping": {}
+        },
+        "events": [],
+        "view": {
+          "grouping": "cell",
+          "filter": "all",
+          "quantity": "carbon",
+          "layer": "flux",
+          "inactive": false,
+          "blocked": false,
+          "particles": false,
+          "adaptive": false,
+          "cbEl": "C",
+          "cofTab": "ATP"
+        }
+      }
+    }
+  ],
+  "compare_with": "E. coli M9 Glucose"
+}
