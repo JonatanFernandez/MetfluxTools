@@ -45,6 +45,7 @@ function mediumComponents(model, mediumId, overrides = {}) {
       km: ov?.km ?? it.km,
       unlimited: ov?.unlimited !== undefined ? !!ov.unlimited : !!it.unlimited,
       hold: ov?.hold !== undefined ? !!ov.hold : !!it.hold,
+      forced: ov?.forced !== undefined ? !!ov.forced : !!it.forced,
       label: ov?.label ?? null,
       fraction: ov?.fraction ?? 1,
     };
@@ -129,7 +130,7 @@ function makeSettings({
   };
 }
 
-function wrapSession({ slug, model, settings, scenarios = [], compareWith = null }) {
+function wrapSession({ slug, model, edits = [], settings, scenarios = [], compareWith = null }) {
   const meta = model.meta || {};
   return {
     format: "metfluxlive-session",
@@ -137,7 +138,7 @@ function wrapSession({ slug, model, settings, scenarios = [], compareWith = null
     app: "MetfluxLive",
     created: new Date().toISOString(),
     model: { slug, id: meta.id || "", version: meta.version || "" },
-    model_edits: editsFile(model, []),
+    model_edits: editsFile(model, edits),
     settings,
     scenarios,
     compare_with: compareWith,
@@ -156,11 +157,11 @@ async function main() {
   const only = onlyIdx >= 0 ? process.argv[onlyIdx + 1] : null;
   const want = (id) => !only || only === id;
 
-  const human = (!only || ["trace", "exo", "mtb", "rna", "dynPulse"].includes(only)) ? loadModel("human-gem") : null;
+  const human = (!only || ["trace", "exo", "mtb", "rna", "dynPulse", "xenoApap", "xenoApapDyn"].includes(only)) ? loadModel("human-gem") : null;
   const humanEx = human ? findExchanges(human) : null;
   const mouse = want("ko") ? loadModel("mouse-gem") : null;
   const mouseEx = mouse ? findExchanges(mouse) : null;
-  const ecoli = (!only || ["reg", "multi", "pools", "dynEcoli"].includes(only)) ? loadModel("ecoli-gem") : null;
+  const ecoli = (!only || ["reg", "multi", "pools", "dynEcoli", "editButyrate"].includes(only)) ? loadModel("ecoli-gem") : null;
   const ecoliEx = ecoli ? findExchanges(ecoli) : null;
   const ecoliBio = ecoli ? ecoli.rxns.find((r) => r.obj)?.id : null;
   if (ecoli && !ecoliBio) throw new Error("Could not find E. coli biomass objective reaction");
@@ -483,13 +484,13 @@ async function main() {
     const settings = makeSettings({
       model: ecoli, exchanges: ecoliEx, mediumId: "m9glc",
       mediumOverrides: {
-        [glcId]: { conc: 11.1, conc0: 11.1, vmax: 10.5, km: 0.2 },
+        [glcId]: { conc: 8, conc0: 8, vmax: 10.5, km: 0.2 },
         [o2Id]: { conc: 0.2, conc0: 0.2, vmax: 15, km: 0.001, hold: true, unlimited: false },
       },
       extraSupplies: [{ met: acId, conc: 0, conc0: 0, vmax: 10, km: 0.5, unlimited: false, hold: false, label: null, fraction: 1 }],
       measuredId: "none", context: { id: "strain:W3110", mode: "complex", user: null },
       objectiveRxnId: ecoliBio, poolMode: "none",
-      mode: "dynamic", dynamic: { hours: 6, biomass: 0.08, pool: 5 },
+      mode: "dynamic", dynamic: { hours: 3.3, biomass: 0.15, pool: 5 },
       events: [],
     });
     writeSession("session_dyn_ecoli.json", wrapSession({ slug: "ecoli-gem", model: ecoli, settings }));
@@ -512,10 +513,165 @@ async function main() {
       extraSupplies: [{ met: ethId, conc: 0, conc0: 0, vmax: 12, km: 1, unlimited: false, hold: false, label: null, fraction: 1 }],
       measuredId: "none", context: { id: "strain:CEN.PK113-7D", mode: "complex", user: null },
       objectiveRxnId: yeastBio, poolMode: "none",
-      mode: "dynamic", dynamic: { hours: 16, biomass: 0.08, pool: 5 },
+      mode: "dynamic", dynamic: { hours: 13.0, biomass: 0.08, pool: 5 },
       events: [{ t: 11, type: "add", met: glcId, conc: 10, label: null, fraction: 1 }],
     });
     writeSession("session_dyn_yeast.json", wrapSession({ slug: "yeast-gem", model: yeast, settings }));
+  }
+
+  // 19. editButyrate — Gap-filling butyrate synthesis & Glucose -> Butyrate diauxic shift (Katz, Grajeda-Iglesias et al., PLOS Genetics 2023)
+  if (want("editButyrate")) {
+    const findExId = (rx) => {
+      const m = [...ecoliEx.keys()].find((mi) => rx.test(ecoli.bases[ecoli.mets[mi].b].n));
+      if (m === undefined) throw new Error(`E. coli exchange not found: ${rx}`);
+      return ecoli.mets[m].id;
+    };
+    const glcId = findExId(/glucose/i), o2Id = findExId(/^o2$|^oxygen$/i), butId = findExId(/^butyrate$/i);
+    const edits = [
+      { op: "addMet", id: "4hbcoa_c", comp: "c", name: "4-hydroxybutyryl-CoA", formula: "C25H38N7O18P3S", charge: -4 },
+      { op: "addRxn", id: "HBCT4", name: "4-hydroxybutyrate CoA-transferase", subsystem: "Alternate Carbon Metabolism", mets: [["ghb_c", -1], ["accoa_c", -1], ["4hbcoa_c", 1], ["ac_c", 1]], lb: 0, ub: 1000, gpr: "cat2", ec: "2.8.3.a" },
+      { op: "addRxn", id: "HBDH4", name: "4-hydroxybutyryl-CoA dehydratase", subsystem: "Alternate Carbon Metabolism", mets: [["4hbcoa_c", -1], ["b2coa_c", 1], ["h2o_c", 1]], lb: 0, ub: 1000, gpr: "abfD", ec: "4.2.1.120" },
+      { op: "editRxn", id: "BUTCT", lb: -1000, ub: 1000 },
+      { op: "addRxn", id: "BTE", name: "Butyryl-CoA thioesterase", subsystem: "Alternate Carbon Metabolism", mets: [["btcoa_c", -1], ["h2o_c", -1], ["but_c", 1], ["coa_c", 1], ["h_c", 1]], lb: 0, ub: 1000, gpr: "tesB", ec: "3.1.2.20" },
+    ];
+    const mgCtx = { id: "strain:MG1655", mode: "complex", user: null };
+    const sharedOverrides = {
+      [glcId]: { conc: 10, conc0: 10, vmax: 12, km: 0.2 },
+      [o2Id]: { conc: 0.001, conc0: 0.001, vmax: 15, km: 0.015, hold: true, unlimited: false },
+    };
+    const butSlot = [{ met: butId, conc: 0, conc0: 0, vmax: 10, km: 0.5, unlimited: false, hold: false, label: null, fraction: 1 }];
+    const aerEvent = [{ t: 2.5, type: "add", met: o2Id, conc: 0.2, label: null, fraction: 1 }];
+    const mainSettings = makeSettings({
+      model: ecoli, exchanges: ecoliEx, mediumId: "m9glc",
+      mediumOverrides: sharedOverrides, extraSupplies: butSlot,
+      measuredId: "none", context: mgCtx, objectiveRxnId: ecoliBio, poolMode: "none",
+      mode: "dynamic", dynamic: { hours: 3.4, biomass: 0.2, pool: 5 },
+      events: aerEvent,
+    });
+    const origSettings = makeSettings({
+      model: ecoli, exchanges: ecoliEx, mediumId: "m9glc",
+      mediumOverrides: sharedOverrides, extraSupplies: butSlot,
+      measuredId: "none", context: mgCtx, objectiveRxnId: ecoliBio, poolMode: "none",
+      mode: "dynamic", dynamic: { hours: 3.0, biomass: 0.2, pool: 5 },
+      events: aerEvent,
+    });
+    const adaptSettings = makeSettings({
+      model: ecoli, exchanges: ecoliEx, mediumId: "m9glc",
+      mediumOverrides: { [glcId]: { conc: 0, conc0: 0, vmax: 0, km: 0.2, unlimited: false } },
+      extraSupplies: [{ met: butId, conc: 10, conc0: 10, vmax: 10, km: 0.5, unlimited: false, hold: false, label: null, fraction: 1 }],
+      measuredId: "none", context: mgCtx, objectiveRxnId: ecoliBio, poolMode: "none",
+      mode: "steady", events: [],
+    });
+    const scenarios = [
+      { name: "Original iML1515 (no edits)", model_edits: [], settings: origSettings },
+      { name: "Adapted fadR+atoC (M9 + Butyrate)", model_edits: [], settings: adaptSettings },
+    ];
+    writeSession("session_edit_butyrate.json", wrapSession({
+      slug: "ecoli-gem", model: ecoli, edits, settings: mainSettings, scenarios, compareWith: null,
+    }));
+  }
+
+  // Shared Human-GEM acetaminophen (APAP) curation edits (Ghrayeb et al., Cell Metabolism 2024, PMC10777734)
+  // Exact 20-atom bijection GSH (MAM02026) -> acetaminophen-glutathione-conjugate (MAM03404)
+  const gshToApapGshPairs = [0,19,1,18,2,17,3,16,4,14,5,15,6,13,7,12,8,11,9,10,10,23,11,24,12,25,13,26,14,27,15,28,16,29,17,20,18,21,19,22];
+  const apapBaseEdits = [
+    { op: "addRxn", id: "APAP_GST", name: "NAPQI glutathione conjugation (GST)", subsystem: "Drug metabolism", mets: [["MAM03779r", -1], ["MAM02026r", -1], ["MAM03404r", 1]], lb: 0, ub: 1000, gpr: "GSTM1 or GSTP1 or GSTA1", ec: "2.5.1.18", atommap: { k: "user", s: [[1, 2, gshToApapGshPairs]] } },
+    { op: "editRxn", id: "MAR13001", gpr: "CYP2E1 or CYP1A2 or CYP3A4" },
+    { op: "editRxn", id: "MAR05114", lb: -1000, ub: 1000 },
+    { op: "editRxn", id: "MAR12993", ub: 0 },
+    { op: "editRxn", id: "MAR12996", ub: 0 },
+  ];
+
+  // 20. xenoApap — Approach A: Steady-state APAP detoxification capacity, reversed SHMT2 & [U-13C2]glycine tracing (Ghrayeb et al. 2024)
+  if (want("xenoApap")) {
+    const hepCtx = { id: "hpa_cell:hepatocytes", mode: "complex", user: null };
+    const masldEdits = [...apapBaseEdits, { op: "editRxn", id: "MAR04792", lb: 0.10, ub: 1000 }];
+    const apapSupply = [{ met: "MAM03402e", conc: 5.0, conc0: 5.0, vmax: 1.2, km: 1.0, unlimited: false, hold: false, forced: false, label: null, fraction: 1 }];
+    const glyLabel = { label: [1, 2], fraction: 1 }; // [U-13C2]glycine
+    const baseOverrides = {
+      cystine: { conc: 0.2, conc0: 0.2, vmax: 0.5, km: 0.05 },
+      methionine: { conc: 0.1, conc0: 0.1, vmax: 0.5, km: 0.05 },
+    };
+    const healthySettings = makeSettings({
+      model: human, exchanges: humanEx, mediumId: "defaultSerum",
+      mediumOverrides: { ...baseOverrides, glycine: { conc: 0.30, conc0: 0.30, vmax: 0.45, km: 0.1, ...glyLabel }, serine: { conc: 0.15, conc0: 0.15, vmax: 0.15, km: 0.1 } },
+      extraSupplies: apapSupply, measuredId: "none", context: hepCtx,
+      objectiveRxnId: "APAP_GST", poolMode: "both",
+    });
+    const masldSettings = makeSettings({
+      model: human, exchanges: humanEx, mediumId: "defaultSerum",
+      mediumOverrides: { ...baseOverrides, glycine: { conc: 0.04, conc0: 0.04, vmax: 0.45, km: 0.1, ...glyLabel }, serine: { conc: 0.0, conc0: 0.0, vmax: 0.0, km: 0.1 } },
+      extraSupplies: apapSupply, measuredId: "none", context: hepCtx,
+      perturbations: [{ type: "gene", target: "PHGDH", activity: 0 }],
+      objectiveRxnId: "APAP_GST", poolMode: "both",
+    });
+    const rescueGlySettings = makeSettings({
+      model: human, exchanges: humanEx, mediumId: "defaultSerum",
+      mediumOverrides: { ...baseOverrides, glycine: { conc: 0.80, conc0: 0.80, vmax: 0.45, km: 0.1, ...glyLabel }, serine: { conc: 0.0, conc0: 0.0, vmax: 0.0, km: 0.1 } },
+      extraSupplies: apapSupply, measuredId: "none", context: hepCtx,
+      perturbations: [{ type: "gene", target: "PHGDH", activity: 0 }],
+      objectiveRxnId: "APAP_GST", poolMode: "both",
+    });
+    const shmt2KoSettings = makeSettings({
+      model: human, exchanges: humanEx, mediumId: "defaultSerum",
+      mediumOverrides: { ...baseOverrides, glycine: { conc: 0.04, conc0: 0.04, vmax: 0.45, km: 0.1, ...glyLabel }, serine: { conc: 0.0, conc0: 0.0, vmax: 0.0, km: 0.1 } },
+      extraSupplies: apapSupply, measuredId: "none", context: hepCtx,
+      perturbations: [{ type: "gene", target: "PHGDH", activity: 0 }, { type: "rxn", target: "MAR04792", activity: 0 }],
+      objectiveRxnId: "APAP_GST", poolMode: "both",
+    });
+    const scenarios = [
+      { name: "Healthy liver", model_edits: apapBaseEdits, settings: healthySettings },
+      { name: "MASLD + Glycine rescue", model_edits: masldEdits, settings: rescueGlySettings },
+      { name: "MASLD + SHMT2 KO", model_edits: apapBaseEdits, settings: shmt2KoSettings },
+    ];
+    writeSession("session_xeno_apap.json", wrapSession({
+      slug: "human-gem", model: human, edits: masldEdits, settings: masldSettings, scenarios, compareWith: "Healthy liver",
+    }));
+  }
+
+  // 21. xenoApapDyn — Approach B: Dynamic PK-dFBA with Forced APAP bolus & Phase II saturation (Ghrayeb et al. 2024)
+  if (want("xenoApapDyn")) {
+    const liverCtx = { id: "hpa_tissue:liver", mode: "complex", user: null };
+    const pkEdits = [
+      ...apapBaseEdits,
+      { op: "editRxn", id: "MAR12387", ub: 0.02 },
+      { op: "editRxn", id: "MAR12468", ub: 0.15 },
+      { op: "editRxn", id: "MAR12462", ub: 0.35 },
+    ];
+    const pkOverrides = {
+      glycine: { conc: 2.0, conc0: 2.0, vmax: 0.60, km: 0.1 },
+      cystine: { conc: 0.4, conc0: 0.4, vmax: 0.5, km: 0.05, hold: true },
+      methionine: { conc: 0.2, conc0: 0.2, vmax: 0.5, km: 0.05, hold: true },
+    };
+    const forcedApap = [{ met: "MAM03402e", conc: 0, conc0: 0, vmax: 0.90, km: 1.0, unlimited: false, hold: false, forced: true, label: null, fraction: 1 }];
+    const overdoseSettings = makeSettings({
+      model: human, exchanges: humanEx, mediumId: "defaultSerum",
+      mediumOverrides: { ...pkOverrides, glucose: { label: [1, 2, 4, 6, 8, 10], fraction: 1 } }, extraSupplies: forcedApap,
+      measuredId: "none", context: liverCtx, objectiveRxnId: "MAR03964", poolMode: "none",
+      mode: "dynamic", dynamic: { hours: 12, biomass: 0.8, pool: 5 },
+      events: [{ t: 2.0, type: "add", met: "MAM03402e", conc: 5.0, label: null, fraction: 1 }],
+    });
+    const therapeuticSettings = makeSettings({
+      model: human, exchanges: humanEx, mediumId: "defaultSerum",
+      mediumOverrides: pkOverrides, extraSupplies: forcedApap,
+      measuredId: "none", context: liverCtx, objectiveRxnId: "MAR03964", poolMode: "none",
+      mode: "dynamic", dynamic: { hours: 12, biomass: 0.8, pool: 5 },
+      events: [{ t: 2.0, type: "add", met: "MAM03402e", conc: 0.5, label: null, fraction: 1 }],
+    });
+    const approachASettings = makeSettings({
+      model: human, exchanges: humanEx, mediumId: "defaultSerum",
+      mediumOverrides: pkOverrides,
+      extraSupplies: [{ met: "MAM03402e", conc: 5.0, conc0: 5.0, vmax: 0.90, km: 1.0, unlimited: false, hold: false, forced: false, label: null, fraction: 1 }],
+      measuredId: "none", context: liverCtx, objectiveRxnId: "APAP_GST", poolMode: "none",
+      mode: "steady", events: [],
+    });
+    const scenarios = [
+      { name: "Therapeutic dose (0.5 mM bolus)", model_edits: pkEdits, settings: therapeuticSettings },
+      { name: "Approach A (Max APAP-GSH steady)", model_edits: pkEdits, settings: approachASettings },
+    ];
+    writeSession("session_xeno_apap_dyn.json", wrapSession({
+      slug: "human-gem", model: human, edits: pkEdits, settings: overdoseSettings, scenarios, compareWith: null,
+    }));
   }
 }
 
